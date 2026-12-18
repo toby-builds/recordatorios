@@ -1,0 +1,4 @@
+# Used only by the algorithmConstraintsTest task (see caldav/build.gradle.kts).
+# Disables ECDSA-SHA256 certificate signatures for TLS, so a chain signed that
+# way must be refused by JSSE's own algorithm-constraint check.
+jdk.tls.disabledAlgorithms=SSLv3, TLSv1, TLSv1.1, SHA256withECDSA
