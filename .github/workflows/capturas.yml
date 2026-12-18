@@ -1,0 +1,64 @@
+name: Capturas
+
+# Saca capturas de la copia de prueba en el emulador, con Maestro, y las deja en
+# la rama capturas para poder mirarlas sin entrar a Actions.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Codigo
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: APK de la copia de prueba
+        uses: actions/checkout@v5
+        with:
+          ref: apk-prueba
+          path: apkrama
+          persist-credentials: false
+
+      - name: Instalar Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Emulador y capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 1200
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r apkrama/recordatorios-prueba.apk
+            mkdir -p capturas
+            cd capturas
+            maestro test ../flujos/capturas-recordatorios.yaml || true
+            ls -l
+
+      - name: Dejar las capturas en la rama capturas
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          rm -rf "$RUNNER_TEMP/rama" && mkdir -p "$RUNNER_TEMP/rama"
+          cp capturas/*.png "$RUNNER_TEMP/rama/" 2>/dev/null || true
+          printf 'Capturas de la copia de prueba de Recordatorios, corrida %s.\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/rama/LEEME.txt"
+          cd "$RUNNER_TEMP/rama"
+          git init -q -b capturas
+          git -c user.name='toby-builds' -c user.email='370488376+toby-builds@users.noreply.github.com' add -A
+          git -c user.name='toby-builds' -c user.email='370488376+toby-builds@users.noreply.github.com' commit -qm "Capturas de Recordatorios"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" capturas

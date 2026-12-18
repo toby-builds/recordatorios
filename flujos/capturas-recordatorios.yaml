@@ -1,0 +1,30 @@
+# Capturas para revisar a ojo la copia de prueba: abre la app, crea un
+# recordatorio de 45 minutos para hoy, comprueba el total del dia y abre el menu
+# de la tarjeta para ver el renglon Editar. Cada paso deja su captura.
+appId: com.toby.recordatorios
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "HOY"
+    timeout: 60000
+- takeScreenshot: 01-inicio
+- tapOn: "Nuevo recordatorio"
+- takeScreenshot: 02-hoja-nueva
+- tapOn: "Título"
+- inputText: "Prueba duracion 45"
+- tapOn: "Duración"
+- takeScreenshot: 03-duracion-abierta
+- tapOn: "45 min"
+- takeScreenshot: 04-duracion-elegida
+- tapOn: "Guardar"
+- extendedWaitUntil:
+    visible: "Total del día: 45 min"
+    timeout: 20000
+- takeScreenshot: 05-hoy-con-total
+- tapOn: "Prueba duracion 45"
+- takeScreenshot: 06-menu-tarjeta
+- assertVisible: "Editar"
+- takeScreenshot: 07-editar-visible
+- tapOn: "Editar"
+- takeScreenshot: 08-hoja-prelavada
