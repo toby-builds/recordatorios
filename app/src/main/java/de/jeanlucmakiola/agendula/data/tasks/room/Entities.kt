@@ -173,6 +173,12 @@ data class TaskEntity(
     @ColumnInfo(name = "due") val due: Instant? = null,
     /** RFC 5545 `DURATION`, verbatim. Mutually exclusive with [due]. */
     @ColumnInfo(name = "duration") val duration: String? = null,
+    /**
+     * How long the task is expected to take, in minutes — not the RFC 5545
+     * `DURATION` above, which cannot coexist with [due]. Synced as the
+     * `X-AGENDULA-DURACION` property, since no iCalendar field carries it.
+     */
+    @ColumnInfo(name = "estimated_minutes") val estimatedMinutes: Int? = null,
     @ColumnInfo(name = "is_all_day", defaultValue = "0") val isAllDay: Boolean = false,
     /** The end stored as a date without a time on an otherwise timed task (#101); see [TaskEnd]. */
     @ColumnInfo(name = "untimed") val untimed: TaskEnd? = null,

@@ -68,6 +68,7 @@ object TaskFormWriter {
             due = form.due?.forAllDay(form.isAllDay),
             // DUE and DURATION are mutually exclusive (RFC 5545 §3.6.2).
             duration = null,
+            estimatedMinutes = form.estimatedMinutes?.takeIf { it > 0 },
             isAllDay = form.isAllDay,
             untimed = form.untimed.takeUnless { form.isAllDay },
             timezone = if (timed) tzId else null,

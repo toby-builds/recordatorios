@@ -25,7 +25,7 @@ import kotlin.time.Instant
         AdvancedDetachedEntity::class,
         AdvancedDeletedEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -224,6 +224,17 @@ abstract class TasksDatabase : RoomDatabase() {
                     "CREATE TABLE IF NOT EXISTS `advanced_deleted` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `copy_id` INTEGER NOT NULL, `anchor` INTEGER NOT NULL, `vtodo` TEXT NOT NULL, `color` INTEGER, `sort_order` INTEGER NOT NULL DEFAULT 0, `reminders_off` INTEGER NOT NULL DEFAULT 0, `alarms` TEXT NOT NULL DEFAULT '', FOREIGN KEY(`copy_id`) REFERENCES `advanced_occurrences`(`copy_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
                 )
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_advanced_deleted_copy_id` ON `advanced_deleted` (`copy_id`)")
+            }
+        }
+
+        /**
+         * v8 gives a task a duration in minutes: how long it is expected to take,
+         * which is not the RFC 5545 `DURATION` (that one cannot coexist with a
+         * due date). Synced as `X-AGENDULA-DURACION`.
+         */
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE tasks ADD COLUMN `estimated_minutes` INTEGER")
             }
         }
     }

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: compilar-main
@@ -58,6 +58,12 @@ jobs:
           APK=$(ls app/build/outputs/apk/offline/releaseTest/*.apk | head -1)
           rm -rf "$RUNNER_TEMP/apkrama" && mkdir -p "$RUNNER_TEMP/apkrama"
           cp "$APK" "$RUNNER_TEMP/apkrama/recordatorios-prueba.apk"
+          # El esquema de Room que genera la compilacion viaja en la misma rama,
+          # para poder commitearlo junto al cambio que lo provoca.
+          if [ -d app/schemas ]; then
+            mkdir -p "$RUNNER_TEMP/apkrama/esquema"
+            cp -r app/schemas/. "$RUNNER_TEMP/apkrama/esquema/"
+          fi
           printf 'Copia de prueba de Recordatorios. Compilada por GitHub Actions, corrida %s.\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/apkrama/LEEME.txt"
           cd "$RUNNER_TEMP/apkrama"
           git init -q -b apk-prueba

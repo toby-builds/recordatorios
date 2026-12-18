@@ -122,6 +122,13 @@ data class Task(
     val isReadOnly: Boolean = false,
     /** The end that has a date but no time while the other has one; see [TaskEnd]. */
     val untimed: TaskEnd? = null,
+    /**
+     * How long the task is expected to take, in minutes — the "duración" of a
+     * recordatorio — or `null` when it has none. Distinct from the RFC 5545
+     * `DURATION` the store keeps in its own column, which cannot coexist with a
+     * due date (and a recordatorio always has one).
+     */
+    val estimatedMinutes: Int? = null,
 ) {
     val dates: TaskDates get() = TaskDates(start, due, isAllDay, untimed, timeZone)
 

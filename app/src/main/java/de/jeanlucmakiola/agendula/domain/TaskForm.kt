@@ -35,6 +35,8 @@ data class TaskForm(
     val repeatFromCompletion: Boolean = false,
     /** The end without a time on an otherwise timed task; see [TaskEnd]. */
     val untimed: TaskEnd? = null,
+    /** How long the task is expected to take, in minutes; `null` = not set. */
+    val estimatedMinutes: Int? = null,
 ) {
     fun validate(): Set<TaskFormError> = buildSet {
         if (title.isBlank()) add(TaskFormError.BLANK_TITLE)

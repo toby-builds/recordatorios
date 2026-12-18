@@ -244,6 +244,13 @@ object VTodoMapper {
             .firstOrNull { (it.param("RELTYPE") ?: "PARENT").equals("PARENT", ignoreCase = true) }
             ?.value?.trim()?.takeIf { it.isNotEmpty() }
 
+        // A duration in minutes has no iCalendar field of its own — `DURATION`
+        // cannot coexist with a due date — so it rides as our own property, and
+        // is claimed here so it does not also land in the residue.
+        val estimateProperty = vtodo.property("X-AGENDULA-DURACION")
+        claim(estimateProperty)
+        val estimateMinutes = estimateProperty?.value?.trim()?.toIntOrNull()?.takeIf { it > 0 }
+
         val entity = TaskEntity(
             listId = listId,
             uid = uid,
@@ -261,6 +268,7 @@ object VTodoMapper {
             dtstart = dtstart.instant,
             due = due.instant,
             duration = take(vtodo.property("DURATION"), vtodo.property("DURATION")?.value?.trim()),
+            estimatedMinutes = estimateMinutes,
             isAllDay = allDay,
             untimed = untimed,
             timezone = timezone,
@@ -360,6 +368,7 @@ object VTodoMapper {
         addTime("DTSTART", entity.dtstart)
         addTime("DUE", entity.due)
         add("DURATION", entity.duration)
+        add("X-AGENDULA-DURACION", entity.estimatedMinutes?.takeIf { it > 0 }?.toString())
 
         add("RRULE", entity.rrule)
         // ⚠️ Authored only when the residue's copies contradicted the column —

@@ -32,6 +32,8 @@ data class AvisoRow(
     val dueMillis: Long?,
     val note: String?,
     val allDay: Boolean,
+    /** La duración en minutos, si la tiene. */
+    val minutos: Int? = null,
     /** Cuándo se marcó como hecha, para la pestaña Terminadas. */
     val hechoMillis: Long? = null,
 )
@@ -41,6 +43,8 @@ data class AvisosUi(
     val hoy: List<AvisoRow> = emptyList(),
     val proximo: List<AvisoRow> = emptyList(),
     val hechas: List<AvisoRow> = emptyList(),
+    /** Suma de las duraciones de HOY, en minutos; 0 cuando ninguna tiene. */
+    val hoyTotalMinutos: Int = 0,
     val lists: List<TaskList> = emptyList(),
 )
 
@@ -78,6 +82,7 @@ class AvisosViewModel @Inject constructor(
                 dueMillis = millis,
                 note = task.description,
                 allDay = task.isAllDay,
+                minutos = task.estimatedMinutes,
             )
         }
 
@@ -114,6 +119,7 @@ class AvisosViewModel @Inject constructor(
             hoy = orden(deHoy),
             proximo = orden(despues),
             hechas = hechas,
+            hoyTotalMinutos = (sonaron + deHoy).sumOf { it.minutos ?: 0 },
             lists = writable,
         )
     }
@@ -181,7 +187,15 @@ class AvisosViewModel @Inject constructor(
     }
 
     /** Guardar del formulario: crea el recordatorio con su tipo y su repetición. */
-    fun crear(titulo: String, kind: AvisoKind, fecha: LocalDate, hora: LocalTime?, nota: String?, repeat: AvisoRepeat) {
+    fun crear(
+        titulo: String,
+        kind: AvisoKind,
+        fecha: LocalDate,
+        hora: LocalTime?,
+        nota: String?,
+        repeat: AvisoRepeat,
+        minutos: Int?,
+    ) {
         viewModelScope.launch {
             val lista = lists.value.firstOrNull { it.color == kind.color }
                 ?: lists.value.firstOrNull()
@@ -196,6 +210,7 @@ class AvisosViewModel @Inject constructor(
                 reminders = listOf(TaskReminder(0, fromStart = false)),
                 remindersChosen = true,
                 rrule = repeat.rrule,
+                estimatedMinutes = minutos,
             )
             runCatching { repository.createTask(form) }
         }
@@ -210,6 +225,7 @@ class AvisosViewModel @Inject constructor(
         hora: LocalTime?,
         nota: String?,
         repeat: AvisoRepeat,
+        minutos: Int?,
     ) {
         viewModelScope.launch {
             val task = tasks.value.firstOrNull { it.taskId == taskId } ?: return@launch
@@ -223,6 +239,7 @@ class AvisosViewModel @Inject constructor(
                 description = nota?.takeIf { it.isNotBlank() },
                 isAllDay = hora == null,
                 rrule = repeat.rrule,
+                estimatedMinutes = minutos,
             )
             runCatching { repository.updateTask(taskId, form) }
         }
@@ -243,5 +260,6 @@ class AvisosViewModel @Inject constructor(
         rrule = recurrenceRule,
         repeatFromCompletion = repeatFromCompletion,
         untimed = untimed,
+        estimatedMinutes = estimatedMinutes,
     )
 }

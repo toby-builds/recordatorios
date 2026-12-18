@@ -80,6 +80,7 @@ object RoomTaskMapper {
         hasRecurrenceDates = !series.rdate.isNullOrBlank(),
         isReadOnly = row.listReadOnly,
         untimed = row.task.untimed,
+        estimatedMinutes = row.task.estimatedMinutes,
     )
 
     fun exportTask(task: TaskEntity): ExportTask = ExportTask(

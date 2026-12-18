@@ -182,6 +182,9 @@ internal fun AvisosHome(
                 } else if (pendientes.isEmpty()) {
                     item { Vacio(paleta) }
                 } else {
+                    if (dia == 0 && ui.hoyTotalMinutos > 0) {
+                        item { TotalDelDia(ui.hoyTotalMinutos, paleta) }
+                    }
                     val ahora = System.currentTimeMillis()
                     val grande = pendientes.firstOrNull { (it.dueMillis ?: 0L) >= ahora } ?: pendientes.first()
                     item {
@@ -233,8 +236,8 @@ internal fun AvisosHome(
         if (nuevo) {
             NuevoRecordatorioSheet(
                 onDismiss = { nuevo = false },
-                onGuardar = { titulo, kind, fecha, hora, nota, repeticion ->
-                    viewModel.crear(titulo, kind, fecha, hora, nota, repeticion)
+                onGuardar = { titulo, kind, fecha, hora, nota, repeticion, minutos ->
+                    viewModel.crear(titulo, kind, fecha, hora, nota, repeticion, minutos)
                     nuevo = false
                 },
             )
@@ -293,6 +296,31 @@ private fun FilaDias(elegido: Int, paleta: AvisoDia, onDia: (Int) -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** El total del día: la suma de las duraciones de los recordatorios de HOY. */
+@Composable
+private fun TotalDelDia(minutos: Int, paleta: AvisoDia) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Schedule,
+            contentDescription = null,
+            tint = paleta.tinta.copy(alpha = 0.55f),
+            modifier = Modifier.size(16.dp),
+        )
+        Text(
+            text = "Total del día: " + duracionTexto(minutos),
+            color = paleta.tinta.copy(alpha = 0.55f),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 

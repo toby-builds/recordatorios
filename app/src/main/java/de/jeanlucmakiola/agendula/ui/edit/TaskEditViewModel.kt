@@ -86,6 +86,8 @@ data class TaskEditUiState(
     val untimed: TaskEnd? = null,
     /** Whether the store keeps [untimed]; otherwise both ends have a time or neither does. */
     val untimedEnds: Boolean = true,
+    /** How long the task takes, in minutes. Edited in the recordatorios form; carried through here so saving this screen keeps it. */
+    val estimatedMinutes: Int? = null,
     val priority: Priority = Priority.NONE,
     val parentId: Long? = null,
     val percentComplete: Int? = null,
@@ -361,6 +363,7 @@ class TaskEditViewModel @Inject constructor(
                     isAllDay = task.isAllDay,
                     untimed = task.untimed,
                     untimedEnds = repository.supportsUntimedEnds(),
+                    estimatedMinutes = task.estimatedMinutes,
                     priority = task.priority,
                     parentId = task.parentId,
                     percentComplete = task.percentComplete,
@@ -789,6 +792,7 @@ private fun TaskEditUiState.toForm(): TaskForm = TaskForm(
     due = due,
     isAllDay = isAllDay,
     untimed = untimed,
+    estimatedMinutes = estimatedMinutes,
     priority = priority,
     parentId = parentId,
     percentComplete = percentComplete,

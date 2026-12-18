@@ -47,7 +47,7 @@ import java.time.LocalTime
 @Composable
 internal fun NuevoRecordatorioSheet(
     onDismiss: () -> Unit,
-    onGuardar: (String, AvisoKind, LocalDate, LocalTime?, String?, AvisoRepeat) -> Unit,
+    onGuardar: (String, AvisoKind, LocalDate, LocalTime?, String?, AvisoRepeat, Int?) -> Unit,
     inicial: AvisoRow? = null,
 ) {
     val hoja = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -67,6 +67,8 @@ internal fun NuevoRecordatorioSheet(
     var pidiendoFecha by remember { mutableStateOf(false) }
     var pidiendoHora by remember { mutableStateOf(false) }
     var repeticionesAbiertas by remember { mutableStateOf(false) }
+    var duracionesAbiertas by remember { mutableStateOf(false) }
+    var minutos by remember { mutableStateOf(inicial?.minutos) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -141,6 +143,23 @@ internal fun NuevoRecordatorioSheet(
             }
 
             Spacer(Modifier.height(10.dp))
+            Etiqueta("Duración")
+            Box {
+                CajaValor(duracionTexto(minutos)) { duracionesAbiertas = true }
+                DropdownMenu(expanded = duracionesAbiertas, onDismissRequest = { duracionesAbiertas = false }) {
+                    DURACIONES.forEach { opcion ->
+                        DropdownMenuItem(
+                            text = { Text(duracionTexto(opcion)) },
+                            onClick = {
+                                minutos = opcion
+                                duracionesAbiertas = false
+                            },
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
             Etiqueta("Repetición")
             Box {
                 CajaValor(repeticion.etiqueta) { repeticionesAbiertas = true }
@@ -177,7 +196,7 @@ internal fun NuevoRecordatorioSheet(
                     modifier = Modifier.weight(1f),
                     relleno = true,
                 ) {
-                    if (titulo.isNotBlank()) onGuardar(titulo, kind, fecha, hora, nota, repeticion)
+                    if (titulo.isNotBlank()) onGuardar(titulo, kind, fecha, hora, nota, repeticion, minutos)
                 }
             }
         }
@@ -273,4 +292,15 @@ private fun BotonAncho(
             fontWeight = FontWeight.Black,
         )
     }
+}
+
+/** Las duraciones que ofrece el formulario, en minutos; `null` = ninguna. */
+private val DURACIONES: List<Int?> = listOf(null, 5, 10, 15, 30, 45, 60, 90, 120)
+
+/** "45 min", "1 h", "1 h 30 min" — cómo se muestra una duración. */
+internal fun duracionTexto(minutos: Int?): String = when {
+    minutos == null || minutos <= 0 -> "Sin duración"
+    minutos < 60 -> "$minutos min"
+    minutos % 60 == 0 -> "${minutos / 60} h"
+    else -> "${minutos / 60} h ${minutos % 60} min"
 }
