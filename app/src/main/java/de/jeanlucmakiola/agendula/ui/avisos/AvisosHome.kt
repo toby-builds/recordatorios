@@ -78,7 +78,7 @@ import java.util.Locale
  * El inicio aprobado el 13 dic 2026, tal como está en las cinco capturas:
  * tres botones (HOY, MAÑANA, PRÓXIMO) que tiñen la pantalla entera, la tarjeta
  * grande con la próxima de ese día y sus tres renglones (+10 min, +30 min y
- * Reprogramar), el resto en tarjetas pequeñas, el menú de cuatro al tocar una
+ * Reprogramar), el resto en tarjetas pequeñas, el menú de cinco al tocar una
  * tarjeta, el panel de reprogramar con Eliminar dentro, y la barra de abajo.
  */
 @Composable
@@ -92,6 +92,7 @@ internal fun AvisosHome(
     var dia by rememberSaveable { mutableStateOf(0) }
     var menu by remember { mutableStateOf<AvisoRow?>(null) }
     var panel by remember { mutableStateOf<AvisoRow?>(null) }
+    var editando by remember { mutableStateOf<AvisoRow?>(null) }
     var buscando by rememberSaveable { mutableStateOf(false) }
     var consulta by rememberSaveable { mutableStateOf("") }
     var nuevo by rememberSaveable { mutableStateOf(false) }
@@ -226,6 +227,10 @@ internal fun AvisosHome(
                     menu = null
                     panel = fila
                 },
+                onEditar = {
+                    menu = null
+                    editando = fila
+                },
                 onListo = {
                     viewModel.listo(fila.taskId)
                     menu = null
@@ -239,6 +244,17 @@ internal fun AvisosHome(
                 onGuardar = { titulo, kind, fecha, hora, nota, repeticion, minutos ->
                     viewModel.crear(titulo, kind, fecha, hora, nota, repeticion, minutos)
                     nuevo = false
+                },
+            )
+        }
+
+        editando?.let { fila ->
+            NuevoRecordatorioSheet(
+                onDismiss = { editando = null },
+                inicial = fila,
+                onGuardar = { titulo, kind, fecha, hora, nota, repeticion, minutos ->
+                    viewModel.editar(fila.taskId, titulo, kind, fecha, hora, nota, repeticion, minutos)
+                    editando = null
                 },
             )
         }
@@ -515,7 +531,7 @@ private fun FilaHecha(fila: AvisoRow, paleta: AvisoDia) {
     }
 }
 
-/** El menú de cuatro que abre tocar una tarjeta. */
+/** El menú de cinco que abre tocar una tarjeta. */
 @Composable
 private fun MenuTarjeta(
     fila: AvisoRow,
@@ -523,6 +539,7 @@ private fun MenuTarjeta(
     onCerrar: () -> Unit,
     onPosponer: (Int) -> Unit,
     onReprogramar: () -> Unit,
+    onEditar: () -> Unit,
     onListo: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
@@ -556,6 +573,8 @@ private fun MenuTarjeta(
             FilaMenu(Icons.Outlined.Schedule, "30 minutos", paleta.tinta) { onPosponer(30) }
             Linea(paleta)
             FilaMenu(Icons.Outlined.CalendarToday, "Reprogramar", paleta.tinta, flecha = true) { onReprogramar() }
+            Linea(paleta)
+            FilaMenu(Icons.Outlined.CalendarToday, "Editar", paleta.tinta, flecha = true) { onEditar() }
             Spacer(Modifier.height(16.dp))
             BotonLleno("Listo", paleta.acento, onListo)
         }

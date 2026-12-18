@@ -62,7 +62,9 @@ internal fun NuevoRecordatorioSheet(
             else if (inicial.allDay) null else momento?.toLocalTime()?.withSecond(0)?.withNano(0),
         )
     }
-    var repeticion by remember { mutableStateOf(AvisoRepeat.UNA_VEZ) }
+    var repeticion by remember {
+        mutableStateOf(AvisoRepeat.entries.firstOrNull { it.rrule == inicial?.rrule } ?: AvisoRepeat.UNA_VEZ)
+    }
     var nota by remember { mutableStateOf(inicial?.note.orEmpty()) }
     var pidiendoFecha by remember { mutableStateOf(false) }
     var pidiendoHora by remember { mutableStateOf(false) }

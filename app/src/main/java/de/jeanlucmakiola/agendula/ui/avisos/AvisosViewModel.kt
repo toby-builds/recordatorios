@@ -34,6 +34,8 @@ data class AvisoRow(
     val allDay: Boolean,
     /** La duración en minutos, si la tiene. */
     val minutos: Int? = null,
+    /** La regla de repetición tal como la guarda la tarea, para precargar el editor. */
+    val rrule: String? = null,
     /** Cuándo se marcó como hecha, para la pestaña Terminadas. */
     val hechoMillis: Long? = null,
 )
@@ -83,6 +85,7 @@ class AvisosViewModel @Inject constructor(
                 note = task.description,
                 allDay = task.isAllDay,
                 minutos = task.estimatedMinutes,
+                rrule = task.recurrenceRule,
             )
         }
 
@@ -216,6 +219,14 @@ class AvisosViewModel @Inject constructor(
         }
     }
 
+    /**
+     * La repetición que la hoja de edición muestra para [task]: la de su regla, o
+     * "una sola vez" cuando la regla no es ninguna de las cinco de la app (una
+     * tarea que vino de otro cliente).
+     */
+    private fun repeticionMostrada(task: Task): AvisoRepeat =
+        AvisoRepeat.entries.firstOrNull { it.rrule == task.recurrenceRule } ?: AvisoRepeat.UNA_VEZ
+
     /** Guardar del editor abierto desde una tarjeta: cambia lo que se tocó. */
     fun editar(
         taskId: Long,
@@ -238,7 +249,10 @@ class AvisosViewModel @Inject constructor(
                 listId = lista?.id ?: task.listId,
                 description = nota?.takeIf { it.isNotBlank() },
                 isAllDay = hora == null,
-                rrule = repeat.rrule,
+                // La hoja sólo conoce las cinco repeticiones de la app: si la tarea
+                // trae otra regla y no se tocó la repetición, se deja la suya en vez
+                // de borrarla.
+                rrule = if (repeat == repeticionMostrada(task)) task.recurrenceRule else repeat.rrule,
                 estimatedMinutes = minutos,
             )
             runCatching { repository.updateTask(taskId, form) }
