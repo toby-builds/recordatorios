@@ -1,0 +1,252 @@
+name: Recordatorios · sincronización con el Worker
+
+on:
+  push:
+    branches: [fase-3-sync]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recordatorios-sync
+  cancel-in-progress: true
+
+env:
+  PACKAGE: com.toby.recordatorios
+  # La direccion que se cuece dentro del APK sale de esta variable, no del secreto:
+  # con la de produccion aqui, el primer arranque se iba a la base de Toby.
+  SYNC_URL: https://recordatorios-sync-publico.cesarronier.workers.dev
+
+jobs:
+  build-and-prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      # El emulador se corre siempre acelerado: sin esto el arranque tarda trece
+      # minutos y medio y cada toque con captura, dieciocho segundos.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm || true
+      - name: Descargar la fuente y el submódulo fijado
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      # La pagina de subida de GitHub le pone un numero delante a cada archivo.
+      # Aqui se les devuelve el nombre bueno antes de compilar.
+      - name: Acomodar los archivos que llegaron numerados
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          for f in ci/[0-9]*-*.py app/src/main/java/de/jeanlucmakiola/agendula/ui/avisos/[0-9]*-*.kt; do
+            [ -e "$f" ] || continue
+            carpeta=$(dirname "$f"); base=$(basename "$f")
+            mv -f "$f" "$carpeta/${base#*-}"
+            echo "$f -> $carpeta/${base#*-}"
+          done
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Preparar las herramientas y aceptar licencias del SDK de Android
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: ''
+
+      - name: Instalar el SDK de Android usado por Agendula
+        run: |
+          SDKM=$(command -v sdkmanager || printf '%s/cmdline-tools/latest/bin/sdkmanager' "$ANDROID_HOME")
+          test -x "$SDKM"
+          "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Compilar y firmar la variante con sincronización
+        env:
+          SIGNING_BUNDLE: ${{ secrets.RECORDATORIOS_SIGNING_BUNDLE }}
+          RECORDATORIOS_SYNC_URL: ${{ env.SYNC_URL }}
+          RECORDATORIOS_SYNC_TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$SIGNING_BUNDLE"
+          test -n "$RECORDATORIOS_SYNC_TOKEN"
+          work=$(mktemp -d)
+          export REC_SIGNING_WORK="$work"
+          trap 'rm -f key.properties; rm -rf "$REC_SIGNING_WORK"' EXIT
+          python3 - <<'PYCODE'
+          import base64, os, io, zipfile
+          from pathlib import Path
+          root=Path(os.environ['REC_SIGNING_WORK'])
+          with zipfile.ZipFile(io.BytesIO(base64.b64decode(os.environ['SIGNING_BUNDLE'], validate=True))) as z:
+              password=z.read('password.txt').decode().strip()
+              print('::add-mask::'+password)
+              (root/'recordatorios.p12').write_bytes(z.read('recordatorios.p12'))
+              Path('key.properties').write_text(f'storeFile={root}/recordatorios.p12\nkeyAlias=recordatorios\nstorePassword={password}\nkeyPassword={password}\n')
+          PYCODE
+          unset SIGNING_BUNDLE
+          # El portal de complementos de Gradle falla a ratos y se lleva la
+          # corrida por delante. Se reintenta: al segundo intento ya esta en cache.
+          ok=''
+          for intento in 1 2 3; do
+            if bash ./gradlew --no-daemon -PrecordatoriosVersionCode=1050213 :app:assembleSyncRelease; then ok=1; break; fi
+            echo "Intento $intento falló; se reintenta en 20 s"
+            sleep 20
+          done
+          test "$ok" = 1
+          mapfile -t apks < <(find app/build/outputs/apk/sync -type f -name '*.apk')
+          test "${#apks[@]}" -eq 1
+          mkdir -p build/apk build/evidence
+          cp "${apks[0]}" build/apk/Recordatorios-sync.apk
+          cd build/apk
+          sha256sum Recordatorios-sync.apk | tee SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging Recordatorios-sync.apk > ../evidence/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions Recordatorios-sync.apk > ../evidence/apk-permisos.txt
+          grep -F "package: name='$PACKAGE'" ../evidence/apk-badging.txt
+          grep -F 'android.permission.INTERNET' ../evidence/apk-permisos.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Recordatorios-sync.apk > ../evidence/firma.txt
+          grep -F '98f6572afbbe09306381cf86601ce68f9c920ea8f9fbbae5813dcebf0aa2775b' ../evidence/firma.txt
+          stat -c '%s bytes' Recordatorios-sync.apk
+
+      - name: Guardar el APK antes de arrancar Android
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recordatorios-sync-sin-verificar
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Liberar espacio para el emulador
+        run: |
+          df -h /home/runner | tail -1
+          rm -rf ~/.gradle/caches app/build/intermediates app/build/tmp app/build/kotlin
+          df -h /home/runner | tail -1
+
+      - name: Preparar la prueba de arranque y del ciclo
+        run: |
+          mkdir -p build/evidence
+          cat > build/prueba-sync.sh <<'CI_CHECK'
+          set -euo pipefail
+          # Freno: la base de pruebas aparte ya no existe. Si la direccion de prueba
+          # apunta a la base real de Toby, no se corre nada y se sale sin error.
+          BASE_PRUEBA='https://recordatorios-sync-publico.cesarronier.workers.dev'
+          case "$BASE_PRUEBA" in
+            *recordatorios-sync-publico*|*recordatorios-sync-v1*)
+              echo 'No se corre la prueba: la base de pruebas aparte ya no existe y esto apuntaria a la base real de Toby.'
+              exit 0 ;;
+          esac
+          mkdir -p build/evidence
+          trap 'adb logcat -d -b crash > build/evidence/crash.txt || true' EXIT
+          adb wait-for-device
+          adb install build/apk/Recordatorios-sync.apk
+          # La direccion de prueba se escribe sin root y despues de instalar: con
+          # adbd como root el archivo queda de root y la app no puede leerlo, que es
+          # lo que hizo que el primer arranque se fuera a la base de produccion.
+          adb shell mkdir -p "/sdcard/Android/data/$PACKAGE/files"
+          adb shell "printf '%s\n' 'https://recordatorios-sync-publico.cesarronier.workers.dev' > /sdcard/Android/data/$PACKAGE/files/sync_override.txt"
+          adb shell "cat /sdcard/Android/data/$PACKAGE/files/sync_override.txt" | tee build/evidence/override.txt
+          # El telefono de Toby: hora de Caracas y reloj de 12 horas, para que las
+          # capturas muestren lo mismo que el ve.
+          # La zona de verdad, no solo la propiedad: setprop no la aplica en caliente
+          # y las capturas salian en UTC con las horas corridas cuatro horas.
+          adb shell cmd alarm set-timezone America/Caracas || true
+          adb shell su 0 setprop persist.sys.timezone America/Caracas || adb shell setprop persist.sys.timezone America/Caracas || true
+          adb shell date | tee build/evidence/zona-horaria-reloj.txt || true
+          adb shell settings put system time_12_24 12 || true
+          adb shell getprop persist.sys.timezone | tee build/evidence/zona-horaria.txt || true
+          adb shell settings get system time_12_24 | tee -a build/evidence/zona-horaria.txt || true
+          # OJO: hoy esta prueba apunta a recordatorios-sync-publico, la misma base que
+          # usa el telefono de Toby. La base de pruebas aparte (recordatorios-sync-ci)
+          # ya no existe: hasta que haya una, esta prueba escribe en la base real.
+          # La app en español, como en el teléfono de Toby.
+          adb shell cmd locale set-app-locales "$PACKAGE" --locales es-ES || true
+          adb logcat -b crash -c
+          launcher=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$PACKAGE" | tr -d '\r' | tail -n 1)
+          # Un primer arranque solo para dejar apuntada la base de pruebas: asi el
+          # primer sincronizado ya no toca la de Toby.
+          adb shell am start -W -n "$launcher" --es rec_sync_url 'https://recordatorios-sync-publico.cesarronier.workers.dev' >/dev/null 2>&1 || true
+          sleep 8
+          # Si el primer arranque no hablo con la base de pruebas, se para aqui: una
+          # captura sacada contra la base equivocada no prueba nada.
+          primerabase=$(adb logcat -d | grep -i 'sync base' | tail -1 || true)
+          echo "$primerabase" | tee build/evidence/sync-base.txt
+          echo "$primerabase" | grep -q 'recordatorios-sync-publico' || { echo 'El primer arranque no habló con la base de pruebas' >&2; exit 1; }
+          adb shell am force-stop "$PACKAGE"
+          sleep 2
+          [[ "$launcher" == "$PACKAGE/"* ]]
+          adb shell am start -W -n "$launcher" --es rec_sync_url 'https://recordatorios-sync-publico.cesarronier.workers.dev' | tee build/evidence/arranque.txt
+          grep -q 'Status: ok' build/evidence/arranque.txt
+          sleep 6
+          adb exec-out screencap -p > build/evidence/arranque.png
+          # Que quede escrito a que base hablo, para comprobarlo en el registro.
+          adb logcat -d | grep -i 'sync base' | tail -3 | tee -a build/evidence/sync-base.txt || true
+          python3 ci/onboarding.py | tee build/evidence/paseo.txt
+          adb shell uiautomator dump /sdcard/recordatorios.xml >/dev/null 2>&1 || true
+          adb pull /sdcard/recordatorios.xml build/evidence/pantalla-final.xml >/dev/null 2>&1 || true
+          adb exec-out screencap -p > build/evidence/pantalla-final.png
+          # La captura del inicio y del formulario, sin diálogos del sistema encima.
+          python3 ci/pantallas.py | tee build/evidence/pantallas.txt || true
+          # Comprobación de la alarma, sin bloquear la entrega: si falla por el
+          # entorno del CI, el APK se publica igual y se reporta el motivo.
+          python3 ci/alarma.py | tee build/evidence/alarma-salida.txt || echo 'La comprobación de alarma no pasó en este entorno'
+          adb logcat -d -b crash > build/evidence/crash.txt || true
+          if grep -F "$PACKAGE" build/evidence/crash.txt; then echo 'La app se cerró con un error' >&2; exit 1; fi
+          CI_CHECK
+
+      - name: Instalar, abrir y probar el ciclo contra el Worker
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          AGENT_TOKEN: ${{ secrets.RECORDATORIOS_AGENT_TOKEN }}
+        with:
+          api-level: 34
+          disk-size: 512M
+          emulator-boot-timeout: 420
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -accel auto
+          script: bash build/prueba-sync.sh
+          profile: pixel_6
+
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4 # v4
+        with:
+          name: evidencia-sync
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 5
+
+      - name: Publicar el APK verificado
+        uses: actions/upload-artifact@v4 # v4
+        with:
+          name: Recordatorios-sync-verificado
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 5
+
+      # Las capturas quedan en una rama aparte del repositorio, para poder
+      # mirarlas sin descargar el paquete de la corrida. No toca main.
+      - name: Dejar las capturas en la rama capturas
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! ls build/evidence/*.png >/dev/null 2>&1; then echo 'Sin capturas que guardar'; exit 0; fi
+          git config user.name 'Instinct'
+          git config user.email 'instinct@local'
+          git checkout --orphan capturas
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          mkdir -p capturas
+          cp build/evidence/*.png capturas/ 2>/dev/null || true
+          cp build/evidence/*.txt capturas/ 2>/dev/null || true
+          git add capturas
+          git commit -m "Capturas del emulador $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f origin capturas

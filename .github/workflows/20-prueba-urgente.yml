@@ -1,0 +1,38 @@
+name: Recordatorios 1.6.10 · prueba del aviso urgente
+
+# Corre ci/prueba-urgente.py contra el servidor de produccion con el token del
+# repositorio: crea dos recordatorios de prueba, comprueba que el urgente se
+# aplica solo en el telefono y borra las dos filas al final.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SYNC_URL: https://recordatorios-sync-publico.cesarronier.workers.dev
+
+jobs:
+  prueba-urgente:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Descargar la fuente
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Correr la prueba de punta a punta
+        env:
+          SYNC_URL: ${{ env.SYNC_URL }}
+          SYNC_TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$SYNC_TOKEN"
+          python3 ci/prueba-urgente.py

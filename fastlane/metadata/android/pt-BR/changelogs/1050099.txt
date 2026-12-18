@@ -1,0 +1,13 @@
+### Novidades
+- Visualizações: várias telas iniciais, pela barra ou deslizando.
+- Editar layout: mover, redimensionar, adicionar e remover blocos.
+- Fixar lista ou filtro como visualização ou atalho.
+- Adição rápida com @data e +lista.
+- Filtros com qualquer/todos, grupos e modelos.
+- Tela inicial, grupo Depois, modo compacto, menos animação.
+
+### Alterado
+- Todas mostra concluídas; ícones simples.
+
+### Corrigido
+- Recorrentes atrasadas não se duplicam mais no Lembretes da Apple.

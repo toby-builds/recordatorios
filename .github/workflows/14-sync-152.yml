@@ -1,0 +1,123 @@
+name: Recordatorios 1.5.2 · compilar, firmar y probar en el emulador
+
+# La 1.5.2 cambia una sola cosa: el latido de cuarenta y cinco segundos pasa a
+# una comprobacion de fondo cada quince minutos. Esto compila la variante `sync`,
+# la firma con el secreto del repositorio, la prueba en el emulador y deja el
+# APK como artefacto. No publica nada en ninguna rama.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PACKAGE: com.toby.recordatorios
+  SYNC_URL: https://recordatorios-sync-publico.cesarronier.workers.dev
+
+jobs:
+  compilar-y-probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Descargar la fuente y el submodulo fijado
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Preparar las herramientas del SDK de Android
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Instalar el SDK de Android
+        run: |
+          SDKM=$(command -v sdkmanager || printf '%s/cmdline-tools/latest/bin/sdkmanager' "$ANDROID_HOME")
+          test -x "$SDKM"
+          "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Compilar y firmar la variante sync
+        env:
+          SIGNING_BUNDLE: ${{ secrets.RECORDATORIOS_SIGNING_BUNDLE }}
+          RECORDATORIOS_SYNC_URL: ${{ env.SYNC_URL }}
+          RECORDATORIOS_SYNC_TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$SIGNING_BUNDLE"
+          test -n "$RECORDATORIOS_SYNC_TOKEN"
+          work=$(mktemp -d)
+          export REC_SIGNING_WORK="$work"
+          trap 'rm -f key.properties; rm -rf "$REC_SIGNING_WORK"' EXIT
+          python3 - <<'PYCODE'
+          import base64, os, io, zipfile
+          from pathlib import Path
+          root=Path(os.environ['REC_SIGNING_WORK'])
+          with zipfile.ZipFile(io.BytesIO(base64.b64decode(os.environ['SIGNING_BUNDLE'], validate=True))) as z:
+              password=z.read('password.txt').decode().strip()
+              print('::add-mask::'+password)
+              (root/'recordatorios.p12').write_bytes(z.read('recordatorios.p12'))
+              Path('key.properties').write_text(f'storeFile={root}/recordatorios.p12\nkeyAlias=recordatorios\nstorePassword={password}\nkeyPassword={password}\n')
+          PYCODE
+          unset SIGNING_BUNDLE
+          ok=''
+          for intento in 1 2 3; do
+            if bash ./gradlew --no-daemon :app:assembleSyncRelease; then ok=1; break; fi
+            echo "Intento $intento fallo; se reintenta en 20 s"
+            sleep 20
+          done
+          test "$ok" = 1
+          mkdir -p build/apk build/evidence
+          mapfile -t apks < <(find app/build/outputs/apk/sync -type f -name '*.apk')
+          test "${#apks[@]}" -eq 1
+          cp "${apks[0]}" build/apk/Recordatorios-sync.apk
+          cd build/apk
+          sha256sum Recordatorios-sync.apk | tee SHA256SUMS.txt
+          stat -c '%s bytes' Recordatorios-sync.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging Recordatorios-sync.apk > ../evidence/apk-badging.txt
+          grep -E "package: name=|versionCode|versionName" ../evidence/apk-badging.txt | head -3
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Recordatorios-sync.apk > ../evidence/firma.txt
+          grep -F '98f6572afbbe09306381cf86601ce68f9c920ea8f9fbbae5813dcebf0aa2775b' ../evidence/firma.txt
+
+      - name: Guardar el APK compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recordatorios-sync-1.5.2
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Habilitar KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Instalar, abrir y dejarla diez minutos abierta
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          disk-size: 1024M
+          emulator-boot-timeout: 240
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash ci/smoke-sync-152.sh
+          profile: pixel_6
+
+      - name: Guardar la evidencia del emulador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-152
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 5

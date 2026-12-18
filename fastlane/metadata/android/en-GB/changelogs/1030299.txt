@@ -1,0 +1,10 @@
+### Added
+- Choose how much of a task's description reminders show: none, a short preview (new default) or all of it.
+
+### Changed
+- Lists with their own default reminders are marked in the editor and in Settings.
+
+### Fixed
+- With CalDAV sync, Apple Reminders now moves a ticked repeating task on too.
+- Removing a task's last date also removes its reminders.
+- The navigation bar and keyboard no longer cover content.

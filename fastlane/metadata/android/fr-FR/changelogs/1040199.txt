@@ -1,0 +1,5 @@
+### Ajouté
+- Traduction espagnole.
+
+### Modifié
+- Traduction galicienne presque complète.

@@ -1,0 +1,313 @@
+name: aviso puntual
+
+# Crea o borra avisos por la API del servidor, uno o una serie diaria. La clave
+# vive en el secreto del repo y no se imprime.
+
+on:
+  workflow_dispatch:
+    inputs:
+      titulo:
+        required: false
+        default: ''
+      minutos:
+        required: false
+        default: '5'
+      hora:
+        description: 'HH:MM local (America/Caracas), para una serie'
+        required: false
+        default: ''
+      desde:
+        description: 'YYYY-MM-DD, primer dia de la serie'
+        required: false
+        default: ''
+      hasta:
+        description: 'YYYY-MM-DD, ultimo dia de la serie'
+        required: false
+        default: ''
+      seco:
+        description: '1 = solo decir que haria, sin crear'
+        required: false
+        default: ''
+      borrar:
+        description: 'Ids separados por comas, para borrarlos'
+        required: false
+        default: ''
+      mover_id:
+        description: 'Id de la fila a la que moverle la hora'
+        required: false
+        default: ''
+      mover_titulo:
+        description: 'Titulo exacto: mover todas sus filas vivas entre mover_desde y mover_hasta'
+        required: false
+        default: ''
+      mover_desde:
+        description: 'YYYY-MM-DD, primer dia (con mover_titulo)'
+        required: false
+        default: ''
+      mover_hasta:
+        description: 'YYYY-MM-DD, ultimo dia (con mover_titulo)'
+        required: false
+        default: ''
+      mover_fecha:
+        description: 'YYYY-MM-DD de la hora nueva'
+        required: false
+        default: ''
+      mover_hora:
+        description: 'HH:MM local (America/Caracas) de la hora nueva'
+        required: false
+        default: ''
+      listar:
+        description: 'Texto a buscar en el titulo: lista las filas vivas que lo contengan'
+        required: false
+        default: ''
+      renombrar_id:
+        description: 'Id de la fila a la que cambiarle solo el titulo'
+        required: false
+        default: ''
+      titulo_nuevo:
+        description: 'Titulo nuevo para renombrar_id'
+        required: false
+        default: ''
+      renombrar_titulo:
+        description: 'Titulo exacto actual: renombra sus filas vivas desde renombrar_desde'
+        required: false
+        default: ''
+      probar_aviso:
+        description: '1 = mandar un aviso de prueba al tema y decir que respondio Google'
+        required: false
+        default: ''
+      renombrar_desde:
+        description: 'YYYY-MM-DD, primer dia a renombrar (con renombrar_titulo)'
+        required: false
+        default: ''
+      id_regla:
+        description: 'Id al que ponerle regla'
+        required: false
+        default: ''
+      regla:
+        description: 'RRULE sin prefijo, p. ej. FREQ=DAILY'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  crear:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Crear o borrar
+        env:
+          TITULO: ${{ inputs.titulo }}
+          MINUTOS: ${{ inputs.minutos }}
+          HORA: ${{ inputs.hora }}
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+          SECO: ${{ inputs.seco }}
+          BORRAR: ${{ inputs.borrar }}
+          MOVER_ID: ${{ inputs.mover_id }}
+          MOVER_TITULO: ${{ inputs.mover_titulo }}
+          MOVER_DESDE: ${{ inputs.mover_desde }}
+          MOVER_HASTA: ${{ inputs.mover_hasta }}
+          MOVER_FECHA: ${{ inputs.mover_fecha }}
+          MOVER_HORA: ${{ inputs.mover_hora }}
+          LISTAR: ${{ inputs.listar }}
+          RENOMBRAR_ID: ${{ inputs.renombrar_id }}
+          TITULO_NUEVO: ${{ inputs.titulo_nuevo }}
+          RENOMBRAR_TITULO: ${{ inputs.renombrar_titulo }}
+          RENOMBRAR_DESDE: ${{ inputs.renombrar_desde }}
+          PROBAR_AVISO: ${{ inputs.probar_aviso }}
+          ID_REGLA: ${{ inputs.id_regla }}
+          REGLA: ${{ inputs.regla }}
+          TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$TOKEN"
+          python3 - <<'PYCODE'
+          import datetime, json, os, time, urllib.request, uuid, zoneinfo
+          token = os.environ['TOKEN']
+          base = 'https://recordatorios-sync-publico.cesarronier.workers.dev'
+          tz = zoneinfo.ZoneInfo('America/Caracas')
+
+          def api(metodo, ruta, cuerpo=None):
+              datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
+              req = urllib.request.Request(base + ruta, data=datos, method=metodo, headers={
+                  'Authorization': 'Bearer ' + token,
+                  'Idempotency-Key': str(uuid.uuid4()),
+                  'Content-Type': 'application/json',
+                  'User-Agent': 'recordatorios-api/1.0'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status, r.read().decode()
+
+          def vivas():
+              ultima, cursor = {}, 0
+              for _ in range(30):
+                  _, cuerpo = api('GET', '/recordatorios?desde=%d' % cursor)
+                  datos = json.loads(cuerpo)
+                  for cambio in datos.get('cambios', []):
+                      item = cambio.get('item') or {}
+                      ultima[item.get('id')] = item
+                  cursor = datos.get('cursor', cursor)
+                  if not datos.get('hayMas'):
+                      break
+              return [i for i in ultima.values() if not i.get('deletedAt')]
+
+          seco = os.environ.get('SECO', '').strip() == '1'
+          borrar = [x.strip() for x in os.environ.get('BORRAR', '').split(',') if x.strip()]
+          titulo = os.environ.get('TITULO', '').strip()
+          hora = os.environ.get('HORA', '').strip()
+          desde = os.environ.get('DESDE', '').strip()
+          hasta = os.environ.get('HASTA', '').strip()
+
+          probar_aviso = os.environ.get('PROBAR_AVISO', '').strip() == '1'
+          listar = os.environ.get('LISTAR', '').strip()
+          renombrar_id = os.environ.get('RENOMBRAR_ID', '').strip()
+          titulo_nuevo = os.environ.get('TITULO_NUEVO', '').strip()
+          renombrar_titulo = os.environ.get('RENOMBRAR_TITULO', '').strip()
+          renombrar_desde = os.environ.get('RENOMBRAR_DESDE', '').strip()
+          id_regla = os.environ.get('ID_REGLA', '').strip()
+          regla = os.environ.get('REGLA', '').strip()
+          mover_id = os.environ.get('MOVER_ID', '').strip()
+          mover_fecha = os.environ.get('MOVER_FECHA', '').strip()
+          mover_hora = os.environ.get('MOVER_HORA', '').strip()
+          mover_titulo = os.environ.get('MOVER_TITULO', '').strip()
+          mover_desde = os.environ.get('MOVER_DESDE', '').strip()
+          mover_hasta = os.environ.get('MOVER_HASTA', '').strip()
+          def cuando_local(ms):
+              return datetime.datetime.fromtimestamp(ms / 1000, tz).strftime('%Y-%m-%d %H:%M')
+
+          if probar_aviso:
+              # Manda un aviso de prueba al tema y ensena lo que responde el worker, con el
+              # identificador que devuelve Google. No crea ni toca ningun recordatorio.
+              print('AVISO ' + str(api('POST', '/aviso', {})))
+          elif listar:
+              # Solo lectura: dice que filas vivas llevan ese texto, con su hora y su regla.
+              encontradas = 0
+              for fila in sorted(vivas(), key=lambda f: f['dueAt']):
+                  if listar.lower() not in str(fila.get('title', '')).lower():
+                      continue
+                  encontradas += 1
+                  print('FILA %s | %s | %s | %s | regla=%s | rev=%s' % (
+                      fila['id'], cuando_local(fila['dueAt']), fila.get('title', ''),
+                      fila.get('kind', ''), fila.get('rule', 'none'), fila.get('rev')))
+              print('TOTAL encontradas=%d' % encontradas)
+          elif renombrar_id and titulo_nuevo:
+              existentes = {i['id']: i for i in vivas()}
+              fila = existentes.get(renombrar_id)
+              if not fila:
+                  print('NO ENCONTRADO ' + renombrar_id)
+              else:
+                  print('ANTES %s | %s | %s | regla=%s' % (
+                      fila['id'], cuando_local(fila['dueAt']), fila.get('title', ''), fila.get('rule', 'none')))
+                  if seco:
+                      print('RENOMBRARIA a ' + titulo_nuevo)
+                  else:
+                      print('RENOMBRAR ' + str(api('PATCH', '/recordatorios/' + renombrar_id, {
+                          'rev': fila['rev'], 'title': titulo_nuevo, 'dueAt': fila['dueAt'],
+                          'notes': fila.get('notes', ''), 'kind': fila.get('kind', 'personal'),
+                          'rule': fila.get('rule', 'none')})))
+          elif renombrar_titulo and titulo_nuevo and renombrar_desde:
+              # Cambia SOLO el titulo de las filas vivas con ese titulo exacto, desde ese dia
+              # en adelante. La hora, el canal, la nota y la regla van tal cual estaban.
+              desde_r = datetime.date.fromisoformat(renombrar_desde)
+              cambiadas = 0
+              for fila in sorted(vivas(), key=lambda f: f['dueAt']):
+                  if fila.get('title') != renombrar_titulo:
+                      continue
+                  dia = datetime.datetime.fromtimestamp(fila['dueAt'] / 1000, tz).date()
+                  if dia < desde_r:
+                      continue
+                  if seco:
+                      print('RENOMBRARIA %s | %s -> %s' % (fila['id'], cuando_local(fila['dueAt']), titulo_nuevo))
+                  else:
+                      print('RENOMBRAR %s | %s | %s' % (fila['id'], cuando_local(fila['dueAt']), str(api('PATCH', '/recordatorios/' + fila['id'], {
+                          'rev': fila['rev'], 'title': titulo_nuevo, 'dueAt': fila['dueAt'],
+                          'notes': fila.get('notes', ''), 'kind': fila.get('kind', 'personal'),
+                          'rule': fila.get('rule', 'none')}))))
+                  cambiadas += 1
+              print('TOTAL renombradas=%d' % cambiadas)
+          elif mover_titulo and mover_hora and mover_desde and mover_hasta:
+              hh, mm = mover_hora.split(':')
+              desde_d = datetime.date.fromisoformat(mover_desde)
+              hasta_d = datetime.date.fromisoformat(mover_hasta)
+              movidas = 0
+              for fila in vivas():
+                  if fila.get('title') != mover_titulo:
+                      continue
+                  dia = datetime.datetime.fromtimestamp(fila['dueAt'] / 1000, tz).date()
+                  if not (desde_d <= dia <= hasta_d):
+                      continue
+                  cuando = datetime.datetime.combine(dia, datetime.time(int(hh), int(mm)), tzinfo=tz)
+                  due = int(cuando.timestamp() * 1000)
+                  if due == fila['dueAt']:
+                      print('YA ESTA ' + cuando.strftime('%Y-%m-%d %H:%M'))
+                      continue
+                  print('MOVER ' + fila['id'] + ' ' + cuando.strftime('%Y-%m-%d %H:%M') + ' ' + str(api('PATCH', '/recordatorios/' + fila['id'], {
+                      'rev': fila['rev'], 'title': fila['title'], 'dueAt': due,
+                      'notes': fila.get('notes', ''), 'kind': fila.get('kind', 'personal'),
+                      'rule': fila.get('rule', 'none')})))
+                  movidas += 1
+              print('TOTAL movidas=%d' % movidas)
+          elif mover_id and mover_fecha and mover_hora:
+              existentes = {i['id']: i for i in vivas()}
+              fila = existentes.get(mover_id)
+              if not fila:
+                  print('NO ENCONTRADO ' + mover_id)
+              else:
+                  hh, mm = mover_hora.split(':')
+                  cuando = datetime.datetime.combine(
+                      datetime.date.fromisoformat(mover_fecha),
+                      datetime.time(int(hh), int(mm)), tzinfo=tz)
+                  due = int(cuando.timestamp() * 1000)
+                  print('MOVER ' + mover_id + ' a ' + cuando.strftime('%Y-%m-%d %H:%M') + ' ' + str(api('PATCH', '/recordatorios/' + mover_id, {
+                      'rev': fila['rev'], 'title': fila['title'], 'dueAt': due,
+                      'notes': fila.get('notes', ''), 'kind': fila.get('kind', 'personal'),
+                      'rule': fila.get('rule', 'none')})))
+          elif id_regla and regla:
+              existentes = {i['id']: i for i in vivas()}
+              fila = existentes.get(id_regla)
+              if not fila:
+                  print('NO ENCONTRADO ' + id_regla)
+              else:
+                  print('REGLA ' + id_regla, api('PATCH', '/recordatorios/' + id_regla, {
+                      'rev': fila['rev'], 'title': fila['title'], 'dueAt': fila['dueAt'],
+                      'notes': fila.get('notes', ''), 'kind': fila.get('kind', 'personal'), 'rule': regla}))
+          elif borrar:
+              existentes = {i['id']: i for i in vivas()}
+              for uid in borrar:
+                  fila = existentes.get(uid)
+                  if not fila:
+                      print('NO ENCONTRADO ' + uid)
+                      continue
+                  print('BORRAR ' + uid, api('DELETE', '/recordatorios/' + uid, {'rev': fila['rev']}))
+          elif titulo and hora and desde and hasta:
+              ya = {(i['title'], i['dueAt']) for i in vivas()}
+              dia = datetime.date.fromisoformat(desde)
+              fin = datetime.date.fromisoformat(hasta)
+              hh, mm = hora.split(':')
+              creadas = saltadas = 0
+              while dia <= fin:
+                  cuando = datetime.datetime.combine(dia, datetime.time(int(hh), int(mm)), tzinfo=tz)
+                  due = int(cuando.timestamp() * 1000)
+                  if (titulo, due) in ya:
+                      print('YA ESTA ' + cuando.strftime('%Y-%m-%d %H:%M'))
+                      saltadas += 1
+                  elif seco:
+                      print('CREARIA ' + cuando.strftime('%Y-%m-%d %H:%M'))
+                      creadas += 1
+                  else:
+                      estado, cuerpo = api('POST', '/recordatorios', {
+                          'id': str(uuid.uuid4()), 'title': titulo, 'dueAt': due,
+                          'notes': '', 'kind': 'personal', 'rule': 'none'})
+                      print('CREADA ' + cuando.strftime('%Y-%m-%d %H:%M') + ' HTTP ' + str(estado))
+                      creadas += 1
+                  dia += datetime.timedelta(days=1)
+              print('TOTAL creadas=%d saltadas=%d' % (creadas, saltadas))
+          else:
+              uid = str(uuid.uuid4())
+              due = int(time.time() * 1000) + int(os.environ.get('MINUTOS') or 5) * 60_000
+              print(api('POST', '/recordatorios', {
+                  'id': uid, 'title': titulo, 'dueAt': due,
+                  'notes': '', 'kind': 'personal', 'rule': 'none'}))
+              print('ID=' + uid)
+          PYCODE

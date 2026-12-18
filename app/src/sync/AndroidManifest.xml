@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The one thing `offline` does without: a network for the Worker. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- Starts the two-way sync when the process starts, so a reminder
+             created elsewhere is on screen the next time the app opens. -->
+        <!-- La alarma propia: despierta el proceso cada cuantos minutos para
+             consultar el feed sin depender de WorkManager ni de Google. -->
+        <receiver
+            android:name=".data.sync.SyncAlarmReceiver"
+            android:exported="false" />
+
+        <!-- El despertador de Google: recibe el aviso del servidor y pide una bajada.
+             Sustituye al servicio en primer plano y a su notificacion fija. -->
+        <service
+            android:name=".data.sync.push.AvisosFcm"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- El boton de Ajustes: manda un aviso de prueba y anota la respuesta. -->
+        <receiver
+            android:name=".data.sync.push.PruebaAvisoReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="de.jeanlucmakiola.agendula.PRUEBA_AVISO" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".data.sync.SyncBootstrap"
+            android:authorities="${applicationId}.recordatorios-sync"
+            android:exported="false"
+            android:initOrder="200" />
+    </application>
+</manifest>

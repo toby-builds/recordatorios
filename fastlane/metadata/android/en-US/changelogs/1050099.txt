@@ -1,0 +1,13 @@
+### Added
+- Views: several home screens, switched from the top bar or by swiping.
+- Edit layout: move, resize, add and remove blocks.
+- Pin a list or filter as a view or launcher shortcut.
+- Quick-add with @date and +list.
+- Filters with any/all, groups and templates.
+- Start screen, Later group, compact density, reduce motion.
+
+### Changed
+- All shows completed tasks; plain top-bar icons.
+
+### Fixed
+- Overdue repeating tasks no longer duplicate in Apple Reminders.

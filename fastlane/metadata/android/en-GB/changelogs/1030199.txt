@@ -1,0 +1,6 @@
+### Changed
+- Ticking off a repeating task moves it on to its next date and keeps a completed copy, so other apps and server web views see it as done.
+
+### Fixed
+- With tasks.org, repeating tasks keep their rule: editing one no longer removes it and ticking one off no longer ends the series.
+- With tasks.org and OpenTasks, the editor shows the repeat rule and your list order is kept.

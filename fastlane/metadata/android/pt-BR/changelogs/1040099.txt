@@ -1,0 +1,15 @@
+### Novidades
+- Agrupe e pesquise tarefas.
+- Backups automáticos.
+- Repita a partir da data de conclusão.
+- Datas padrão para novas tarefas.
+- Lembretes persistentes, ou imediatos quando já passou.
+- Escolha até quando "A seguir" mostra.
+
+### Alterações
+- Data e hora separadas; início e vencimento podem ficar sem hora.
+
+### Correções
+- Lembretes padrão valem para tarefas só com início.
+- O teclado não deixa mais as listas pela metade.
+- Contas all-inkl.com encontram sua lista.

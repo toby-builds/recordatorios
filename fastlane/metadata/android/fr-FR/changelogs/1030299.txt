@@ -1,0 +1,10 @@
+### Nouveautés
+- Choisissez ce que les rappels montrent de la description : rien, un aperçu (par défaut) ou tout.
+
+### Modifications
+- Les listes avec leurs propres rappels par défaut sont signalées dans l’éditeur et les réglages.
+
+### Corrections
+- Avec la synchro CalDAV, Rappels d’Apple avance aussi une tâche récurrente cochée.
+- Retirer la dernière date d’une tâche retire ses rappels.
+- La barre de navigation et le clavier ne masquent plus le contenu.

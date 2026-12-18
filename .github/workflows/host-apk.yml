@@ -1,0 +1,44 @@
+name: Sacar el host de los APK entregados
+on: workflow_dispatch
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar el APK de las 12:56
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 49137246128
+          name: apk-prueba
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: a1256
+      - name: Bajar el APK de la 1:46
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 49142581668
+          name: Recordatorios-sync-verificado
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: a1346
+      - name: Sacar las direcciones grabadas
+        run: |
+          set -euo pipefail
+          mkdir -p salida
+          for d in a1256 a1346; do
+            apk=$(find "$d" -type f -name '*.apk' | head -1)
+            printf 'archivo %s: %s\n' "$d" "$apk" > "salida/$d.txt"
+            unzip -o -q "$apk" -d "dex_$d"
+            grep -a -o 'https://[a-z0-9.-]*workers\.dev' "dex_$d/classes.dex" | sort -u >> "salida/$d.txt" || true
+          done
+          cat salida/*.txt
+      - name: Dejar el resultado en la rama
+        run: |
+          set -euo pipefail
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git checkout -b hosts-apk
+          git add salida
+          git commit -m "Host grabado en los APK de las 12:56 y la 1:46"
+          git push -f origin hosts-apk

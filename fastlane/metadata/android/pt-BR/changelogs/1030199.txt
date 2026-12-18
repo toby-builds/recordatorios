@@ -1,0 +1,6 @@
+### Alterações
+- Concluir uma tarefa recorrente a leva para a próxima data e mantém uma cópia concluída, para que outros apps e a web do servidor a vejam como feita.
+
+### Correções
+- Com o tasks.org, tarefas recorrentes mantêm a regra: editar não a remove mais e concluir não encerra mais a série inteira.
+- Com tasks.org e OpenTasks, o editor mostra a repetição e a ordem das listas é mantida.

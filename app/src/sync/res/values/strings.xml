@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- This build does sync, so the offline claim of the shared copy would be a lie. -->
+    <string name="onboarding_welcome_offline_title">Sincronizado con tu servidor</string>
+    <string name="onboarding_welcome_offline_body">Esta versión de Recordatorios guarda tus recordatorios en tu propia cuenta y los mantiene iguales en el teléfono y en el servidor.</string>
+</resources>

@@ -1,0 +1,13 @@
+### Novedades
+- Vistas: varias pantallas de inicio, desde la barra o deslizando.
+- Editar diseño: mover, redimensionar, añadir y quitar bloques.
+- Fijar una lista o filtro como vista o acceso directo.
+- Añadido rápido con @fecha y +lista.
+- Filtros con cualquiera/todos, grupos y plantillas.
+- Pantalla de inicio, Más tarde, modo compacto, menos animación.
+
+### Cambios
+- Todas muestra completadas; iconos simples.
+
+### Corregido
+- Repetidas atrasadas ya no se duplican en Recordatorios de Apple.

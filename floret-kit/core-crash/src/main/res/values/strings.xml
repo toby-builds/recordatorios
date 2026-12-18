@@ -1,0 +1,20 @@
+<resources>
+    <!--
+      Generic crash-report UI strings shared by the family. App-agnostic: the
+      app's display name is injected as %1$s from CrashConfig.appLabel, so these
+      read correctly for any app. Issue-tracker URLs are NOT here — they are
+      per-app and come from CrashConfig. Neither is the prefilled issue's title
+      or body: that text is posted to the tracker rather than shown in the app,
+      so it is fixed English in CrashReportSubmit.kt and never translated.
+      Apps may override any of the strings below.
+    -->
+    <string name="crash_dialog_title">%1$s crashed</string>
+    <string name="crash_dialog_message">%1$s closed unexpectedly last time. You can help fix it by sending this report as an issue. It stays on your device until you choose to share it, and includes no personal data or app content — only the technical details below.</string>
+    <string name="crash_dialog_report">Report</string>
+    <string name="crash_dialog_dismiss">Not now</string>
+    <string name="crash_report_clip_label">%1$s crash report</string>
+    <string name="crash_report_copied">Report copied to your clipboard</string>
+    <string name="crash_report_open_failed">Couldn\'t open the issue tracker. The report is on your clipboard.</string>
+    <!-- Fallback app label if the dialog is shown before install() (should not happen). -->
+    <string name="crash_app_fallback">The app</string>
+</resources>

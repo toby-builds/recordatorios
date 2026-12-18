@@ -1,0 +1,13 @@
+### Nouveautés
+- Serveurs perso avec certificat auto-signé ou en http.
+- Nommer les comptes, tirer pour synchroniser, replier les sections.
+- Un thème noir pur pour les écrans AMOLED.
+- Agendula peut s'afficher « Tasks » dans le lanceur.
+- Les rappels affichent la description de la tâche.
+
+### Modifications
+- Aujourd'hui montre aussi les tâches débutées ou finies du jour.
+
+### Corrections
+- Cocher une tâche, où que ce soit, annule son rappel.
+- L'écran de démarrage suit le thème de l'appli.

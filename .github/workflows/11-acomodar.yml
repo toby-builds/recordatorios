@@ -1,0 +1,60 @@
+name: Acomodar los archivos subidos
+
+# Los archivos que se suben por la pagina de GitHub llegan con un numero
+# delante ("1-AvisosHome.kt"). Este flujo les devuelve su nombre bueno y deja
+# el arbol como tiene que estar. Se lanza a mano desde la pestana Actions.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acomodar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Devolverle a cada archivo su nombre
+        run: |
+          set -euo pipefail
+          cd app/src/main/java/de/jeanlucmakiola/agendula/ui/avisos
+          for f in [0-9]*-*.kt; do
+            [ -e "$f" ] || continue
+            destino="${f#*-}"
+            if git ls-files --error-unmatch "$destino" >/dev/null 2>&1; then git rm -q "$destino"; fi
+            git mv "$f" "$destino"
+            echo "$f -> $destino"
+          done
+          cd "$GITHUB_WORKSPACE/ci"
+          for f in [0-9]*-*.py; do
+            [ -e "$f" ] || continue
+            destino="${f#*-}"
+            if git ls-files --error-unmatch "$destino" >/dev/null 2>&1; then git rm -q "$destino"; fi
+            git mv "$f" "$destino"
+            echo "$f -> $destino"
+          done
+
+      - name: Lo mismo con los flujos
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/.github/workflows"
+          for f in [0-9]*-*.yml; do
+            [ -e "$f" ] || continue
+            destino="${f#*-}"
+            if git ls-files --error-unmatch "$destino" >/dev/null 2>&1; then git rm -q "$destino"; fi
+            git mv "$f" "$destino"
+            echo "$f -> $destino"
+          done
+
+      - name: Empujar a main
+        run: |
+          set -euo pipefail
+          git config user.name 'Instinct'
+          git config user.email 'instinct@local'
+          if git diff --cached --quiet; then echo 'Nada que acomodar'; exit 0; fi
+          git commit -m 'Cada archivo con su nombre'
+          git push origin HEAD:main

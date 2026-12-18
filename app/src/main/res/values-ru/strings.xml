@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recordatorios</string>
+    <string name="task_untitled">Задача без имени</string>
+    <string name="back">Назад</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="tasks_title">Задачи</string>
+    <string name="task_list_empty">Здесь пока нет задач.</string>
+    <string name="task_list_failure">Невозможно загрузить эти задачи.</string>
+    <string name="smart_no_date">Без даты</string>
+    <string name="smart_completed">Завершено</string>
+    <string name="task_detail_title">Задача</string>
+    <string name="task_detail_not_found">Задачи больше не существует.</string>
+    <string name="edit">Редактировать</string>
+    <string name="field_description">Описание</string>
+    <string name="edit_save_failed">Не удалось сохранить. Попробуйте снова.</string>
+    <string name="add_task_hint">Добавить задачу</string>
+    <string name="add_subtask_hint">Добавить подзадачу</string>
+    <string name="cd_add_task">Добавить задачу</string>
+    <string name="cd_complete">Завершить</string>
+    <string name="cd_reopen">Открыть заново</string>
+    <string name="task_deleted">Удалено</string>
+    <string name="task_completed">Завершено</string>
+    <string name="cd_repeats">Повторить</string>
+    <string name="shortcut_new_task">Новая задача</string>
+    <string name="shortcut_today">Сегодня</string>
+    <string name="qs_tile_new_task">Новая задача</string>
+    <string name="lists_reorder">Переопределить список</string>
+    <string name="lists_reorder_done">Завершить переопределение</string>
+    <string name="app_name_tasks_alias">Задачи</string>
+    <string name="lists_reorder_handle">Перетащите, чтобы изменить порядок</string>
+    <string name="sort_title">Сортировать по</string>
+    <string name="view_options_title">Сортировать и фильтровать</string>
+    <string name="view_filter_tags">Фильтр по тегу</string>
+    <string name="view_filter_clear">Очистить фильтр</string>
+    <string name="sort_due">Срок выполнения</string>
+</resources>

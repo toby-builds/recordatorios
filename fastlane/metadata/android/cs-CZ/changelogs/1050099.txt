@@ -1,0 +1,13 @@
+### Přidáno
+- Pohledy: více domovských obrazovek, z lišty nebo přejetím.
+- Úprava rozložení: přesun, velikost, přidání a odebrání bloků.
+- Připnutí seznamu nebo filtru jako pohledu či zkratky.
+- Rychlé přidání s @datum a +seznam.
+- Filtry libovolný/všechny, skupiny a šablony.
+- Úvodní obrazovka, Později, kompaktní režim, méně animací.
+
+### Změněno
+- Vše ukazuje dokončené; jednoduché ikony.
+
+### Opraveno
+- Opakované úkoly po termínu se v Připomínkách Apple nezdvojují.

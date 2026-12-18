@@ -1,0 +1,13 @@
+### Neu
+- Eigene Server mit selbstsigniertem Zertifikat oder über http.
+- Konten benennen, zum Synchronisieren ziehen, Listenabschnitte einklappen.
+- Ein reines Schwarz-Design für AMOLED-Displays.
+- Agendula kann im Launcher als „Tasks“ erscheinen.
+- Erinnerungen zeigen die Beschreibung der Aufgabe.
+
+### Geändert
+- Heute zeigt auch heute beginnende und heute erledigte Aufgaben.
+
+### Behoben
+- Abhaken, egal wo, beendet die Erinnerung der Aufgabe.
+- Der Startbildschirm folgt dem App-Design.

@@ -1,0 +1,10 @@
+### Neu
+- Wähle, wie viel der Beschreibung Erinnerungen zeigen: nichts, eine Vorschau (Standard) oder alles.
+
+### Geändert
+- Listen mit eigenen Standarderinnerungen sind im Editor und in den Einstellungen markiert.
+
+### Behoben
+- Mit CalDAV-Sync rückt auch Apple Erinnerungen abgehakte wiederkehrende Aufgaben vor.
+- Ohne Datum verliert eine Aufgabe auch ihre Erinnerungen.
+- Navigationsleiste und Tastatur verdecken keine Inhalte mehr.

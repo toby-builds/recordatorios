@@ -1,0 +1,40 @@
+name: Dejar la regla del emulador en el README
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  readme:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Escribir la regla
+        run: |
+          set -euo pipefail
+          if grep -q 'siempre acelerado' README.md; then echo 'Ya estaba'; exit 0; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          t = p.read_text()
+          linea = ("\n> Regla del proyecto: el emulador se corre **siempre acelerado**. "
+                   "El paso `Enable KVM` va al principio del job, antes de lanzarlo; sin eso "
+                   "el arranque tarda trece minutos y medio y cada toque con captura, "
+                   "dieciocho segundos.\n")
+          if '### Build from source' in t:
+              t = t.replace('### Build from source', linea + '\n### Build from source', 1)
+          else:
+              t = t + linea
+          p.write_text(t)
+          PY
+      - name: Empujar
+        run: |
+          set -euo pipefail
+          git config user.name 'Instinct'
+          git config user.email 'instinct@local'
+          git add README.md
+          if git diff --cached --quiet; then echo 'Nada que cambiar'; exit 0; fi
+          git commit -m 'La regla del emulador acelerado, escrita en el README'
+          git push origin HEAD:main

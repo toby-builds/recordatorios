@@ -1,0 +1,162 @@
+name: Recordatorios · firma y verificación Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recordatorios-fase2-firmada
+  cancel-in-progress: true
+
+jobs:
+  build-and-open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PACKAGE: com.toby.recordatorios
+    steps:
+      # El emulador se corre siempre acelerado: sin esto el arranque tarda trece
+      # minutos y medio y cada toque con captura, dieciocho segundos.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm || true
+      - name: Descargar la fuente y el submódulo fijado
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Preparar las herramientas y aceptar licencias del SDK de Android
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: ''
+
+      - name: Instalar el SDK de Android usado por Agendula
+        run: |
+          SDKM=$(command -v sdkmanager || printf '%s/cmdline-tools/latest/bin/sdkmanager' "$ANDROID_HOME")
+          test -x "$SDKM"
+          "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Compilar y firmar exclusivamente con el secreto del repositorio
+        env:
+          SIGNING_BUNDLE: ${{ secrets.RECORDATORIOS_SIGNING_BUNDLE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$SIGNING_BUNDLE"
+          work=$(mktemp -d)
+          export REC_SIGNING_WORK="$work"
+          trap 'rm -f key.properties; rm -rf "$REC_SIGNING_WORK"' EXIT
+          python3 - <<'PYCODE'
+          import base64, os, io, zipfile
+          from pathlib import Path
+          root=Path(os.environ['REC_SIGNING_WORK'])
+          with zipfile.ZipFile(io.BytesIO(base64.b64decode(os.environ['SIGNING_BUNDLE'], validate=True))) as z:
+              password=z.read('password.txt').decode().strip()
+              print('::add-mask::'+password)
+              (root/'recordatorios.p12').write_bytes(z.read('recordatorios.p12'))
+              Path('key.properties').write_text(f'storeFile={root}/recordatorios.p12\nkeyAlias=recordatorios\nstorePassword={password}\nkeyPassword={password}\n')
+          PYCODE
+          unset SIGNING_BUNDLE
+          bash ./gradlew --no-daemon :app:assembleOfflineRelease
+          # Make a second version using the same ID and key to prove updates install in place.
+          mkdir -p build/apk build/evidence build/update-test
+          find app/build/outputs/apk/offline -name '*.apk' -exec cp {} build/update-test/version-original.apk \;
+          bash ./gradlew --no-daemon -PrecordatoriosVersionCode=1050200 :app:assembleOfflineRelease
+          find app/build/outputs/apk/offline -name '*.apk' -exec cp {} build/update-test/version-siguiente.apk \;
+          cp build/update-test/version-original.apk $(find app/build/outputs/apk/offline -type f -name '*.apk')
+          mapfile -t apks < <(find app/build/outputs/apk/offline -type f -name '*.apk')
+          test "${#apks[@]}" -eq 1
+          mkdir -p build/apk build/evidence
+          cp "${apks[0]}" build/apk/Recordatorios.apk
+          cd build/apk
+          sha256sum Recordatorios.apk | tee SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging Recordatorios.apk > ../evidence/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions Recordatorios.apk > ../evidence/apk-permisos.txt
+          grep -F "package: name='$PACKAGE'" ../evidence/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Recordatorios.apk > ../evidence/firma.txt
+          grep -F '98f6572afbbe09306381cf86601ce68f9c920ea8f9fbbae5813dcebf0aa2775b' ../evidence/firma.txt
+          stat -c '%s bytes' Recordatorios.apk
+          if grep -E 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_NETWORK_STATE|CHANGE_WIFI_STATE)' ../evidence/apk-permisos.txt; then
+            echo 'La variante offline no debe pedir permisos de red' >&2
+            exit 1
+          fi
+
+      - name: Guardar candidato privado antes de arrancar Android
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Recordatorios-firmado-sin-verificar
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Preparar comprobaciones del emulador
+        run: |
+          mkdir -p build
+          cat > build/smoke-arranque.sh <<'CI_CHECK'
+          set -euo pipefail
+          mkdir -p build/evidence
+          trap 'adb logcat -d -b crash > build/evidence/crash.txt || true' EXIT
+          adb install build/apk/Recordatorios.apk
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = '1'
+          adb logcat -b crash -c
+          launcher=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$PACKAGE" | tr -d '\r' | tail -n 1)
+          [[ "$launcher" == "$PACKAGE/"* ]]
+          adb shell am start -W -n "$launcher" | tee build/evidence/arranque.txt
+          grep -q 'Status: ok' build/evidence/arranque.txt
+          for attempt in {1..15}; do
+            adb shell dumpsys activity activities > build/evidence/activity.txt
+            adb shell uiautomator dump /sdcard/recordatorios.xml >/tmp/recordatorios-ui-dump.txt
+            adb pull /sdcard/recordatorios.xml build/evidence/pantalla.xml
+            if grep -E '(mResumedActivity|topResumedActivity)' build/evidence/activity.txt | grep -F "$PACKAGE/" && grep -F "package=\"$PACKAGE\"" build/evidence/pantalla.xml && grep -Eq '(text|content-desc)="[[:alnum:]][^"]*"' build/evidence/pantalla.xml; then break; fi
+            if [ "$attempt" -eq 15 ]; then echo 'La pantalla no llegó a abrirse' >&2; exit 1; fi
+            sleep 2
+          done
+          adb exec-out screencap -p > build/evidence/arranque.png
+          adb logcat -d -b crash > build/evidence/crash.txt
+          if grep -F "$PACKAGE" build/evidence/crash.txt; then echo 'La app se cerró con un error al arrancar' >&2; exit 1; fi
+          echo 'APK instalado; ventana de la app visible con el teléfono sin red' | tee -a build/evidence/arranque.txt
+          CI_CHECK
+
+      - name: Instalar y abrir el APK real sin Wi-Fi ni datos
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          disk-size: 1024M
+          emulator-boot-timeout: 180
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash build/smoke-arranque.sh && python3 ci/verify-editor.py && adb install -r build/update-test/version-siguiente.apk && adb shell dumpsys package "$PACKAGE" > build/evidence/actualizacion.txt && grep -F 'versionCode=1050200' build/evidence/actualizacion.txt
+          profile: pixel_6
+
+      - name: Guardar evidencia de la prueba de arranque
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: evidencia-arranque
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 5
+
+      - name: Habilitar la descarga solo después del arranque verificado
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Recordatorios-firmado-verificado
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 5

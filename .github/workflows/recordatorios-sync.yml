@@ -1,0 +1,330 @@
+name: Recordatorios · sincronización con el Worker
+
+on:
+  push:
+    branches: [fase-3-sync]
+  workflow_dispatch:
+    inputs:
+      # La línea base de detekt no se escribe a mano: se pide esta corrida, se
+      # baja el artefacto detekt-linea-base y se commitea tal cual. Con esto en
+      # true solo se genera la línea base; no analiza, no compila y no arranca
+      # el emulador.
+      detekt_linea_base:
+        description: 'Generar la línea base de detekt y subirla (no analiza ni compila)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recordatorios-sync
+  cancel-in-progress: true
+
+env:
+  PACKAGE: com.toby.recordatorios
+  # La direccion que se cuece dentro del APK sale de esta variable, no del secreto:
+  # con la de produccion aqui, el primer arranque se iba a la base de Toby.
+  SYNC_URL: https://recordatorios-sync-publico.cesarronier.workers.dev
+
+jobs:
+  # 1. Lo barato primero: analisis y compilacion de Kotlin. Si esto falla, no se
+  #    gasta ni un minuto de emulador.
+  rapido:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Descargar la fuente y el submódulo fijado
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Preparar las herramientas y aceptar licencias del SDK de Android
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: ''
+
+      - name: Instalar el SDK de Android usado por Agendula
+        run: |
+          set -euo pipefail
+          SDKM=$(command -v sdkmanager || printf '%s/cmdline-tools/latest/bin/sdkmanager' "$ANDROID_HOME")
+          test -x "$SDKM"
+          "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Caché de Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Caché del jar de detekt
+        uses: actions/cache@v4
+        with:
+          path: ~/.detekt
+          key: detekt-cli-1.23.8
+
+      # detekt va con su jar y no con el plugin de Gradle: con Gradle 9.9.2,
+      # AGP 9.4.1 y Kotlin 2.4.21 un plugin atrasado se lleva el build entero.
+      - name: Análisis de Kotlin (detekt)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.detekt_linea_base != true }}
+        run: |
+          set -euo pipefail
+          bash ci/detekt.sh
+
+      - name: Generar la línea base de detekt
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.detekt_linea_base == true }}
+        run: |
+          set -euo pipefail
+          bash ci/detekt.sh --generar-linea-base
+          test -s ci/detekt-baseline.xml
+
+      - name: Subir la línea base de detekt
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.detekt_linea_base == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: detekt-linea-base
+          path: ci/detekt-baseline.xml
+          if-no-files-found: error
+          retention-days: 7
+
+      # Lo barato y lo que no depende de Gradle va primero: si detekt encuentra
+      # algo, se sabe en segundos y sin gastar la configuración del proyecto.
+      # Con tres variantes (full, offline, sync) los nombres cortos no existen:
+      # ':app:lintDebug' es ambiguo y Gradle 9 se planta con "Ambiguous task name".
+      - name: Análisis de Android (lint de la variante sync)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.detekt_linea_base != true }}
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon :app:lintSyncDebug
+
+      - name: Compilar el código Kotlin de depuración
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.detekt_linea_base != true }}
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon :app:compileSyncDebugKotlin
+
+      - name: Guardar los informes del análisis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analisis-rapido
+          path: |
+            app/build/reports/lint-results-*.*
+            app/build/reports/detekt/**
+          if-no-files-found: warn
+          retention-days: 3
+
+  # 2. El APK firmado. Depende del trabajo rápido.
+  compilar:
+    needs: rapido
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.detekt_linea_base != true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Descargar la fuente y el submódulo fijado
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Preparar las herramientas y aceptar licencias del SDK de Android
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: ''
+
+      - name: Instalar el SDK de Android usado por Agendula
+        run: |
+          set -euo pipefail
+          SDKM=$(command -v sdkmanager || printf '%s/cmdline-tools/latest/bin/sdkmanager' "$ANDROID_HOME")
+          test -x "$SDKM"
+          "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
+
+      - name: Caché de Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar y firmar la variante con sincronización
+        env:
+          SIGNING_BUNDLE: ${{ secrets.RECORDATORIOS_SIGNING_BUNDLE }}
+          RECORDATORIOS_SYNC_URL: ${{ env.SYNC_URL }}
+          RECORDATORIOS_SYNC_TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$SIGNING_BUNDLE"
+          test -n "$RECORDATORIOS_SYNC_TOKEN"
+          work=$(mktemp -d)
+          export REC_SIGNING_WORK="$work"
+          trap 'rm -f key.properties; rm -rf "$REC_SIGNING_WORK"' EXIT
+          python3 - <<'PYCODE'
+          import base64, os, io, zipfile
+          from pathlib import Path
+          root=Path(os.environ['REC_SIGNING_WORK'])
+          with zipfile.ZipFile(io.BytesIO(base64.b64decode(os.environ['SIGNING_BUNDLE'], validate=True))) as z:
+              password=z.read('password.txt').decode().strip()
+              print('::add-mask::'+password)
+              (root/'recordatorios.p12').write_bytes(z.read('recordatorios.p12'))
+              Path('key.properties').write_text(f'storeFile={root}/recordatorios.p12\nkeyAlias=recordatorios\nstorePassword={password}\nkeyPassword={password}\n')
+          PYCODE
+          unset SIGNING_BUNDLE
+          bash ./gradlew --no-daemon -PrecordatoriosVersionCode=1050213 :app:assembleSyncRelease
+          mapfile -t apks < <(find app/build/outputs/apk/sync -type f -name '*.apk')
+          test "${#apks[@]}" -eq 1
+          mkdir -p build/apk build/evidence
+          cp "${apks[0]}" build/apk/Recordatorios-sync.apk
+          cd build/apk
+          sha256sum Recordatorios-sync.apk | tee SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging Recordatorios-sync.apk > ../evidence/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions Recordatorios-sync.apk > ../evidence/apk-permisos.txt
+          grep -F "package: name='$PACKAGE'" ../evidence/apk-badging.txt
+          grep -F 'android.permission.INTERNET' ../evidence/apk-permisos.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Recordatorios-sync.apk > ../evidence/firma.txt
+          grep -F '98f6572afbbe09306381cf86601ce68f9c920ea8f9fbbae5813dcebf0aa2775b' ../evidence/firma.txt
+          stat -c '%s bytes' Recordatorios-sync.apk
+
+      - name: Guardar el APK firmado y su firma
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recordatorios-sync-apk
+          path: |
+            build/apk/
+            build/evidence/
+          if-no-files-found: error
+          retention-days: 3
+
+  # 3. El emulador. Solo arranca si el rápido y el de compilar salieron verdes.
+  pruebas:
+    needs: compilar
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.detekt_linea_base != true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Descargar la fuente y el submódulo fijado
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Preparar las herramientas y aceptar licencias del SDK de Android
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: ''
+
+      - name: Traer el APK de esta misma corrida
+        uses: actions/download-artifact@v4
+        with:
+          name: Recordatorios-sync-apk
+          path: build/
+
+      - name: Liberar espacio para el emulador
+        run: |
+          set -euo pipefail
+          df -h /home/runner | tail -1
+          rm -rf ~/.gradle/caches app/build/intermediates app/build/tmp app/build/kotlin
+          df -h /home/runner | tail -1
+
+      - name: Habilitar KVM para el emulador
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if test -c /dev/kvm; then sudo chmod 666 /dev/kvm; else echo "Sin KVM; emulación por software"; fi
+
+      - name: Preparar la prueba de arranque y del ciclo
+        run: |
+          set -euo pipefail
+          mkdir -p build/evidence
+          cat > build/prueba-sync.sh <<'CI_CHECK'
+          set -euo pipefail
+          mkdir -p build/evidence
+          trap 'adb logcat -d -b crash > build/evidence/crash.txt || true' EXIT
+          adb wait-for-device
+          adb install build/apk/Recordatorios-sync.apk
+          # La direccion de prueba se escribe sin root y despues de instalar: con
+          # adbd como root el archivo queda de root y la app no puede leerlo, que es
+          # lo que hizo que el primer arranque se fuera a la base de produccion.
+          adb shell mkdir -p "/sdcard/Android/data/$PACKAGE/files"
+          adb shell "printf '%s\n' 'https://recordatorios-sync-publico.cesarronier.workers.dev' > /sdcard/Android/data/$PACKAGE/files/sync_override.txt"
+          adb shell "cat /sdcard/Android/data/$PACKAGE/files/sync_override.txt" | tee build/evidence/override.txt
+          # El telefono de Toby: hora de Caracas y reloj de 12 horas, para que las
+          # capturas muestren lo mismo que el ve.
+          adb shell cmd alarm set-timezone America/Caracas || true
+          adb shell su 0 setprop persist.sys.timezone America/Caracas || adb shell setprop persist.sys.timezone America/Caracas || true
+          adb shell date | tee build/evidence/zona-horaria-reloj.txt || true
+          adb shell settings put system time_12_24 12 || true
+          adb shell getprop persist.sys.timezone | tee build/evidence/zona-horaria.txt || true
+          adb shell settings get system time_12_24 | tee -a build/evidence/zona-horaria.txt || true
+          # La app en español, como en el teléfono de Toby.
+          adb shell cmd locale set-app-locales "$PACKAGE" --locales es-ES || true
+          adb logcat -b crash -c
+          launcher=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$PACKAGE" | tr -d '\r' | tail -n 1)
+          # Un primer arranque solo para dejar apuntada la base de pruebas: asi el
+          # primer sincronizado ya no toca la de Toby.
+          adb shell am start -W -n "$launcher" --es rec_sync_url 'https://recordatorios-sync-publico.cesarronier.workers.dev' >/dev/null 2>&1 || true
+          sleep 8
+          # Si el primer arranque no hablo con la base de pruebas, se para aqui: una
+          # captura sacada contra la base equivocada no prueba nada.
+          primerabase=$(adb logcat -d | grep -i 'sync base' | tail -1 || true)
+          echo "$primerabase" | tee build/evidence/sync-base.txt
+          echo "$primerabase" | grep -q 'recordatorios-sync-publico' || { echo 'El primer arranque no habló con la base de pruebas' >&2; exit 1; }
+          adb shell am force-stop "$PACKAGE"
+          sleep 2
+          [[ "$launcher" == "$PACKAGE/"* ]]
+          adb shell am start -W -n "$launcher" --es rec_sync_url 'https://recordatorios-sync-publico.cesarronier.workers.dev' | tee build/evidence/arranque.txt
+          grep -q 'Status: ok' build/evidence/arranque.txt
+          sleep 6
+          adb exec-out screencap -p > build/evidence/arranque.png
+          # Que quede escrito a que base hablo, para comprobarlo en el registro.
+          adb logcat -d | grep -i 'sync base' | tail -3 | tee -a build/evidence/sync-base.txt || true
+          python3 ci/onboarding.py | tee build/evidence/paseo.txt
+          adb shell uiautomator dump /sdcard/recordatorios.xml >/dev/null 2>&1 || true
+          adb pull /sdcard/recordatorios.xml build/evidence/pantalla-final.xml >/dev/null 2>&1 || true
+          adb exec-out screencap -p > build/evidence/pantalla-final.png
+          # La captura del inicio y del formulario, sin diálogos del sistema encima.
+          # Si no aparece la pantalla esperada, el script deja de valer: no se tapa
+          # con un || true.
+          python3 ci/pantallas.py | tee build/evidence/pantallas.txt
+          # Comprobación de la alarma. Igual: si falla, la corrida es roja.
+          python3 ci/alarma.py | tee build/evidence/alarma-salida.txt
+          adb logcat -d -b crash > build/evidence/crash.txt || true
+          if grep -F "$PACKAGE" build/evidence/crash.txt; then echo 'La app se cerró con un error' >&2; exit 1; fi
+          CI_CHECK
+
+      - name: Instalar, abrir y probar el ciclo contra el Worker
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          AGENT_TOKEN: ${{ secrets.RECORDATORIOS_AGENT_TOKEN }}
+        with:
+          api-level: 34
+          disk-size: 512M
+          emulator-boot-timeout: 420
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -accel auto
+          script: bash build/prueba-sync.sh
+          profile: pixel_6
+
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-sync
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 5
+
+      - name: Publicar el APK verificado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recordatorios-sync-verificado
+          path: build/apk/
+          if-no-files-found: error
+          retention-days: 5
