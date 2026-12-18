@@ -39,6 +39,26 @@ jobs:
           test -x "$SDKM"
           "$SDKM" 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0'
 
+      - name: Llave de firma
+        env:
+          FIRMA_B64: ${{ secrets.ANDROID_SIGNING_B64 }}
+        run: |
+          set -e
+          if [ -z "${FIRMA_B64:-}" ]; then
+            echo "Falta el secreto ANDROID_SIGNING_B64 en este repositorio." >&2
+            echo "Sin el no se compila: no se firma con otra llave, porque el APK no montaria encima del anterior." >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/firma"
+          printf '%s' "$FIRMA_B64" | base64 -d > "$RUNNER_TEMP/firma/firma.tar.gz"
+          tar xzf "$RUNNER_TEMP/firma/firma.tar.gz" -C "$RUNNER_TEMP/firma"
+          {
+            echo "storeFile=$RUNNER_TEMP/firma/llave.jks"
+            echo "storePassword=$(cat "$RUNNER_TEMP/firma/pass.txt")"
+            echo "keyAlias=$(cat "$RUNNER_TEMP/firma/alias.txt")"
+            echo "keyPassword=$(cat "$RUNNER_TEMP/firma/pass.txt")"
+          } > keystore.properties
+
       - name: Compilar la variante de prueba de la version
         run: bash ./gradlew --no-daemon :app:assembleOfflineReleaseTest
 
@@ -64,7 +84,8 @@ jobs:
             mkdir -p "$RUNNER_TEMP/apkrama/esquema"
             cp -r app/schemas/. "$RUNNER_TEMP/apkrama/esquema/"
           fi
-          printf 'Copia de prueba de Recordatorios. Compilada por GitHub Actions, corrida %s.\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/apkrama/LEEME.txt"
+          HUELLA=$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | grep -m1 'SHA-256' | sed 's/.*digest: //')
+          printf 'Copia de prueba de Recordatorios. Compilada por GitHub Actions, corrida %s.\nCertificado de firma SHA-256: %s\n' "$GITHUB_RUN_ID" "$HUELLA" > "$RUNNER_TEMP/apkrama/LEEME.txt"
           cd "$RUNNER_TEMP/apkrama"
           git init -q -b apk-prueba
           git -c user.name='toby-builds' -c user.email='370488376+toby-builds@users.noreply.github.com' add -A

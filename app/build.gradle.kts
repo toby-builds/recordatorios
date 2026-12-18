@@ -133,7 +133,15 @@ android {
         create("releaseTest") {
             initWith(getByName("release"))
             applicationIdSuffix = ".releasetest"
-            signingConfig = signingConfigs.getByName("debug")
+            // Con la llave del repositorio (keystore.properties, que deja el
+            // workflow desde un secreto) para que el APK monte encima del
+            // anterior. Sin el archivo, se queda la de depuracion, que cambia
+            // en cada maquina: por eso el workflow falla antes si falta.
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             matchingFallbacks += "release"
