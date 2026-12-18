@@ -49,3 +49,18 @@ jobs:
           path: app/build/outputs/apk/offline/releaseTest/*.apk
           if-no-files-found: error
           retention-days: 5
+
+      - name: Dejar el APK en la rama apk-prueba
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          APK=$(ls app/build/outputs/apk/offline/releaseTest/*.apk | head -1)
+          rm -rf "$RUNNER_TEMP/apkrama" && mkdir -p "$RUNNER_TEMP/apkrama"
+          cp "$APK" "$RUNNER_TEMP/apkrama/recordatorios-prueba.apk"
+          printf 'Copia de prueba de Recordatorios. Compilada por GitHub Actions, corrida %s.\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/apkrama/LEEME.txt"
+          cd "$RUNNER_TEMP/apkrama"
+          git init -q -b apk-prueba
+          git -c user.name='toby-builds' -c user.email='370488376+toby-builds@users.noreply.github.com' add -A
+          git -c user.name='toby-builds' -c user.email='370488376+toby-builds@users.noreply.github.com' commit -qm "APK de la copia de prueba de Recordatorios"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-prueba
