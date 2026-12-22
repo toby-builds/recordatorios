@@ -51,6 +51,19 @@ interface TaskAlarmDao {
     @Query("SELECT reminders_off FROM tasks WHERE id = :taskId")
     fun remindersOff(taskId: Long): Boolean?
 
+    @Transaction
+    fun clearAcknowledgedForTask(taskId: Long) {
+        forTask(taskId).forEach { alarm ->
+            val rawText = alarm.raw ?: return@forEach
+            if (rawText.contains("ACKNOWLEDGED", ignoreCase = true)) {
+                val cleanedRaw = rawText.lines()
+                    .filter { !it.startsWith("ACKNOWLEDGED", ignoreCase = true) }
+                    .joinToString("\n")
+                update(alarm.copy(raw = cleanedRaw))
+            }
+        }
+    }
+
     /** Set the task's only reminder, or clear every one with `null`. */
     @Transaction
     fun replaceForTask(taskId: Long, alarm: TaskAlarmEntity?) {

@@ -375,23 +375,39 @@ class RecordatoriosSync @Inject constructor(
                     lastModified = Clock.System.now(),
                 ),
             )
-        } else if (
-            row.title != title ||
-            row.due?.toEpochMilliseconds() != dueAt ||
-            row.listId != listForKind(kind) ||
-            row.rrule != rule
-        ) {
-            dao.update(
-                row.copy(
-                    listId = listForKind(kind),
-                    title = title,
-                    description = text,
-                    due = due,
-                    rrule = rule,
-                    isDirty = false,
-                    lastModified = Clock.System.now(),
-                ),
-            )
+        } else {
+            // Un cambio del servidor que mueve la hora a un momento posterior al
+            // cierre reabre el recordatorio: si no, seguiria cerrado y no volveria
+            // a sonar (ReminderPlanner descarta los avisos de una tarea cerrada).
+            val shouldReopen = row.completedAt != null && dueAt > row.completedAt.toEpochMilliseconds()
+            val newCompletedAt = if (shouldReopen) null else row.completedAt
+
+            // El sello de descarte del VALARM tambien se limpia, o el planificador
+            // seguiria dando el aviso por atendido.
+            if (shouldReopen) {
+                database.alarms().clearAcknowledgedForTask(row.id)
+            }
+
+            if (
+                row.title != title ||
+                row.due?.toEpochMilliseconds() != dueAt ||
+                row.listId != listForKind(kind) ||
+                row.rrule != rule ||
+                row.completedAt != newCompletedAt
+            ) {
+                dao.update(
+                    row.copy(
+                        listId = listForKind(kind),
+                        title = title,
+                        description = text,
+                        due = due,
+                        rrule = rule,
+                        completedAt = newCompletedAt,
+                        isDirty = false,
+                        lastModified = Clock.System.now(),
+                    ),
+                )
+            }
         }
         snapshotEdit { it[uid] = Rev(rev, title, dueAt, rule ?: NONE_RULE) }
     }
