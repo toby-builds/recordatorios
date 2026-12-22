@@ -9,6 +9,7 @@ import android.os.Build
 import android.util.Log
 import de.jeanlucmakiola.agendula.BuildConfig
 import de.jeanlucmakiola.agendula.data.reminders.ScheduledReminderStore
+import de.jeanlucmakiola.agendula.domain.TaskStatus
 import de.jeanlucmakiola.agendula.data.sync.push.AvisosFcm
 import de.jeanlucmakiola.agendula.data.tasks.room.TaskEntity
 import de.jeanlucmakiola.agendula.data.tasks.room.TaskListEntity
@@ -27,6 +28,8 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.Instant as JavaInstant
+import java.time.ZoneId
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -379,8 +382,19 @@ class RecordatoriosSync @Inject constructor(
             // Un cambio del servidor que mueve la hora a un momento posterior al
             // cierre reabre el recordatorio: si no, seguiria cerrado y no volveria
             // a sonar (ReminderPlanner descarta los avisos de una tarea cerrada).
-            val shouldReopen = row.completedAt != null && dueAt > row.completedAt.toEpochMilliseconds()
+            val zone = ZoneId.systemDefault()
+            val dueLocalDate = JavaInstant.ofEpochMilli(dueAt).atZone(zone).toLocalDate()
+            val completedLocalDate = row.completedAt?.let { JavaInstant.ofEpochMilli(it.toEpochMilliseconds()).atZone(zone).toLocalDate() }
+            val isDueFuture = dueAt > System.currentTimeMillis()
+            val isCompletedPreviousDay = completedLocalDate != null && completedLocalDate.isBefore(dueLocalDate)
+
+            val shouldReopen = (row.completedAt != null && dueAt > row.completedAt.toEpochMilliseconds()) ||
+                    (isDueFuture && row.completedAt != null && isCompletedPreviousDay)
             val newCompletedAt = if (shouldReopen) null else row.completedAt
+            // Reabrir de verdad es devolver tambien el estado: la lista y el planificador
+            // miran el estado (COMPLETED/CANCELLED), no solo la fecha de cierre.
+            val newStatus = if (shouldReopen) TaskStatus.NEEDS_ACTION else row.status
+            val newPercentComplete = if (shouldReopen) null else row.percentComplete
 
             // El sello de descarte del VALARM tambien se limpia, o el planificador
             // seguiria dando el aviso por atendido.
@@ -393,7 +407,9 @@ class RecordatoriosSync @Inject constructor(
                 row.due?.toEpochMilliseconds() != dueAt ||
                 row.listId != listForKind(kind) ||
                 row.rrule != rule ||
-                row.completedAt != newCompletedAt
+                row.completedAt != newCompletedAt ||
+                row.status != newStatus ||
+                row.percentComplete != newPercentComplete
             ) {
                 dao.update(
                     row.copy(
@@ -403,6 +419,8 @@ class RecordatoriosSync @Inject constructor(
                         due = due,
                         rrule = rule,
                         completedAt = newCompletedAt,
+                        status = newStatus,
+                        percentComplete = newPercentComplete,
                         isDirty = false,
                         lastModified = Clock.System.now(),
                     ),
