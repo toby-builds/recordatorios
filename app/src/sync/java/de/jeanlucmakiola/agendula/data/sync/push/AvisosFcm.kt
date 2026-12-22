@@ -71,6 +71,17 @@ class AvisosFcm : FirebaseMessagingService() {
             Log.w(TAG, "no se pudo anotar el aviso", t)
         }
         if (!urgente(datos)) {
+            if (datos[REARMA] == "1") {
+                // El vigilante pide rearmar: se baja, se aplica y se reprograman las alarmas.
+                val rearmado = try {
+                    rearmarAhora()
+                } catch (t: Throwable) {
+                    Log.w(TAG, "no se pudo rearmar", t)
+                    false
+                }
+                Log.i(TAG, "aviso de rearme: " + if (rearmado) "alarmas reprogramadas" else "sin rearmar")
+                return
+            }
             // Sin urgencia no se toca nada: el cambio espera su turno de quince minutos.
             Log.i(TAG, "aviso sin urgencia: espera su turno")
             return
@@ -125,6 +136,38 @@ class AvisosFcm : FirebaseMessagingService() {
         return leido
     }
 
+    /**
+     * Aviso de rearme del vigilante: baja lo que cambio, aplica y reprograma todas las
+     * alarmas, aunque el cambio no venga marcado como urgente. Despues deja constancia en
+     * el servidor, igual que el camino urgente, para poder comprobarlo desde fuera.
+     */
+    private fun rearmarAhora(): Boolean {
+        val app = applicationContext
+        val punto = EntryPointAccessors.fromApplication(app, AvisoUrgenteEntryPoint::class.java)
+        val sync = punto.sync()
+        val programador = punto.reminderScheduler()
+        var leido = false
+        runBlocking {
+            withTimeoutOrNull(TOPE_MS) {
+                leido = sync.syncUrgente()
+                runCatching { programador.sync(rearmAll = true) }
+                runCatching { updateAllWidgets(app) }
+            }
+        }
+        runCatching {
+            sync.reportar(
+                JSONObject()
+                    .put("id", "rearma")
+                    .put("origen", "rearma")
+                    .put("seq", 0L)
+                    .put("dueAt", 0L)
+                    .put("alarma", 0L)
+                    .put("aplicado", leido),
+            )
+        }
+        return leido
+    }
+
     /** Solo lo que el servidor marca urgente se aplica en el momento. */
     private fun urgente(datos: Map<String, String>): Boolean =
         datos["urgente"] == "1" || datos["urgente"]?.equals("true", ignoreCase = true) == true
@@ -141,6 +184,9 @@ class AvisosFcm : FirebaseMessagingService() {
 
         /** El tema al que se apunta la app. El servidor manda los avisos a este tema. */
         const val TEMA = "recordatorios"
+
+        /** Marca del aviso que pide rearmar todas las alarmas (lo manda el vigilante). */
+        private const val REARMA = "rearma"
 
         /** Sin configuracion de Firebase en la compilacion no hay nada que pedir. */
         fun disponible(context: Context): Boolean = try {
