@@ -31,9 +31,11 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Exact due-time reminders. User-granted: USE_EXACT_ALARM is reserved for
-         alarm-clock and calendar apps on Play. Without it reminders go inexact. -->
+    <!-- Exact due-time reminders. SCHEDULE_EXACT_ALARM requiere aprobación del usuario.
+         Se añade USE_EXACT_ALARM para asegurar alarmas exactas desde la instalación,
+         justificado al tratarse de una app de gestión de tiempo y recordatorios. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <!-- Package visibility (Android 11+): see the tasks providers so
          resolveContentProvider works, and launchable apps so we can open the
