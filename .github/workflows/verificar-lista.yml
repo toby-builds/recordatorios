@@ -1,0 +1,69 @@
+name: Verificar la lista en el emulador
+
+# Abre la copia de prueba en un emulador limpio y saca una captura: sirve para
+# comprobar que al abrir por primera vez la lista baja del servidor.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Bajar el APK de la ultima compilacion buena
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/compilar.yml/runs?per_page=1&status=success" --jq '.workflow_runs[0].id')
+          echo "corrida: $run_id"
+          url=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name=="apk-prueba") | .archive_download_url')
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" "$url" -o apk.zip
+          mkdir -p apk && unzip -o -q apk.zip -d apk
+          ls -la apk
+
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if test -c /dev/kvm; then sudo chmod 666 /dev/kvm; fi
+
+      - name: Abrir la app en el emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            set -x
+            adb install -r apk/*.apk
+            adb shell pm list packages | grep -i recordatorios || true
+            adb shell am start -W -n com.toby.recordatorios/de.jeanlucmakiola.agendula.MainActivity || true
+            sleep 20
+            adb exec-out screencap -p > lista-1.png || true
+            sleep 20
+            adb exec-out screencap -p > lista-2.png || true
+            adb logcat -d -s AgendulaSync:V Sync:V AvisosFcm:V | tail -80 || true
+
+      - name: Guardar la evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-lista
+          path: |
+            lista-1.png
+            lista-2.png
+          if-no-files-found: warn
