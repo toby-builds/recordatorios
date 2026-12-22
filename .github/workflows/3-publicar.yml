@@ -76,7 +76,7 @@ jobs:
           unset SIGNING_BUNDLE
           ok=''
           for intento in 1 2 3; do
-            if bash ./gradlew --no-daemon -PrecordatoriosVersionCode=1050213 :app:assembleSyncRelease; then ok=1; break; fi
+            if bash ./gradlew --no-daemon -PrecordatoriosVersionCode=1061100 :app:assembleSyncRelease; then ok=1; break; fi
             echo "Intento $intento falló; se reintenta en 20 s"
             sleep 20
           done
