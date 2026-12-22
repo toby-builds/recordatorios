@@ -56,7 +56,8 @@ jobs:
             adb exec-out screencap -p > lista-1.png || true
             sleep 20
             adb exec-out screencap -p > lista-2.png || true
-            adb logcat -d -s AgendulaSync:V Sync:V AvisosFcm:V | tail -80 || true
+            adb logcat -d | grep -iE "RecordatoriosSync|AvisosFcm|recordatorios" | tail -120 || true
+            adb shell dumpsys package com.toby.recordatorios | grep -i versionName || true
 
       - name: Guardar la evidencia
         if: always()
