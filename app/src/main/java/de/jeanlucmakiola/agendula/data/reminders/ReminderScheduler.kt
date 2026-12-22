@@ -170,7 +170,10 @@ class ReminderScheduler @Inject constructor(
         // write below entirely, so every alarm set on that pass went unrecorded
         // — uncancellable, and firing for tasks that no longer exist — and the
         // exception escaped into BootReceiver's goAsync().
-        val armed = diff.arm.filter { schedule(it) }
+        // El titulo viaja en la alarma: si al dispararse el almacen no esta listo,
+        // el receptor publica con el lo que pueda, sin depender de la base.
+        val titulos = tasks.associate { it.taskId to (it.title ?: "") }
+        val armed = diff.arm.filter { schedule(it, titulos[it.taskId]) }
         store.replace(diff.keep + armed, fired = fired, exact = canExact)
         val store = settingsPrefs.storeScope()
         val shown = withdrawStale(store)
@@ -207,21 +210,21 @@ class ReminderScheduler @Inject constructor(
     private fun canScheduleExact(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager().canScheduleExactAlarms()
 
-    private fun pendingIntent(reminder: ScheduledReminder, create: Boolean): PendingIntent? {
+    private fun pendingIntent(reminder: ScheduledReminder, create: Boolean, title: String? = null): PendingIntent? {
         val flags = (if (create) PendingIntent.FLAG_UPDATE_CURRENT else PendingIntent.FLAG_NO_CREATE) or
             PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getBroadcast(
             context,
             reminder.requestCode,
-            DueReminderReceiver.intent(context, reminder),
+            DueReminderReceiver.intent(context, reminder, title),
             flags,
         )
     }
 
     /** @return whether the alarm is now armed, and so worth recording. */
-    private fun schedule(reminder: ScheduledReminder): Boolean {
+    private fun schedule(reminder: ScheduledReminder, title: String? = null): Boolean {
         val triggerAt = reminder.triggerAt
-        val pi = pendingIntent(reminder, create = true) ?: return false
+        val pi = pendingIntent(reminder, create = true, title = title) ?: return false
         val am = alarmManager()
         val canExact = canScheduleExact()
         return try {
@@ -251,6 +254,9 @@ class ReminderScheduler @Inject constructor(
     companion object {
         /** How long a broadcast waits for the store to be known: well inside the ten seconds it gets. */
         const val BROADCAST_GATE_WAIT_MS = 4_000L
+
+        /** Mas margen para el aviso que se esta disparando: el broadcast tiene diez segundos. */
+        const val DUE_GATE_WAIT_MS = 9_000L
     }
 
     private suspend fun clearAll() {

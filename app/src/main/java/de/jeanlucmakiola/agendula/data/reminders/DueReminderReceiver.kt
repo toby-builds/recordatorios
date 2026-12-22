@@ -43,17 +43,26 @@ class DueReminderReceiver : BroadcastReceiver() {
             try {
                 val triggerAt = intent.getLongExtra(EXTRA_TRIGGER_AT, -1L)
                 val occurrence = intent.getLongExtra(EXTRA_OCCURRENCE, ScheduledReminder.NO_OCCURRENCE)
-                if (triggerAt >= 0L) {
-                    runCatching { scheduler.markFired(ScheduledReminder(taskId, triggerAt, occurrence)) }
-                }
                 val settings = settingsPrefs.settings.first()
                 if (!settings.remindersEnabled) return@launch
-                // Before the gate the store is a guess; past this wait the broadcast's time runs short.
-                if (withTimeoutOrNull(ReminderScheduler.BROADCAST_GATE_WAIT_MS) { startupGate.awaitReady() } == null) {
+                // Antes de la compuerta el almacen es una suposicion; pasado este
+                // tiempo, el aviso se publica igual con lo que trae la propia alarma.
+                val listo = withTimeoutOrNull(ReminderScheduler.DUE_GATE_WAIT_MS) { startupGate.awaitReady() } != null
+                var publicado = false
+                if (listo) {
+                    publicado = runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }.getOrDefault(false)
+                } else {
+                    publicado = runCatching { notifier.postBare(taskId, intent.getStringExtra(EXTRA_TITLE), triggerAt) }
+                        .getOrDefault(false)
+                    // El trabajo de fondo sigue, por si el minimo no basto: publica el completo.
                     runCatching { DueReminderWorker.enqueue(context, taskId, occurrence) }
-                    return@launch
                 }
-                runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }
+                // Solo se marca como disparado si de verdad se publico. Marcarlo antes
+                // dejaba el aviso perdido para siempre si el camino fallaba: el
+                // planificador lo daba por sonado y no lo volvia a armar.
+                if (publicado && triggerAt >= 0L) {
+                    runCatching { scheduler.markFired(ScheduledReminder(taskId, triggerAt, occurrence)) }
+                }
             } finally {
                 pending.finish()
             }
@@ -64,18 +73,20 @@ class DueReminderReceiver : BroadcastReceiver() {
         private const val EXTRA_TASK_ID = "de.jeanlucmakiola.agendula.extra.TASK_ID"
         private const val EXTRA_TRIGGER_AT = "de.jeanlucmakiola.agendula.extra.TRIGGER_AT"
         private const val EXTRA_OCCURRENCE = "de.jeanlucmakiola.agendula.extra.OCCURRENCE_START"
+        private const val EXTRA_TITLE = "de.jeanlucmakiola.agendula.extra.TITLE"
 
         /**
          * The trigger rides in the intent *data*, not just an extra: PendingIntent
          * identity ignores extras, so two occurrences of the same recurring task
          * would otherwise collapse into one alarm under FLAG_UPDATE_CURRENT.
          */
-        fun intent(context: Context, reminder: ScheduledReminder): Intent =
+        fun intent(context: Context, reminder: ScheduledReminder, title: String? = null): Intent =
             Intent(context, DueReminderReceiver::class.java)
                 .setData("agendula://reminder/${reminder.taskId}/${reminder.triggerAt}".toUri())
                 .putExtra(EXTRA_TASK_ID, reminder.taskId)
                 .putExtra(EXTRA_TRIGGER_AT, reminder.triggerAt)
                 .putExtra(EXTRA_OCCURRENCE, reminder.occurrenceStart)
+                .putExtra(EXTRA_TITLE, title)
     }
 }
 
@@ -139,26 +150,27 @@ internal suspend fun TaskNotifier.postIfOpen(
     exact: Boolean = false,
     postedAt: Long? = null,
     restoring: PersistentRecord? = null,
-) {
+): Boolean {
     val task = dataSource.occurrence(taskId, occurrenceStart)
     if (task == null) {
         if (missingMeansGone()) forget(taskId, occurrence = occurrenceStart) else missed(taskId, occurrenceStart)
-        return
+        return false
     }
     found(taskId, occurrenceStart)
     if (task.isClosed || (exact && !task.isOccurrence(occurrenceStart)) || (restoring != null && task.postponedSince(restoring))) {
         forget(taskId, occurrence = occurrenceStart)
         if (task.taskId != taskId) forget(task.taskId, occurrence = occurrenceStart)
-        return
+        return false
     }
     postDue(task, alert, postedAt, restoring)
     // An edited occurrence is a row of its own, posted and remembered under its own id.
     if (task.taskId != taskId) forget(taskId, occurrence = occurrenceStart)
-    val now = runCatching { dataSource.occurrence(taskId, occurrenceStart) }.getOrElse { return }
+    val now = runCatching { dataSource.occurrence(taskId, occurrenceStart) }.getOrElse { return true }
     when {
         now?.isClosed == true -> cancel(task.taskId)
         now == null -> if (missingMeansGone()) cancel(task.taskId) else dismiss(task.taskId)
     }
+    return true
 }
 
 /** Whether the task now falls due later than when [record]'s reminder went off, and not yet. */

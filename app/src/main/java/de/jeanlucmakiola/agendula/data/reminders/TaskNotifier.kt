@@ -108,6 +108,32 @@ class TaskNotifier @Inject constructor(
     }
 
     // canPost() checks POST_NOTIFICATIONS before we ever call notify().
+    /**
+     * El aviso minimo, cuando al dispararse la alarma el almacen no estaba listo:
+     * el titulo y la hora viajan en la propia alarma, asi que se publica sin leer
+     * la base. Devuelve si quedo publicado. El trabajo de fondo lo reemplaza luego
+     * por el aviso completo, con el mismo identificador.
+     */
+    @SuppressLint("MissingPermission")
+    fun postBare(taskId: Long, title: String?, triggerAt: Long): Boolean {
+        if (!canPost()) return false
+        val channelId = ensureListChannel(listId = 0L, listName = null)
+        val hora = DateFormat.getTimeFormat(context).format(java.util.Date(triggerAt.coerceAtLeast(0L)))
+        val notification = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.ic_notification_campana)
+            .setContentTitle(title?.takeIf { it.isNotBlank() } ?: context.getString(R.string.task_untitled))
+            .setContentText(hora)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setWhen(System.currentTimeMillis())
+            .setAutoCancel(true)
+            .build()
+        return runCatching {
+            NotificationManagerCompat.from(context).notify(taskId.toString(), NOTIFICATION_ID, notification)
+            true
+        }.getOrDefault(false)
+    }
+
     @SuppressLint("MissingPermission")
     private suspend fun post(task: Task, settings: Settings, alert: Boolean, postedAt: Long?, persistent: Boolean) {
         val store = settingsPrefs.claimStoreScope()
