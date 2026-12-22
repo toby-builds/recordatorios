@@ -58,6 +58,7 @@ jobs:
             echo "keyAlias=$(cat "$RUNNER_TEMP/firma/alias.txt")"
             echo "keyPassword=$(cat "$RUNNER_TEMP/firma/pass.txt")"
           } > keystore.properties
+          cp keystore.properties key.properties
 
       - name: Compilar la variante de prueba de la version
         env:
