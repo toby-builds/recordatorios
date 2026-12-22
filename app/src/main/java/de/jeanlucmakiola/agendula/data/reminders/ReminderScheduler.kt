@@ -78,6 +78,18 @@ class ReminderScheduler @Inject constructor(
         sync(afterReboot, rearmAll)
     }
 
+    /**
+     * [sync] para un camino con reloj encima: el aviso del servidor solo vive unos
+     * segundos. Si el almacen no esta listo en [DEFER_GATE_WAIT_MS], vuelve con
+     * false para que quien llama deje el trabajo encolado, en vez de quedarse
+     * esperando aqui y morir con el proceso sin haber armado nada.
+     */
+    suspend fun syncOrDefer(afterReboot: Boolean = false, rearmAll: Boolean = false): Boolean {
+        if (withTimeoutOrNull(DEFER_GATE_WAIT_MS) { startupGate.awaitReady() } == null) return false
+        syncLock.withLock { syncLocked(afterReboot, rearmAll) }
+        return true
+    }
+
     /** Record that [reminder] went off, so a later pass neither re-arms nor re-fires it. */
     suspend fun markFired(reminder: ScheduledReminder) =
         withContext(io) { syncLock.withLock { store.markFired(reminder) } }
@@ -257,6 +269,9 @@ class ReminderScheduler @Inject constructor(
 
         /** Mas margen para el aviso que se esta disparando: el broadcast tiene diez segundos. */
         const val DUE_GATE_WAIT_MS = 9_000L
+
+        /** Lo que se le da al aviso del servidor para ver el almacen antes de encolar el armado. */
+        const val DEFER_GATE_WAIT_MS = 5_000L
     }
 
     private suspend fun clearAll() {

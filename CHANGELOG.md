@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 `app/build.gradle.kts` is the source of truth for a release (see
 `docs/RELEASING.md`), and the `vX.Y.Z` tag is minted by the pipeline.
 
+## [1.6.14] - 2026-12-22
+
+### Fixed
+- Las alarmas ya no se quedan sin armar cuando el aviso del servidor llega con
+  la app cerrada: la bajada y el armado dejan de compartir el reloj de nueve
+  segundos. Si el almacen no esta listo a tiempo, el armado queda encolado en
+  lugar de perderse en silencio, y la hora armada se reporta al servidor.
+
 ## [1.5.1] - 2026-12-11
 
 ### Added

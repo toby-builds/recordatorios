@@ -108,20 +108,25 @@ class AvisosFcm : FirebaseMessagingService() {
         val programador = punto.reminderScheduler()
         val uid = datos["id"].orEmpty()
         var leido = false
+        var armado = false
         var due: Long? = null
         var alarma: Long? = null
         runBlocking {
-            withTimeoutOrNull(TOPE_MS) {
-                leido = sync.syncUrgente()
-                // La alarma se rearma a mano: el observador del almacen hace su pasada con
-                // retraso y el servicio del aviso puede morir antes de que llegue.
-                runCatching { programador.sync() }
-                runCatching { updateAllWidgets(app) }
-                val fila = runCatching { sync.local(uid) }.getOrNull()
-                due = fila?.second
-                alarma = runCatching { sync.alarmaArmada(uid) }.getOrNull()
+            // La bajada lleva su propio reloj: es lo unico que no se puede aplazar.
+            withTimeoutOrNull(TOPE_MS) { leido = sync.syncUrgente() }
+            // La alarma se rearma a mano y va aparte: el observador del almacen hace su
+            // pasada con retraso y el servicio del aviso puede morir antes de que llegue.
+            // Antes compartia el reloj de la bajada, y si esta se lo comia la alarma no se
+            // armaba, sin rastro y sin reintento; ahora, si no alcanza, queda encolada.
+            armado = runCatching { programador.syncOrDefer() }.getOrDefault(false)
+            if (!armado) runCatching { ReminderSyncWorker.enqueue(app, uid) }
+            runCatching { updateAllWidgets(app) }
+            runCatching {
+                due = sync.local(uid)?.second
+                alarma = sync.alarmaArmada(uid)
             }
         }
+        if (!armado) Log.w(TAG, "aviso urgente aplicado sin armar: queda encolado")
         runCatching {
             sync.reportar(
                 JSONObject()
@@ -148,11 +153,10 @@ class AvisosFcm : FirebaseMessagingService() {
         val programador = punto.reminderScheduler()
         var leido = false
         runBlocking {
-            withTimeoutOrNull(TOPE_MS) {
-                leido = sync.syncUrgente()
-                runCatching { programador.sync(rearmAll = true) }
-                runCatching { updateAllWidgets(app) }
-            }
+            withTimeoutOrNull(TOPE_MS) { leido = sync.syncUrgente() }
+            val armado = runCatching { programador.syncOrDefer(rearmAll = true) }.getOrDefault(false)
+            if (!armado) runCatching { ReminderSyncWorker.enqueue(app, rearmAll = true) }
+            runCatching { updateAllWidgets(app) }
         }
         runCatching {
             sync.reportar(
