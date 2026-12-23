@@ -3,32 +3,45 @@ appId: com.toby.recordatorios.planb
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Habilitar recordatorios"
-    timeout: 90000
-- takeScreenshot: 00-bienvenida
-- tapOn: "Habilitar recordatorios"
-- tapOn:
-    text: "Permitir"
-    optional: true
-- tapOn:
-    text: "Allow"
-    optional: true
-- extendedWaitUntil:
-    visible: "Crear una lista"
-    timeout: 30000
-- takeScreenshot: 01-inicio
-- tapOn: "Crear una lista"
-- takeScreenshot: 02-nueva-lista
-- inputText: "Personal"
-- takeScreenshot: 03-lista-escrita
+    visible: "Habilitar recordatorios|Crear una lista|Nueva tarea"
+    timeout: 120000
+- takeScreenshot: 00-arranque
 - runFlow:
     when:
-      visible: "Crear"
+      visible: "Habilitar recordatorios"
     commands:
-      - tapOn: "Crear"
+      - tapOn: "Habilitar recordatorios"
+      - tapOn:
+          text: "Permitir"
+          optional: true
+      - tapOn:
+          text: "Allow"
+          optional: true
+- extendedWaitUntil:
+    visible: "Crear una lista|Nueva tarea"
+    timeout: 60000
+- takeScreenshot: 01-inicio
+- runFlow:
+    when:
+      visible: "Crear una lista"
+    commands:
+      - tapOn: "Crear una lista"
+      - takeScreenshot: 02-nueva-lista
+      - inputText: "Personal"
+      - takeScreenshot: 03-lista-escrita
+      - runFlow:
+          when:
+            visible: "Crear"
+          commands:
+            - tapOn: "Crear"
+      - runFlow:
+          when:
+            visible: "Guardar"
+          commands:
+            - tapOn: "Guardar"
 - extendedWaitUntil:
     visible: "Nueva tarea"
-    timeout: 20000
+    timeout: 30000
 - takeScreenshot: 04-lista
 - tapOn: "Nueva tarea"
 - takeScreenshot: 05-nueva-tarea

@@ -103,17 +103,7 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: |
-            set -x
-            APK=$(ls apk/*.apk | head -1)
-            adb install -r "$APK"
-            adb shell appops set com.toby.recordatorios.planb SCHEDULE_EXACT_ALARM allow || true
-            adb shell pm grant com.toby.recordatorios.planb android.permission.POST_NOTIFICATIONS || true
-            adb shell cmd locale set-app-locales com.toby.recordatorios.planb --locales es-ES || true
-            mkdir -p capturas
-            cd capturas
-            maestro test ../flujos/plan-b.yaml || true
-            ls -l
+          script: bash ci/plan-b-capturas.sh
 
       - name: Guardar las capturas
         if: always()
