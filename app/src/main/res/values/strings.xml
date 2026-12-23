@@ -525,9 +525,9 @@
 
     <!-- Provider / permission onboarding -->
     <string name="onboarding_no_provider_title">A tasks app is needed</string>
-    <string name="onboarding_no_provider_body">You chose to keep tasks in another app, but no compatible one is installed. Install OpenTasks or tasks.org, or switch back to Agendula\'s own storage.</string>
+    <string name="onboarding_no_provider_body">You chose to keep tasks in another app, but no compatible one is installed. Install OpenTasks or tasks.org, or switch back to Recordatorios\'s own storage.</string>
     <string name="onboarding_permission_title">Allow access to your tasks</string>
-    <string name="onboarding_permission_body">Agendula needs permission to read and write your tasks. That\'s the only thing it ever asks for.</string>
+    <string name="onboarding_permission_body">Recordatorios needs permission to read and write your tasks. That\'s the only thing it ever asks for.</string>
     <string name="onboarding_permission_button">Grant task access</string>
 
     <!-- First run: welcome -->
@@ -541,11 +541,11 @@
     <string name="onboarding_welcome_sync_title">Your server, or none at all</string>
     <string name="onboarding_welcome_sync_body">Sync over CalDAV with a server you choose, or keep everything on this device.</string>
     <string name="onboarding_welcome_offline_title">No internet, by design</string>
-    <string name="onboarding_welcome_offline_body">This version of Agendula has no network access, so it cannot sync or connect to anything itself.</string>
+    <string name="onboarding_welcome_offline_body">This version of Recordatorios has no network access, so it cannot sync or connect to anything itself.</string>
 
     <!-- First run: sync offer -->
     <string name="onboarding_sync_title">Sync with your own server?</string>
-    <string name="onboarding_sync_body">Agendula talks CalDAV — Nextcloud, Radicale, Posteo, Fastmail and anything else that speaks it.</string>
+    <string name="onboarding_sync_body">Recordatorios talks CalDAV — Nextcloud, Radicale, Posteo, Fastmail and anything else that speaks it.</string>
     <string name="onboarding_sync_connect">Connect an account</string>
     <string name="onboarding_sync_skip">Not now</string>
     <string name="onboarding_sync_devices_title">Every device at once</string>
@@ -553,7 +553,7 @@
     <string name="onboarding_sync_copy_title">A copy that survives the phone</string>
     <string name="onboarding_sync_copy_body">Your tasks live on the server too, so a lost device is not lost work.</string>
     <string name="onboarding_sync_yours_title">Yours to choose</string>
-    <string name="onboarding_sync_yours_body">Self-hosted or a provider you already pay — Agendula only stores the password.</string>
+    <string name="onboarding_sync_yours_body">Self-hosted or a provider you already pay — Recordatorios only stores the password.</string>
 
     <!-- First run: the first list -->
     <string name="onboarding_list_title">Your first list</string>
@@ -576,7 +576,7 @@
 
     <!-- Reminder onboarding (one-time, after the provider grant) -->
     <string name="reminder_onboarding_title">Stay on top of your tasks</string>
-    <string name="reminder_onboarding_body">Agendula notifies you when something is due, so nothing has to live in your head.</string>
+    <string name="reminder_onboarding_body">Recordatorios notifies you when something is due, so nothing has to live in your head.</string>
     <string name="reminder_onboarding_enable_button">Enable reminders</string>
     <string name="reminder_onboarding_skip_button">Not now</string>
     <string name="reminder_benefit_delivery_title">A nudge when it matters</string>
@@ -625,13 +625,13 @@
     <string name="settings_license_summary">Free software under the GPL-3.0-or-later, with no warranty</string>
     <string name="settings_about_support">Support development</string>
     <string name="settings_licences">Open source licenses</string>
-    <string name="settings_licences_subtitle">The projects Agendula is built on</string>
+    <string name="settings_licences_subtitle">The projects Recordatorios is built on</string>
     <string name="licences_title">Open source licenses</string>
-    <string name="licences_intro">Agendula includes the work below. Tap any entry to get its source code.</string>
+    <string name="licences_intro">Recordatorios is built on Agendula by Jean-Luc Makiola and on the work listed below.
     <string name="licences_footer">Some of this code is included in modified form. Where that\u2019s the case, every change is listed in the source repository linked above.</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_about_version">Version %1$s</string>
-    <string name="settings_about_logo_desc">Agendula app icon</string>
+    <string name="settings_about_logo_desc">Recordatorios app icon</string>
     <string name="settings_language">App language</string>
     <string name="settings_language_auto">System default</string>
     <string name="settings_translate">Help translate</string>
@@ -655,7 +655,7 @@
     <string name="settings_theme_black">Black</string>
     <string name="settings_theme_black_summary">Dark with pure black backgrounds, for AMOLED screens</string>
     <string name="settings_app_name">App name</string>
-    <string name="settings_app_name_hint">Show Agendula as “Tasks” in your launcher. Only the launcher name changes; the icon may move to a new spot. The name changes once you leave Agendula.</string>
+    <string name="settings_app_name_hint">Show Recordatorios as “Tasks” in your launcher. Only the launcher name changes; the icon may move to a new spot. The name changes once you leave Recordatorios.</string>
     <string name="settings_dynamic_color">Dynamic colour</string>
     <string name="settings_dynamic_color_hint">Use colours from your wallpaper</string>
     <string name="settings_density">Density</string>
@@ -675,7 +675,7 @@
     <string name="settings_reminders">Task reminders</string>
     <string name="settings_reminders_hint">Notify me when a task is due</string>
     <string name="settings_notifications_blocked">Notifications are off</string>
-    <string name="settings_notifications_blocked_hint">Reminders can\u2019t reach you. Tap to allow notifications for Agendula.</string>
+    <string name="settings_notifications_blocked_hint">Reminders can\u2019t reach you. Tap to allow notifications for Recordatorios.</string>
     <string name="settings_default_reminder">Default reminder</string>
     <string name="settings_allday_reminder_time">All-day reminder time</string>
     <string name="settings_allday_reminder_time_summary">%1$s, for new all-day reminders and those without a time</string>
@@ -702,7 +702,7 @@
         <item quantity="one">%1$d list sets its own persistence</item>
         <item quantity="other">%1$d lists set their own persistence</item>
     </plurals>
-    <string name="settings_reliable_delivery_hint">Android may delay reminders to save battery. Exempt Agendula so they arrive on time.</string>
+    <string name="settings_reliable_delivery_hint">Android may delay reminders to save battery. Exempt Recordatorios so they arrive on time.</string>
     <string name="settings_reliable_delivery_exempt">Exempt from battery optimisation — reminders arrive on time.</string>
     <string name="settings_reminder_description">Description in reminders</string>
     <string name="settings_remind_past_on_save">Remind right away when past</string>
@@ -753,7 +753,7 @@
     <string name="settings_task_store">Task store</string>
     <string name="settings_task_store_hint">Each store keeps its own tasks. Switching does not move them across — copy them over first, or export them from Backup &amp; restore.</string>
     <string name="settings_store_own">On this device</string>
-    <string name="settings_store_own_hint">Agendula\'s own storage. Nothing else to install.</string>
+    <string name="settings_store_own_hint">Recordatorios\'s own storage. Nothing else to install.</string>
     <string name="settings_store_external">Another task app</string>
     <string name="settings_store_external_hint">Share tasks with the app that syncs them</string>
     <string name="settings_store_external_missing">No compatible task app is installed</string>
@@ -762,17 +762,17 @@
 
     <!-- Switching stores, and copying tasks from another task app into ours -->
     <string name="settings_store_switch_title">Switch task store?</string>
-    <string name="settings_store_switch_to_own">Your tasks stay in %1$s — they are not moved. Agendula will show its own storage, which starts out empty unless you copy them over.</string>
-    <string name="settings_store_switch_to_external">Your tasks stay in %1$s — they are not moved. Agendula will show the other app\'s tasks instead.</string>
+    <string name="settings_store_switch_to_own">Your tasks stay in %1$s — they are not moved. Recordatorios will show its own storage, which starts out empty unless you copy them over.</string>
+    <string name="settings_store_switch_to_external">Your tasks stay in %1$s — they are not moved. Recordatorios will show the other app\'s tasks instead.</string>
     <string name="settings_store_switch_confirm">Switch</string>
     <string name="settings_copy_from_external">Copy tasks from %1$s</string>
-    <string name="settings_copy_from_external_hint">Bring them into Agendula\'s own storage. A one-time copy — the originals stay where they are.</string>
+    <string name="settings_copy_from_external_hint">Bring them into Recordatorios\'s own storage. A one-time copy — the originals stay where they are.</string>
     <string name="settings_copy_confirm_title">Copy tasks over?</string>
     <string name="settings_copy_counting">Counting what there is to copy…</string>
     <string name="settings_copy_confirm_empty">%1$s holds no tasks to copy.</string>
     <plurals name="settings_copy_confirm_message">
-        <item quantity="one">%1$d task from %2$s will be copied into Agendula\'s own storage. The originals stay where they are, and the two stop matching from here on — so this is offered only once.</item>
-        <item quantity="other">%1$d tasks from %2$s will be copied into Agendula\'s own storage. The originals stay where they are, and the two stop matching from here on — so this is offered only once.</item>
+        <item quantity="one">%1$d task from %2$s will be copied into Recordatorios\'s own storage. The originals stay where they are, and the two stop matching from here on — so this is offered only once.</item>
+        <item quantity="other">%1$d tasks from %2$s will be copied into Recordatorios\'s own storage. The originals stay where they are, and the two stop matching from here on — so this is offered only once.</item>
     </plurals>
     <string name="settings_copy_confirm_action">Copy</string>
     <string name="settings_copy_running">Copying tasks…</string>
@@ -851,7 +851,7 @@
     <string name="import_title">Import tasks</string>
     <string name="settings_import_hint">Bring in tasks from an iCalendar file</string>
     <string name="import_hint">Pick an .ics file, or a zip of them like the export writes. Repeats, subtasks and everything else the tasks carry come along. Tasks already in the chosen list are skipped.</string>
-    <string name="import_own_store_only">Importing writes into Agendula\'s own storage. Switch the task store to “On this device” to import.</string>
+    <string name="import_own_store_only">Importing writes into Recordatorios\'s own storage. Switch the task store to “On this device” to import.</string>
     <string name="import_open_storage">Storage</string>
     <string name="import_pick">Choose a file</string>
     <string name="import_pick_other">Choose another file</string>
@@ -948,7 +948,7 @@
     <string name="settings_section_accounts">Accounts</string>
     <string name="settings_accounts_subtitle">Sync your tasks with a CalDAV server</string>
     <string name="accounts_empty_title">No accounts yet</string>
-    <string name="accounts_empty_body">Add a CalDAV account and Agendula keeps your task lists in step with it — Nextcloud, Radicale, Baïkal and anything else that speaks the protocol.</string>
+    <string name="accounts_empty_body">Add a CalDAV account and Recordatorios keeps your task lists in step with it — Nextcloud, Radicale, Baïkal and anything else that speaks the protocol.</string>
     <string name="accounts_add">Add an account</string>
     <string name="accounts_sync_interval">Sync automatically</string>
     <string name="accounts_sync_interval_manual">Only when you sync</string>
@@ -989,7 +989,7 @@
     <string name="accounts_never_synced">Never synced</string>
     <string name="accounts_last_sync">Last sync</string>
     <string name="accounts_name">Name</string>
-    <string name="accounts_name_hint">How this account is shown in Agendula. Leave it empty to use “%1$s”.</string>
+    <string name="accounts_name_hint">How this account is shown in Recordatorios. Leave it empty to use “%1$s”.</string>
     <string name="accounts_connection">Connection</string>
     <string name="accounts_connection_cleartext">Unencrypted (http)</string>
     <string name="accounts_trusted_certificate">Trusted certificate</string>
@@ -1012,9 +1012,9 @@
     <string name="accounts_lists_drop_keep_body">They stay on this device as device-only lists.</string>
     <string name="accounts_lists_drop_wipe">Stop syncing and delete the tasks</string>
     <string name="accounts_lists_drop_wipe_body">Also deletes those lists and their tasks from this device.</string>
-    <string name="accounts_external_storage_title">Accounts need Agendula\u2019s own storage</string>
-    <string name="accounts_external_storage">Accounts sync into Agendula\u2019s own store, which isn\u2019t in use while your tasks come from another app. Switch in Settings \u2192 Storage.</string>
-    <!-- floret-kit's names for strings Agendula already has, so their translations carry over. -->
+    <string name="accounts_external_storage_title">Accounts need Recordatorios\u2019s own storage</string>
+    <string name="accounts_external_storage">Accounts sync into Recordatorios\u2019s own store, which isn\u2019t in use while your tasks come from another app. Switch in Settings \u2192 Storage.</string>
+    <!-- floret-kit's names for strings Recordatorios already has, so their translations carry over. -->
     <string name="accounts_title" translatable="false">@string/settings_section_accounts</string>
     <string name="accounts_back" translatable="false">@string/back</string>
     <string name="accounts_save" translatable="false">@string/save</string>
@@ -1024,20 +1024,20 @@
     <string name="add_account_browser_failed_title">Sign-in didn\u2019t finish</string>
     <string name="add_account_step_of">Step %1$d of %2$d</string>
     <string name="add_account_provider_title">Where are your tasks?</string>
-    <string name="add_account_provider_body">Pick the service your task lists live on. Agendula syncs with anything that speaks CalDAV.</string>
+    <string name="add_account_provider_body">Pick the service your task lists live on. Recordatorios syncs with anything that speaks CalDAV.</string>
     <string name="add_account_provider_self_hosted">You run the server</string>
     <string name="add_account_provider_unsupported">Doesn\u2019t support tasks over CalDAV</string>
     <string name="add_account_provider_other_header">Any CalDAV server</string>
     <string name="add_account_provider_other">Other CalDAV server</string>
     <string name="add_account_provider_other_summary">Baïkal, DAViCal, SOGo, Radicale, or one you run yourself</string>
     <string name="add_account_email_title">What\u2019s your address there?</string>
-    <string name="add_account_email_body">The email address you use with this service. Agendula finds the server itself.</string>
+    <string name="add_account_email_body">The email address you use with this service. Recordatorios finds the server itself.</string>
     <string name="add_account_email_label">Email address</string>
     <string name="add_account_summary_title">You\u2019re set up</string>
-    <string name="add_account_summary_body">Agendula will keep these lists in sync from now on. You can change what syncs in Settings.</string>
+    <string name="add_account_summary_body">Recordatorios will keep these lists in sync from now on. You can change what syncs in Settings.</string>
     <string name="add_account_summary_done">Done</string>
     <string name="add_account_server_title">Where are your tasks?</string>
-    <string name="add_account_server_fallback_body">Agendula couldn\u2019t find the server from your email address. Enter the CalDAV server address your provider gives for calendars instead.</string>
+    <string name="add_account_server_fallback_body">Recordatorios couldn\u2019t find the server from your email address. Enter the CalDAV server address your provider gives for calendars instead.</string>
     <string name="add_account_server_body">Enter the address of your CalDAV server. An email address works too, if the server publishes itself under its domain.</string>
     <string name="add_account_credentials_title">Sign in</string>
     <string name="add_account_credentials_body">Use an app password if your provider offers one \u2014 it can be revoked without changing your account password.</string>
@@ -1046,7 +1046,7 @@
     <string name="add_account_error_not_dav">That address answered, but it isn\u2019t a CalDAV server. If you pasted the website, try the server address your provider gives for calendars.</string>
     <string name="add_account_error_no_calendar">That server doesn\u2019t offer calendars. Check the address with your provider.</string>
     <string name="add_account_error_unreachable">Couldn\u2019t reach that server. Check the address and your connection.</string>
-    <string name="add_account_error_insecure">That address is unencrypted. Agendula only sends your password over https.</string>
+    <string name="add_account_error_insecure">That address is unencrypted. Recordatorios only sends your password over https.</string>
     <string name="add_account_error_no_calendars">Signed in, but this account has no task lists.</string>
     <string name="add_account_error_server">The server ran into a problem. Try again in a moment.</string>
     <string name="add_account_error_tls">Couldn\u2019t set up a secure connection to that server.</string>
@@ -1054,10 +1054,10 @@
     <string name="add_account_working_signing_in">Signing in</string>
     <string name="add_account_working_reading_lists">Reading your task lists</string>
     <string name="add_account_working_saving">Adding the account</string>
-    <string name="add_account_error_google_unsupported">Google Calendar does not support tasks over CalDAV \u2014 its own documentation says so \u2014 so Agendula cannot sync with it.</string>
-    <string name="add_account_error_cross_domain">This server keeps some task lists on %1$s, which Agendula can\u2019t sign in to yet.</string>
+    <string name="add_account_error_google_unsupported">Google Calendar does not support tasks over CalDAV \u2014 its own documentation says so \u2014 so Recordatorios cannot sync with it.</string>
+    <string name="add_account_error_cross_domain">This server keeps some task lists on %1$s, which Recordatorios can\u2019t sign in to yet.</string>
     <string name="add_account_error_already_exists">That account is already set up.</string>
-    <string name="add_account_error_no_usable_lists">Signed in, but this account has no task lists Agendula can use.</string>
+    <string name="add_account_error_no_usable_lists">Signed in, but this account has no task lists Recordatorios can use.</string>
     <string name="add_account_error_not_saved">The account couldn\u2019t be saved.</string>
     <string name="add_account_error_keystore">This device wouldn\u2019t store the password.</string>
     <string name="add_account_error_credentials_rejected">That username or password was not accepted.</string>
@@ -1103,7 +1103,7 @@
     <string name="sync_sign_in_channel_name">Sign-in needed</string>
     <string name="sync_sign_in_channel_desc">When an account stops syncing until you sign in again.</string>
     <string name="sync_sign_in_title">Sign in to %1$s again</string>
-    <string name="sync_sign_in_body">The server stopped accepting Agendula\u2019s password, so this account has stopped syncing.</string>
+    <string name="sync_sign_in_body">The server stopped accepting Recordatorios\u2019s password, so this account has stopped syncing.</string>
     <string name="sync_notification_channel">Syncing</string>
     <string name="sync_notification_title">Syncing tasks</string>
 
@@ -1118,11 +1118,11 @@
     <string name="add_account_sign_in">Sign in</string>
 
     <string name="add_account_browser_title">Waiting for your browser</string>
-    <string name="add_account_browser_body">Approve Agendula in the browser, then come back here. Your password is never sent to this app — the server issues a separate app password you can revoke at any time.</string>
+    <string name="add_account_browser_body">Approve Recordatorios in the browser, then come back here. Your password is never sent to this app — the server issues a separate app password you can revoke at any time.</string>
     <string name="add_account_browser_use_password">Use a password instead</string>
     <string name="add_account_browser_retry">Try again</string>
     <string name="add_account_browser_confirm_title">Check this before you sign in</string>
-    <string name="add_account_browser_confirm_body">The sign-in page is on your server, not in Agendula \u2014 so it is worth a look before you type your account password there.</string>
+    <string name="add_account_browser_confirm_body">The sign-in page is on your server, not in Recordatorios \u2014 so it is worth a look before you type your account password there.</string>
     <string name="add_account_browser_open">Open the sign-in page</string>
     <string name="add_account_browser_insecure">That sign-in page is unencrypted (http). Anything you type there, including your account password, travels in the clear.</string>
     <string name="add_account_browser_host_mismatch">The server sent us to %1$s, but you typed %2$s. That usually means its overwrite.cli.url setting is wrong.</string>
@@ -1170,7 +1170,7 @@
     <string name="widget_tasks_description">Today\'s tasks, or any list, with a tap to tick them off</string>
     <string name="widget_empty">All caught up</string>
     <string name="widget_empty_hint">Nothing left to do, enjoy it</string>
-    <string name="widget_unavailable">Open Agendula to finish setting up</string>
+    <string name="widget_unavailable">Open Recordatorios to finish setting up</string>
     <string name="widget_complete_task">Complete %1$s</string>
     <string name="widget_config_title">Show in widget</string>
     <string name="widget_config_smart_lists">Smart lists</string>
@@ -1232,12 +1232,12 @@
     <string name="widget_lists_config_title">Lists to show</string>
     <string name="widget_week_label">Week</string>
     <string name="widget_week_description">A seven-day strip of task counts</string>
-    <!-- Permission another app requests to read Agendula's tasks -->
-    <string name="permission_read_tasks_label">read Agendula tasks</string>
-    <string name="permission_read_tasks_description">Allows the app to read your task lists and tasks stored in Agendula, including their reminders and tags.</string>
-    <!-- Permission another app requests to add, change or delete Agendula's tasks -->
-    <string name="permission_write_tasks_label">add, change and delete Agendula tasks</string>
-    <string name="permission_write_tasks_description">Allows the app to add, change, complete and delete tasks stored in Agendula, including their reminders and tags. It cannot change or delete task lists.</string>
+    <!-- Permission another app requests to read Recordatorios's tasks -->
+    <string name="permission_read_tasks_label">read Recordatorios tasks</string>
+    <string name="permission_read_tasks_description">Allows the app to read your task lists and tasks stored in Recordatorios, including their reminders and tags.</string>
+    <!-- Permission another app requests to add, change or delete Recordatorios's tasks -->
+    <string name="permission_write_tasks_label">add, change and delete Recordatorios tasks</string>
+    <string name="permission_write_tasks_description">Allows the app to add, change, complete and delete tasks stored in Recordatorios, including their reminders and tags. It cannot change or delete task lists.</string>
     <!-- Views (#59): stored home layouts the top bar switches between -->
     <string name="view_home">Home</string>
     <string name="view_unnamed">View</string>
@@ -1305,7 +1305,7 @@
     <string name="view_delete">Delete view</string>
     <string name="view_delete_title">Delete “%1$s”?</string>
     <string name="view_delete_body">The view and its layout go. Its tasks, lists and filters stay.</string>
-    <string name="view_save_failed">The views were saved by another version of Agendula and can’t be changed here.</string>
+    <string name="view_save_failed">The views were saved by another version of Recordatorios and can’t be changed here.</string>
     <string name="view_shortcut_gone">This view was deleted</string>
     <string name="view_icon_title">View icon</string>
     <string name="view_icon_suggested">Suggested</string>

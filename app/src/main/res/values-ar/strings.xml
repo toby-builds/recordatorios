@@ -41,7 +41,7 @@
     <string name="onboarding_welcome_reminders_title">التذكيرات التي تصل</string>
     <string name="onboarding_welcome_reminders_body">إشعار عندما يكون شيء ما مستحق، وفقًا لجدولك الزمني.</string>
     <string name="onboarding_welcome_sync_title">خادمك، أو لا شيء على الإطلاق</string>
-    <string name="add_account_browser_confirm_body">توجد صفحة تسجيل الدخول على خادمك، ليس في Agendula — لذا من القيّم إلقاء نظرة عليها قبل كتابة كلمة مرور حسابك هناك.</string>
+    <string name="add_account_browser_confirm_body">توجد صفحة تسجيل الدخول على خادمك، ليس في Recordatorios — لذا من القيّم إلقاء نظرة عليها قبل كتابة كلمة مرور حسابك هناك.</string>
     <string name="onboarding_welcome_button">ابدأ</string>
     <string name="reminder_onboarding_title">ابقى على اطلاع بمهامك</string>
     <string name="shortcut_today">اليوم</string>
@@ -88,7 +88,7 @@
     <string name="settings_copy_running">جارٍ نسخ المهام…</string>
     <string name="settings_export">تصدير المهام</string>
     <string name="settings_about_author">بواسطة Jean-Luc Makiola</string>
-    <string name="settings_about_logo_desc">رمز تطبيق Agendula</string>
+    <string name="settings_about_logo_desc">رمز تطبيق Recordatorios</string>
     <string name="settings_report_problem">الإبلاغ عن مشكلة</string>
     <string name="settings_default_reminder">التذكير الافتراضي</string>
     <string name="settings_group_look">المظهر و السلوك</string>
@@ -548,9 +548,9 @@
         <item quantity="many">فوري لـ %1$d من %2$d قائمة</item>
         <item quantity="other">فوري لـ %1$d من %2$d قائمة</item>
     </plurals>
-    <string name="add_account_provider_body">اختر الخدمة التي تعيش عليها قوائم مهامك. يتزامن Agendula مع أي شيء يدعم CalDAV.</string>
-    <string name="add_account_email_body">عنوان البريد الإلكتروني الذي تستخدمه مع هذه الخدمة. يعثر Agendula على الخادم بنفسه.</string>
-    <string name="add_account_summary_body">ستبقي Agendula هذه القوائم في مزامنة من الآن فصاعدًا. يمكنك تغيير ما يُزامن في الإعدادات.</string>
+    <string name="add_account_provider_body">اختر الخدمة التي تعيش عليها قوائم مهامك. يتزامن Recordatorios مع أي شيء يدعم CalDAV.</string>
+    <string name="add_account_email_body">عنوان البريد الإلكتروني الذي تستخدمه مع هذه الخدمة. يعثر Recordatorios على الخادم بنفسه.</string>
+    <string name="add_account_summary_body">ستبقي Recordatorios هذه القوائم في مزامنة من الآن فصاعدًا. يمكنك تغيير ما يُزامن في الإعدادات.</string>
     <string name="add_account_server_body">أدخل عنوان الخادم CalDAV خاصّتك. عنوان بريد إلكتروني يعمل أيضًا، إذا كان الخادم ينشر نفسه تحت نطاقه.</string>
     <string name="add_account_credentials_body">استخدم كلمة مرور تطبيق إذا كان المزود يقدم واحدة — يمكن إلغاؤها دون تغيير كلمة مرور حسابك.</string>
     <string name="add_account_lists_body">اختر قوائم المهام للإبقاء في مزامنة. يمكنك تغيير هذا لاحقًا.</string>
@@ -558,13 +558,13 @@
     <string name="add_account_error_not_dav">استجاب هذا العنوان، لكنه ليس خادم CalDAV. إذا قمت بلصق موقع الويب، فجرّب عنوان الخادم الذي يوفره المزود للتقويمات.</string>
     <string name="add_account_error_no_calendar">لا يوفر هذا الخادم تقويمات. تحقق من العنوان مع مزودك.</string>
     <string name="add_account_error_unreachable">تعذّر الوصول لهذا الخادم. تحقق من العنوان واتصالك.</string>
-    <string name="add_account_error_insecure">هذا العنوان غير مشفر. يرسل Agendula كلمة مرورك فقط عبر https.</string>
+    <string name="add_account_error_insecure">هذا العنوان غير مشفر. يرسل Recordatorios كلمة مرورك فقط عبر https.</string>
     <string name="add_account_error_no_calendars">سُجِّل الدخول، لكن هذا الحساب لا يحتوي قوائم مهام.</string>
     <string name="add_account_error_server">واجه الخادم مشكلة. حاول مجددًا بعد لحظة.</string>
     <string name="add_account_working_saving">جارٍ إضافة الحساب</string>
-    <string name="add_account_error_google_unsupported">لا يدعم تقويم Google المهام عبر CalDAV — كما هو مذكور في مستنداته الخاصة — لذلك Agendula لا يمكنه المزامنة معه.</string>
-    <string name="add_account_error_cross_domain">يحتفظ هذا الخادم ببعض قوائم المهام على %1$s، التي لا يمكن لـ Agendula تسجيل الدخول إليها بعد.</string>
-    <string name="add_account_error_no_usable_lists">سُجِّل الدخول، لكن هذا الحساب لا يحتوي قوائم مهام يمكن أن يستخدمها Agendula.</string>
+    <string name="add_account_error_google_unsupported">لا يدعم تقويم Google المهام عبر CalDAV — كما هو مذكور في مستنداته الخاصة — لذلك Recordatorios لا يمكنه المزامنة معه.</string>
+    <string name="add_account_error_cross_domain">يحتفظ هذا الخادم ببعض قوائم المهام على %1$s، التي لا يمكن لـ Recordatorios تسجيل الدخول إليها بعد.</string>
+    <string name="add_account_error_no_usable_lists">سُجِّل الدخول، لكن هذا الحساب لا يحتوي قوائم مهام يمكن أن يستخدمها Recordatorios.</string>
     <string name="add_account_browser_error_expired">تم إغلاق نافذة الموافقة قبل أن يرد الخادم.</string>
     <string name="add_account_browser_error_rate_limited">يرفض الخادم المحاولات المتكررة. انتظر بضع دقائق وحاول مرة أخرى.</string>
     <string name="add_account_browser_error_maintenance">الخادم في وضع الصيانة. حاول مرة أخرى بمجرد عودته.</string>
@@ -576,11 +576,11 @@
     <string name="add_account_setup_fastmail_footnote">لا يتم تضمين CalDAV في الخطة الأساسية لـ Fastmail.</string>
     <string name="add_account_quirk_google">لا تدعم تقويم Google المهام عبر CalDAV.</string>
     <string name="add_account_password_hint">استخدم كلمة مرور تطبيق إذا كان خادمك يوفر واحدة — يمكن إلغاؤها دون تغيير كلمة مرور حسابك.</string>
-    <string name="add_account_browser_body">وافق على Agendula في المتصفح، ثم ارجع هنا. لا يتم إرسال كلمة مرورك مطلقًا إلى هذا التطبيق — يصدر الخادم كلمة مرور تطبيق منفصلة يمكنك إلغاؤها في أي وقت.</string>
+    <string name="add_account_browser_body">وافق على Recordatorios في المتصفح، ثم ارجع هنا. لا يتم إرسال كلمة مرورك مطلقًا إلى هذا التطبيق — يصدر الخادم كلمة مرور تطبيق منفصلة يمكنك إلغاؤها في أي وقت.</string>
     <string name="add_account_browser_insecure">صفحة تسجيل الدخول هذه غير مشفرة (http). أي شيء تكتبه هناك، بما في ذلك كلمة مرور حسابك، ينتقل بشكل غير مشفر.</string>
     <string name="add_account_browser_host_mismatch">الخادم أرسلنا إلى %1$s، لكنك كتبت %2$s. يعني ذلك عادةً أن إعداد overwrite.cli.url خاصّته غير صحيح.</string>
     <string name="add_account_origin_mismatch">أبلغ الخادم عن عنوانه كـ %1$s، الذي لا يستطيع هذا الجهاز الوصول، لذلك تم استخدام %2$s بدلاً من ذلك. من المحتمل أن يكون إعداد overwrite.cli.url أو trusted_proxies خاصّته غير صحيح.</string>
-    <string name="settings_licences_subtitle">المشاريع التي بنيت ‌‌Agendula عليها</string>
+    <string name="settings_licences_subtitle">المشاريع التي بنيت ‌‌Recordatorios عليها</string>
     <string name="licences_intro">يتضمن Agendula العمل أدناه. اضغط على أي إدخال للحصول على شفرة المصدر الخاصة به.</string>
     <string name="licences_footer">يتم تضمين بعض من هذا الكود في شكل معدل. أين يكون هذا هو الحال، يتم إدراج كل تغيير في مستودع المصدر المرتبط أعلاه.</string>
     <string name="import_pick">اختر ملفًا</string>
@@ -623,7 +623,7 @@
     </plurals>
     <string name="reminder_action_snooze">تأجيل %1$d دقيقة</string>
     <string name="reminder_channel_desc">الإشعارات للمهام التي حان موعدها.</string>
-    <string name="reminder_onboarding_body">يقوم Agendula بإشعارك عندما يحين موعد شيء ما، لذلك لا داعٍ لأن تحتفظ بأي شيء في رأسك.</string>
+    <string name="reminder_onboarding_body">يقوم Recordatorios بإشعارك عندما يحين موعد شيء ما، لذلك لا داعٍ لأن تحتفظ بأي شيء في رأسك.</string>
     <plurals name="reminder_weeks">
         <item quantity="zero">(%1$d) لا أسابيع قبل</item>
         <item quantity="one">%1$d أسبوع واحد قبل</item>
@@ -670,19 +670,19 @@
     <string name="settings_autofocus_title_hint">عند بدء مهمة جديدة، ضع المؤشر في حقل العنوان وافتح لوحة المفاتيح على الفور.</string>
     <string name="settings_storage_subtitle">أين مهامك تُبقى</string>
     <string name="settings_allday_reminder_time">وقت تذكير اليوم الكامل</string>
-    <string name="settings_reliable_delivery_hint">أندرويد قد يؤخر التذكيرات لتوفير البطارية. استثنِ Agendula لكي تصل في الوقت المحدد.</string>
+    <string name="settings_reliable_delivery_hint">أندرويد قد يؤخر التذكيرات لتوفير البطارية. استثنِ Recordatorios لكي تصل في الوقت المحدد.</string>
     <string name="settings_reliable_delivery_exempt">معفى من تحسين البطارية — تصل التذكيرات في الوقت المحدّد.</string>
     <string name="settings_translate_hint">إضافة أو تحسين لغة على Weblate</string>
     <string name="settings_reminders_hint">أعلمني عندما تكون مهمة مستحقة</string>
     <string name="settings_exact_alarms_allowed">تنطلق التذكيرات في الوقت المحدّد</string>
-    <string name="settings_notifications_blocked_hint">التذكيرات لا يمكنها الوصول لك. اضغط للسماح بإشعارات لـ Agendula.</string>
+    <string name="settings_notifications_blocked_hint">التذكيرات لا يمكنها الوصول لك. اضغط للسماح بإشعارات لـ Recordatorios.</string>
     <string name="settings_exact_alarms_blocked">محظور — اضغط للسماح بالتذكيرات الدقيقة</string>
     <string name="settings_default_list_first">أول قائمة متاحة</string>
     <string name="settings_add_subtask_row">إظهار صف \"أضف مهمة فرعية\"</string>
     <string name="settings_add_subtask_row_hint">خانة إضافة في نهاية المهام الفرعية للمهمة الموسعة</string>
     <string name="settings_bottom_add_bar_hint">إضافة مهام من شريط مثبت إلى أسفل لقائمة، بدلاً من الزر العائم</string>
     <string name="settings_task_store_hint">كل مخزن يحتفظ بمهامه الخاصة. التبديل لا يؤدي لنقلهم — انسخهم أولاً، أو صدِّرهم من النسخ الاحتياطي والاستعادة.</string>
-    <string name="settings_store_own_hint">التخزين خاصّة Agendula. لا شيء آخر للتثبيت.</string>
+    <string name="settings_store_own_hint">التخزين خاصّة Recordatorios. لا شيء آخر للتثبيت.</string>
     <string name="settings_store_external_hint">مشاركة المهام مع التطبيق الذي يزامنهم</string>
     <string name="settings_store_external_missing">لا تطبيق مهام متوافق مثبّت</string>
     <string name="accounts_remove_wipe">إزالة و حذف المهام</string>
@@ -707,13 +707,13 @@
     <string name="list_read_only">تتم مشاركة هذه القائمة معك للقراءة فقط، لذلك فإن اسمها ولونها للمالك للتغيير.</string>
     <string name="onboarding_no_provider_title">مُحتاج تطبيق مهام</string>
     <string name="onboarding_permission_title">السماح بالوصول إلى مهامك</string>
-    <string name="onboarding_permission_body">Agendula يحتاج إذن لقراءة و كتابة مهامك. هذا هو الشيء الوحيد الذي يطلب له دائمًا.</string>
+    <string name="onboarding_permission_body">Recordatorios يحتاج إذن لقراءة و كتابة مهامك. هذا هو الشيء الوحيد الذي يطلب له دائمًا.</string>
     <string name="onboarding_permission_button">منح الوصول إلى المهام</string>
     <string name="onboarding_welcome_sync_body">المزامنة عبر CalDAV مع الخادم أنت تختاره، أو الاحتفاظ بكل شيء على هذا الجهاز.</string>
     <string name="onboarding_welcome_offline_title">لا إنترنت، بالتصميم</string>
-    <string name="onboarding_welcome_offline_body">هذا الإصدار من Agendula ليس لديه الوصول إلى الشبكة، لذلك فإنه لا يمكنه المزامنة أو الاتصال لأي شيء نفسه.</string>
+    <string name="onboarding_welcome_offline_body">هذا الإصدار من Recordatorios ليس لديه الوصول إلى الشبكة، لذلك فإنه لا يمكنه المزامنة أو الاتصال لأي شيء نفسه.</string>
     <string name="onboarding_sync_title">مزامنة مع خادمك الخاص؟</string>
-    <string name="onboarding_sync_body">Agendula يدعم CalDAV — Nextcloud, Radicale, Posteo, Fastmail و أي شيء آخر يدعمه. لا حساب من خاصّتنا، أبدًا.</string>
+    <string name="onboarding_sync_body">Recordatorios يدعم CalDAV — Nextcloud, Radicale, Posteo, Fastmail و أي شيء آخر يدعمه. لا حساب من خاصّتنا، أبدًا.</string>
     <plurals name="widget_today_progress_cd">
         <item quantity="zero">تم %1$d من %2$d</item>
         <item quantity="one">تم %1$d من %2$d</item>
@@ -730,14 +730,14 @@
         <item quantity="many">و %1$d آخر</item>
         <item quantity="other">و %1$d آخر</item>
     </plurals>
-    <string name="onboarding_no_provider_body">أنت اخترت للاحتفاظ بالمهام في تطبيق آخر، لكن لا واحد متوافق مثبّت. قم بتثبيت OpenTasks أو tasks.org، أو قم بالتبديل عودتًا إلى التخزين خاصّة Agendula.</string>
+    <string name="onboarding_no_provider_body">أنت اخترت للاحتفاظ بالمهام في تطبيق آخر، لكن لا واحد متوافق مثبّت. قم بتثبيت OpenTasks أو tasks.org، أو قم بالتبديل عودتًا إلى التخزين خاصّة Recordatorios.</string>
     <string name="onboarding_sync_connect">ربط حساب</string>
     <string name="onboarding_sync_devices_title">كل جهاز في وقت واحد</string>
     <string name="onboarding_sync_devices_body">ضع علامة صح لشيء ما هنا و سيتم وضع العلامة عليه في كل مكان.</string>
     <string name="onboarding_sync_copy_title">نسخة تبقَى بعد الهاتف</string>
     <string name="onboarding_sync_copy_body">تعيش مهامك على الخادم أيضًا، لذلك جهاز مفقود لا يعني فقدان العمل.</string>
     <string name="onboarding_sync_yours_title">لك الاختيار</string>
-    <string name="onboarding_sync_yours_body">مستضاف ذاتيًا (Self-hosted) أو مزود أنت تدفع له بالفعل — Agendula فقط يخزن كلمة المرور.</string>
+    <string name="onboarding_sync_yours_body">مستضاف ذاتيًا (Self-hosted) أو مزود أنت تدفع له بالفعل — Recordatorios فقط يخزن كلمة المرور.</string>
     <string name="onboarding_list_title">قائمتك الأولى</string>
     <string name="onboarding_list_body">تحافظ القوائم على فصل الأشياء. ابدأ بواحدة — يمكنك إضافة المزيد، وإعادة تسمية هذه القائمة، أيًّا كان الوقت.</string>
     <string name="onboarding_backup_title">احتفظ بنسخة</string>
@@ -774,7 +774,7 @@
     <string name="reminder_time">الوقت</string>
     <string name="reminder_benefit_delivery_title">تنبيه عندما يكون الأمر مهمًا</string>
     <string name="reminder_benefit_reversible_title">يمكنك تغييره في أي وقت</string>
-    <string name="settings_app_name_hint">اعرض Agendula كـ ”مهام“ في مشغّل التطبيقات الخاص بك. فقط الاسم في المشغّل يتغير؛ وقد ينتقل الرمز إلى مكان جديد. يُغلَق Agendula عندما تقوم بالتبديل، لذا أعِد فتحه من المشغّل.</string>
+    <string name="settings_app_name_hint">اعرض Recordatorios كـ ”مهام“ في مشغّل التطبيقات الخاص بك. فقط الاسم في المشغّل يتغير؛ وقد ينتقل الرمز إلى مكان جديد. يُغلَق Recordatorios عندما تقوم بالتبديل، لذا أعِد فتحه من المشغّل.</string>
     <string name="settings_allday_reminder_time_summary">العد التنازلي لمهام التي تستمر طوال اليوم عند %1$s</string>
     <string name="settings_store_permission_denied_hint">مهام التطبيق الآخر تبقى غير قابلة للوصول حتى تسمح بالوصول. اضغط لفتح إعدادات التطبيق.</string>
     <string name="settings_copy_counting">جارٍ حساب ما هناك لنسخه…</string>
@@ -829,7 +829,7 @@
     <string name="accounts_sync_interval">المزامنة تلقائيًا</string>
     <string name="accounts_sync_interval_manual">فقط عند تقوم بالمزامنة</string>
     <string name="accounts_push_via">تصل التغييرات فورًا، عبر %1$s</string>
-    <string name="widget_unavailable">افتح Agendula لإنهاء الإعداد</string>
+    <string name="widget_unavailable">افتح Recordatorios لإنهاء الإعداد</string>
     <string name="widget_today_all_done">انتهى كل شيء</string>
     <string name="widget_config_title">إظهار في الأداة المصغرة</string>
     <string name="widget_config_group_by_list">تجميع حسب القائمة</string>

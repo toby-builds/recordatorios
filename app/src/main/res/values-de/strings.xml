@@ -97,12 +97,12 @@
     <string name="reminder_channel_name">Aufgaben Erinnerungen</string>
     <string name="reminder_channel_desc">Benachrichtigungen für fällige Aufgaben.</string>
     <string name="onboarding_no_provider_title">Eine Task-App wird benötigt</string>
-    <string name="onboarding_no_provider_body">Es ist keine App installiert, in der man Aufgaben speichern könnte. Installieren OpenTasks oder tasks.org oder wechsel zu Agendulas eigenem Speicher.</string>
+    <string name="onboarding_no_provider_body">Es ist keine App installiert, in der man Aufgaben speichern könnte. Installieren OpenTasks oder tasks.org oder wechsel zu Recordatorioss eigenem Speicher.</string>
     <string name="onboarding_permission_title">Erlaube Zugriff auf deine Aufgaben</string>
-    <string name="onboarding_permission_body">Agendula benötigt die Berechtigung, deine Aufgaben zu lesen und zu schreiben. Das ist die einzige Berechtigung, die es jemals anfragt.</string>
+    <string name="onboarding_permission_body">Recordatorios benötigt die Berechtigung, deine Aufgaben zu lesen und zu schreiben. Das ist die einzige Berechtigung, die es jemals anfragt.</string>
     <string name="onboarding_permission_button">Zugriff gewähren</string>
     <string name="reminder_onboarding_title">Verpasse nichts, was fällig ist</string>
-    <string name="reminder_onboarding_body">Agendula benachrichtigt dich, wenn etwas fällig wird, also muss nichts in deinem Kopf leben.</string>
+    <string name="reminder_onboarding_body">Recordatorios benachrichtigt dich, wenn etwas fällig wird, also muss nichts in deinem Kopf leben.</string>
     <string name="reminder_onboarding_enable_button">Erinnerungen aktivieren</string>
     <string name="reminder_onboarding_skip_button">Nicht jetzt</string>
     <string name="reminder_benefit_delivery_title">Ein kleiner Schubs, wenn es darauf ankommt</string>
@@ -275,7 +275,7 @@
     <string name="onboarding_welcome_reminders_body">Eine Benachrichtigung, wenn etwas fällig wird, nach deinem Plan</string>
     <string name="onboarding_welcome_sync_body">Synchronisiere über CalDAV mit einem Server, den du wählst, oder behalte alles auf diesem Gerät.</string>
     <string name="onboarding_sync_title">Mit deinem eigenen Server synchronisieren lassen?</string>
-    <string name="onboarding_sync_body">Agendula spricht CalDav — Nextcloud, Radicale, Posteo, Fastmail und alles, was auch CalDAV spricht. Keine Konten bei uns, nie.</string>
+    <string name="onboarding_sync_body">Recordatorios spricht CalDav — Nextcloud, Radicale, Posteo, Fastmail und alles, was auch CalDAV spricht. Keine Konten bei uns, nie.</string>
     <string name="onboarding_sync_connect">Konto verbinden</string>
     <string name="onboarding_sync_skip">Nicht jetzt</string>
     <string name="onboarding_sync_devices_body">Hake etwas hier ab, und es wird Überfall abgehakt.</string>
@@ -300,7 +300,7 @@
     <string name="add_account_password_label">Passwort</string>
     <string name="add_account_sign_in">Anmelden</string>
     <string name="add_account_browser_title">Auf Browser warten</string>
-    <string name="add_account_browser_body">Bestätige Agendula im Browser, komme dann zurück hierher. Dein Passwort gelangt niemals zu dieser App, der Server vergibt ein seperates App-Passwort, das du jederzeit löschen kannst.</string>
+    <string name="add_account_browser_body">Bestätige Recordatorios im Browser, komme dann zurück hierher. Dein Passwort gelangt niemals zu dieser App, der Server vergibt ein seperates App-Passwort, das du jederzeit löschen kannst.</string>
     <string name="add_account_browser_use_password">Stattdessen Passwort nutzen</string>
     <string name="add_account_browser_retry">Nochmal versuchen</string>
     <string name="add_account_browser_open">Öffne die Anmeldeseite</string>
@@ -311,7 +311,7 @@
     <string name="add_account_no_lists_selected">Wähle mindestens eine Liste</string>
     <string name="widget_tasks_label">Aufgaben</string>
     <string name="widget_empty">Hier ist nichts zu tun</string>
-    <string name="widget_unavailable">Öffne Agendula und die Einrichtung abzuschließen</string>
+    <string name="widget_unavailable">Öffne Recordatorios und die Einrichtung abzuschließen</string>
     <string name="widget_config_title">Im Widget zeigen</string>
     <string name="widget_config_smart_lists">Intelligente Listen</string>
     <string name="list_color_blue">Blau</string>
@@ -358,7 +358,7 @@
     <string name="settings_week_start_auto">Automatisch</string>
     <string name="settings_week_start_auto_summary">Momentan: %1$s</string>
     <string name="settings_licences">Open-Source Lizenzen</string>
-    <string name="settings_licences_subtitle">Die Projekte, auf denen Agendula aufgebaut ist</string>
+    <string name="settings_licences_subtitle">Die Projekte, auf denen Recordatorios aufgebaut ist</string>
     <string name="licences_title">Open-Source Lizenzen</string>
     <string name="licences_intro">Agendula beinhaltet die unten gelistete Arbeit. Drücke eine, um ihren Quellcode zu erhalten.</string>
     <string name="settings_privacy">Datenschutzbestimmungen</string>
@@ -388,7 +388,7 @@
     <string name="add_account_provider_other_header">Jeglichen CalDAV-Server</string>
     <string name="add_account_provider_other">Andere CalDAV-Server</string>
     <string name="add_account_email_title">Was ist dort deine Adresse?</string>
-    <string name="add_account_email_body">Die E-Mail-Adresse, mit der du diesen Dienst nutzt. Agendula findet den Server selbst.</string>
+    <string name="add_account_email_body">Die E-Mail-Adresse, mit der du diesen Dienst nutzt. Recordatorios findet den Server selbst.</string>
     <string name="add_account_email_label">E-Mail-Adresse</string>
     <string name="add_account_summary_title">Du bist eingerichtet</string>
     <string name="add_account_summary_done">Fertig</string>
@@ -398,7 +398,7 @@
     <string name="add_account_working_signing_in">Anmelden</string>
     <string name="add_account_working_reading_lists">Aufgaben auslesen</string>
     <string name="add_account_working_saving">Konto hinzufügen</string>
-    <string name="add_account_error_google_unsupported">Google Kalendar unterstützt nach eigener Dokumentation nicht Aufgaben über CalDAV, also kann Agendula nicht damit synchronisieren.</string>
+    <string name="add_account_error_google_unsupported">Google Kalendar unterstützt nach eigener Dokumentation nicht Aufgaben über CalDAV, also kann Recordatorios nicht damit synchronisieren.</string>
     <string name="add_account_error_already_exists">Konto ist schon eingerichtet.</string>
     <string name="add_account_error_credentials_rejected">Diser Benutzername oder dieses Passwort wurde nicht akzeptiert.</string>
     <string name="add_account_browser_error_maintenance">Der Server befindet sich um Wartungsmodus. Versuche es erneut, wenn er wieder zurück ist.</string>
@@ -418,7 +418,7 @@
     <string name="settings_time_format_12h">12-Stunden (2:00 PM)</string>
     <string name="settings_time_format_24h">24-Stunden (14:00)</string>
     <string name="settings_time_format_auto_summary">Folgend dem System: %1$s</string>
-    <string name="settings_notifications_blocked_hint">Erinnerungen können dich nicht erreichen. Drücke, um Benachrichtigungen von Agendula zu erlauben.</string>
+    <string name="settings_notifications_blocked_hint">Erinnerungen können dich nicht erreichen. Drücke, um Benachrichtigungen von Recordatorios zu erlauben.</string>
     <string name="list_delete_confirm_message_synced">\"%1$s\" und alle Aufgaben davon werden von dem Server und jedem anderen Gerät, das damit verbunden ist, gelöscht. Das kann nicht rückgängig gemacht werden.</string>
     <string name="onboarding_sync_devices_title">Jedes Gerät auf einmal</string>
     <string name="onboarding_quick_add_bar">Schnell-Hinzufügen-Leiste</string>
@@ -427,7 +427,7 @@
     <string name="onboarding_use_own_store">Stattdessen lokalen Speicher dieses Geräts nutzen</string>
     <string name="settings_section_storage">Speicher</string>
     <string name="settings_store_own">Auf diesem Gerät</string>
-    <string name="settings_store_own_hint">Agendulas eigener Speicher. Nichts weiteres zu installieren nötig.</string>
+    <string name="settings_store_own_hint">Recordatorioss eigener Speicher. Nichts weiteres zu installieren nötig.</string>
     <string name="settings_store_external">Eine andere Aufgaben-App</string>
     <string name="settings_store_permission_denied">Erlaubnis verweigert</string>
     <string name="widget_week_label">Woche</string>

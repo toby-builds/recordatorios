@@ -1,0 +1,10 @@
+appId: com.toby.recordatorios.planb
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Habilitar recordatorios|Enable reminders"
+    timeout: 90000
+- tapOn: "Habilitar recordatorios|Enable reminders"
+- tapOn:
+    text: "Permitir|Allow"
+    optional: true

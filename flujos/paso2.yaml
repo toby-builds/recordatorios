@@ -1,0 +1,22 @@
+appId: com.toby.recordatorios.planb
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Crear una lista|Create a list|Nueva tarea|New task"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Crear una lista|Create a list"
+    commands:
+      - tapOn: "Crear una lista|Create a list"
+      - inputText: "Personal"
+      - runFlow:
+          when:
+            visible: "Crear|Create"
+          commands:
+            - tapOn: "Crear|Create"
+      - runFlow:
+          when:
+            visible: "Guardar|Save"
+          commands:
+            - tapOn: "Guardar|Save"
