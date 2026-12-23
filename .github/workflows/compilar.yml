@@ -62,10 +62,11 @@ jobs:
 
       - name: Compilar la variante de prueba de la version
         env:
-          # APK de prueba: apunta al servidor de pruebas de la cuenta 3, nunca al
-          # oficial, para que la prueba no toque los recordatorios de verdad.
+          # APK de uso real: servidor OFICIAL y su token, igual que main.
+          # (Para una prueba aislada, apuntar a recordatorios-feed-prueba con
+          # RECORDATORIOS_TEST_TOKEN.)
           RECORDATORIOS_SYNC_URL: https://recordatorios-sync-publico.cesarronier.workers.dev
-          RECORDATORIOS_SYNC_TOKEN: ${{ secrets.RECORDATORIOS_TEST_TOKEN }}
+          RECORDATORIOS_SYNC_TOKEN: ${{ secrets.RECORDATORIOS_SYNC_TOKEN }}
         run: bash ./gradlew --no-daemon -PRECORDATORIOS_FCM=1 :app:assembleSyncRelease
 
       - name: Guardar el APK
