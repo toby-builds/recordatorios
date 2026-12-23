@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Lock
+import android.os.Build
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,8 +20,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -27,6 +33,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.jeanlucmakiola.agendula.R
 import de.jeanlucmakiola.agendula.ui.common.OnResume
+import de.jeanlucmakiola.agendula.ui.common.canScheduleExactAlarms
+import de.jeanlucmakiola.agendula.ui.common.openExactAlarmSettings
 import de.jeanlucmakiola.agendula.data.tasks.ProviderStatus
 import de.jeanlucmakiola.agendula.ui.navigation.AgendulaNavHost
 import de.jeanlucmakiola.agendula.ui.navigation.ReadableWidth
@@ -108,6 +116,34 @@ private fun ReadyGate(
     onboardingViewModel: OnboardingViewModel = hiltViewModel(),
 ) {
     val done by onboardingViewModel.done.collectAsStateWithLifecycle()
+    // Si el sistema no ha dado el acceso a alarmas exactas, se avisa al arrancar, una
+    // vez y sin bloquear. Antes solo se pedia en el arranque guiado: si el permiso se
+    // perdia despues, la app armaba alarmas aproximadas en silencio y los avisos
+    // llegaban tarde o no llegaban con el telefono dormido.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val contexto = LocalContext.current
+        var avisado by rememberSaveable { mutableStateOf(false) }
+        if (!avisado && !contexto.canScheduleExactAlarms()) {
+            AlertDialog(
+                onDismissRequest = { avisado = true },
+                title = { Text(stringResource(R.string.exact_alarm_notice_title)) },
+                text = { Text(stringResource(R.string.exact_alarm_notice_body)) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            avisado = true
+                            contexto.openExactAlarmSettings()
+                        },
+                    ) { Text(stringResource(R.string.exact_alarm_notice_allow)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { avisado = true }) {
+                        Text(stringResource(R.string.exact_alarm_notice_later))
+                    }
+                },
+            )
+        }
+    }
     // La app vieja no tiene presentación: abre en el inicio y ya. En una
     // instalación nueva se da por vista y el inicio crea sus cinco listas.
     LaunchedEffect(done) {

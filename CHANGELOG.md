@@ -14,6 +14,9 @@ All notable changes to this project are documented here. The format follows
   El completo se publica despues, sobre la misma notificacion.
 - La pasada de sincronizacion arma las alarmas al terminar, en vez de dejarlo al
   observador del almacen, que se quedaba sin proceso.
+- Si falta el acceso a alarmas exactas, la app lo avisa al arrancar (sin bloquear) y
+  lo deja escrito en el registro cuando arma una alarma aproximada; la pantalla de
+  Notificaciones lo dice con esas palabras.
 
 ## [1.6.14] - 2026-12-22
 

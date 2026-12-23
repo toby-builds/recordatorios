@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
+import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import de.jeanlucmakiola.agendula.data.di.IoDispatcher
 import de.jeanlucmakiola.agendula.data.prefs.SettingsPrefs
@@ -243,6 +244,11 @@ class ReminderScheduler @Inject constructor(
             if (canExact) {
                 am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             } else {
+                // Sin el acceso de alarmas exactas la alarma queda aproximada: puede
+                // sonar con retraso, o no sonar con el telefono dormido. Antes esto
+                // pasaba sin dejar rastro; ahora queda en el registro y la pantalla
+                // de Notificaciones lo dice.
+                Log.w(TAG, "alarma aproximada: falta el acceso a alarmas exactas")
                 am.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             }
             true
@@ -264,6 +270,8 @@ class ReminderScheduler @Inject constructor(
     }
 
     companion object {
+        private const val TAG = "ReminderScheduler"
+
         /** How long a broadcast waits for the store to be known: well inside the ten seconds it gets. */
         const val BROADCAST_GATE_WAIT_MS = 4_000L
 

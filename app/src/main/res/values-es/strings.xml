@@ -480,7 +480,7 @@
     <string name="settings_allday_reminder_fires_at">Notifica a %1$s</string>
     <string name="settings_exact_alarms">Momento exacto</string>
     <string name="settings_exact_alarms_allowed">Los recordatorios se activan en el momento exacto</string>
-    <string name="settings_exact_alarms_blocked">Bloqueada: toque para permitir recordatorios exactos</string>
+    <string name="settings_exact_alarms_blocked">Bloqueado: los avisos se ponen aproximados y pueden llegar tarde. Toca para dar el acceso.</string>
     <string name="settings_reliable_delivery">Entrega fiable</string>
     <string name="settings_snooze_duration">Duración de la repetición</string>
     <string name="reminder_aplazar_title">Aplazar el aviso</string>
@@ -1037,4 +1037,8 @@
     <string name="aviso_problema_boton">Abrir ajustes</string>
     <string name="settings_tone">Tono de los avisos</string>
     <string name="settings_tone_default">El del teléfono</string>
+    <string name="exact_alarm_notice_title">Los avisos pueden llegar tarde</string>
+    <string name="exact_alarm_notice_body">Android no le ha dado a esta app el acceso a alarmas exactas. Sin ese acceso los recordatorios se ponen de forma aproximada: pueden sonar con retraso, o no sonar con el telefono dormido. La app funciona igual.</string>
+    <string name="exact_alarm_notice_allow">Dar el acceso</string>
+    <string name="exact_alarm_notice_later">Ahora no</string>
 </resources>

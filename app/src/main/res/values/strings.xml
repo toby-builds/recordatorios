@@ -635,7 +635,7 @@
     <string name="settings_allday_reminder_fires_at">Notifies at %1$s</string>
     <string name="settings_exact_alarms">Exact timing</string>
     <string name="settings_exact_alarms_allowed">Reminders fire at the exact time</string>
-    <string name="settings_exact_alarms_blocked">Blocked — tap to allow exact reminders</string>
+    <string name="settings_exact_alarms_blocked">Blocked: reminders are set approximately and can arrive late. Tap to give the access.</string>
     <string name="settings_reliable_delivery">Reliable delivery</string>
     <string name="settings_snooze_duration">Snooze duration</string>
     <string name="reminder_aplazar_title">Snooze the reminder</string>
@@ -1424,4 +1424,8 @@
     <string name="aviso_problema_boton">Open settings</string>
     <string name="settings_tone">Reminder sound</string>
     <string name="settings_tone_default">The default sound</string>
+    <string name="exact_alarm_notice_title">Reminders can arrive late</string>
+    <string name="exact_alarm_notice_body">Android has not given this app access to exact alarms. Without it reminders are set approximately: they can ring late, or not ring at all while the phone is asleep. The app still works.</string>
+    <string name="exact_alarm_notice_allow">Give access</string>
+    <string name="exact_alarm_notice_later">Not now</string>
 </resources>
