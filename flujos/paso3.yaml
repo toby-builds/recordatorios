@@ -2,9 +2,9 @@ appId: com.toby.recordatorios.planb
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Nueva tarea|New task"
+    visible: "Añadir una tarea|Add a task|Nueva tarea|New task"
     timeout: 60000
-- tapOn: "Nueva tarea|New task"
+- tapOn: "Añadir una tarea|Add a task|Nueva tarea|New task"
 - extendedWaitUntil:
-    visible: "Título|Title|Notas|Notes|Guardar|Save"
+    visible: "Título|Title|Notas|Notes|Guardar|Save|Recordarme|Remind me"
     timeout: 30000

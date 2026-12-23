@@ -1013,4 +1013,5 @@
     <string name="permission_read_tasks_description">Permite que la aplicación lea tus listas de tareas y las tareas almacenadas en Recordatorios, incluidos sus recordatorios y etiquetas.</string>
     <string name="permission_write_tasks_label">añadir, modificar y eliminar tareas de Recordatorios</string>
     <string name="permission_write_tasks_description">Permite a la aplicación añadir, modificar, completar y eliminar tareas almacenadas en Recordatorios, incluidos sus recordatorios y etiquetas. No puede modificar ni eliminar listas de tareas.</string>
+    <string name="view_home">Inicio</string>
 </resources>
