@@ -627,7 +627,7 @@
     <string name="settings_licences">Open source licenses</string>
     <string name="settings_licences_subtitle">The projects Recordatorios is built on</string>
     <string name="licences_title">Open source licenses</string>
-    <string name="licences_intro">Recordatorios is built on Agendula by Jean-Luc Makiola and on the work listed below.
+    <string name="licences_intro">Recordatorios is built on Agendula by Jean-Luc Makiola and on the work listed below.</string>
     <string name="licences_footer">Some of this code is included in modified form. Where that\u2019s the case, every change is listed in the source repository linked above.</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_about_version">Version %1$s</string>
