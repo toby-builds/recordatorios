@@ -2,46 +2,44 @@ appId: com.toby.recordatorios.planb
 ---
 - launchApp:
     clearState: true
-- extendedWaitUntil:
-    visible: "Habilitar recordatorios|Crear una lista|Nueva tarea"
-    timeout: 120000
 - takeScreenshot: 00-arranque
+- extendedWaitUntil:
+    visible: "Habilitar recordatorios|Enable reminders|Crear una lista|Create a list|Nueva tarea|New task"
+    timeout: 120000
+- takeScreenshot: 01-primera-pantalla
 - runFlow:
     when:
-      visible: "Habilitar recordatorios"
+      visible: "Habilitar recordatorios|Enable reminders"
     commands:
-      - tapOn: "Habilitar recordatorios"
+      - tapOn: "Habilitar recordatorios|Enable reminders"
       - tapOn:
-          text: "Permitir"
-          optional: true
-      - tapOn:
-          text: "Allow"
+          text: "Permitir|Allow"
           optional: true
 - extendedWaitUntil:
-    visible: "Crear una lista|Nueva tarea"
+    visible: "Crear una lista|Create a list|Nueva tarea|New task"
     timeout: 60000
-- takeScreenshot: 01-inicio
+- takeScreenshot: 02-inicio
 - runFlow:
     when:
-      visible: "Crear una lista"
+      visible: "Crear una lista|Create a list"
     commands:
-      - tapOn: "Crear una lista"
-      - takeScreenshot: 02-nueva-lista
+      - tapOn: "Crear una lista|Create a list"
+      - takeScreenshot: 03-nueva-lista
       - inputText: "Personal"
-      - takeScreenshot: 03-lista-escrita
+      - takeScreenshot: 04-lista-escrita
       - runFlow:
           when:
-            visible: "Crear"
+            visible: "Crear|Create"
           commands:
-            - tapOn: "Crear"
+            - tapOn: "Crear|Create"
       - runFlow:
           when:
-            visible: "Guardar"
+            visible: "Guardar|Save"
           commands:
-            - tapOn: "Guardar"
+            - tapOn: "Guardar|Save"
 - extendedWaitUntil:
-    visible: "Nueva tarea"
+    visible: "Nueva tarea|New task"
     timeout: 30000
-- takeScreenshot: 04-lista
-- tapOn: "Nueva tarea"
-- takeScreenshot: 05-nueva-tarea
+- takeScreenshot: 05-lista
+- tapOn: "Nueva tarea|New task"
+- takeScreenshot: 06-nueva-tarea
