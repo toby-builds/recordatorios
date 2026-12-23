@@ -1,0 +1,51 @@
+[versions]
+kotlin = "2.4.20"
+
+# --- :dav (vendored dav4jvm) -------------------------------------------------
+# dav4jvm 2.2.1 is the last OkHttp release; see dav/PROVENANCE.md. OkHttp 4.12.0
+# is what the vendored tree was written against.
+okhttp = "4.12.0"
+# org.xmlpull.v1: Android ships it in the framework, so :dav only compiles
+# against it. A plain-JVM consumer (the desktop) adds it as a runtime dependency.
+xpp3 = "1.1.6"
+
+# --- :caldav -----------------------------------------------------------------
+# Parses raw SRV/TXT answers for RFC 6764 discovery. BSD-3.
+dnsjava = "3.7.1"
+kotlinxSerialization = "1.11.0"
+
+# --- :vcard -------------------------------------------------------------------
+# vCard 2.1/3.0/4.0 parsing and writing. BSD-2. Its jsoup and jackson
+# dependencies serve hCard and jCard only, and :vcard excludes them.
+ezVcard = "0.12.2"
+
+# --- :ical -------------------------------------------------------------------
+# Dates and zones for events. 0.7.x moved Instant to kotlin.time, which is what
+# Calendula's domain uses.
+kotlinxDatetime = "0.7.1"
+
+# --- tests -------------------------------------------------------------------
+# The vendored dav4jvm suite and :caldav's are JUnit 4; :core-time and
+# :core-reminders came from the design kits with JUnit 6 (Jupiter).
+junit4 = "4.13.2"
+junit = "6.1.3"
+truth = "1.4.5"
+
+[libraries]
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "okhttp" }
+# Test-only: MockWebServer over TLS, so an HTTPS-only code path can be exercised.
+okhttp-tls = { group = "com.squareup.okhttp3", name = "okhttp-tls", version.ref = "okhttp" }
+xpp3 = { group = "org.ogce", name = "xpp3", version.ref = "xpp3" }
+dnsjava = { group = "dnsjava", name = "dnsjava", version.ref = "dnsjava" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+ez-vcard = { group = "com.googlecode.ez-vcard", name = "ez-vcard", version.ref = "ezVcard" }
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
+junit-jupiter-api = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "junit" }
+junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junit" }
+truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
