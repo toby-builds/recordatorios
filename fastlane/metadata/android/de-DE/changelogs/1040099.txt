@@ -1,0 +1,15 @@
+### Neu
+- Aufgaben gruppieren und durchsuchen.
+- Automatische Sicherungen.
+- Wiederholen ab Erledigung.
+- Standarddaten für neue Aufgaben.
+- Dauerhafte Erinnerungen, oder sofort, wenn vorbei.
+- Zeitraum von „Anstehend“ wählbar.
+
+### Geändert
+- Datum und Uhrzeit getrennt wählen, Start und Fälligkeit je auch ohne Uhrzeit.
+
+### Behoben
+- Standarderinnerungen auch für Aufgaben nur mit Start.
+- Listen bleiben nach der Tastatur nicht mehr halb hoch.
+- all-inkl.com-Konten finden ihre Aufgabenliste.

@@ -1,0 +1,11 @@
+### Ajouté
+- Traduction turque.
+- Ajouter une sous-tâche depuis le menu d'appui long d'une tâche, même sans sous-tâches.
+
+### Corrigé
+- « Rappeler tout de suite si passé » se déclenche pour une nouvelle tâche qui commence maintenant.
+- Les tâches modifiées sur le serveur n'apparaissent plus en double.
+- Modifier seulement la prochaine occurrence d'une tâche récurrente apparaît désormais dans Nextcloud Tasks.
+
+### Modifié
+- Traductions française et tchèque mises à jour.

@@ -1,0 +1,5 @@
+### Changed
+- Settings is now in the ⋮ menu on Home, which leaves more room for search.
+
+### Fixed
+- Tiles on Home no longer cut off their text in compact density or with a large font size.

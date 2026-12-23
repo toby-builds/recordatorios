@@ -1,0 +1,13 @@
+### Neu
+- Ansichten: mehrere Startseiten, per Titelleiste oder Wischen.
+- Layout bearbeiten: Blöcke verschieben, skalieren, hinzufügen, entfernen.
+- Liste oder Filter als Ansicht oder Verknüpfung anheften.
+- Schnelleingabe mit @Datum und +Liste.
+- Filter mit alle/eine, Gruppen und Vorlagen.
+- Startseite wählbar, „Später“, kompakt, weniger Bewegung.
+
+### Geändert
+- „Alle“ zeigt Erledigte; schlichte Symbole.
+
+### Behoben
+- Überfällige Serien doppeln sich nicht mehr in Apple Erinnerungen.

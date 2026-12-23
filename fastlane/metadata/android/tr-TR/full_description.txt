@@ -1,0 +1,11 @@
+Agendula, Android için modern ve açık kaynaklı bir görev uygulamasıdır.
+
+Görevlerinizi CalDAV üzerinden eşitleyin: bir Nextcloud, Radicale, Baïkal ya da başka bir CalDAV hesabı ekleyin ve hangi görev listelerinin geleceğini seçin. Ya da her şeyi telefonda tutun: Agendula görevlerinizi kendisi saklar, hesap gerekmez ve başka bir şey kurmanız gerekmez.
+
+Zaten OpenTasks ya da tasks.org mu kullanıyorsunuz? Agendula'yı o uygulamaya yönlendirin; DAVx5 veya benzeri ile eşitlenen görevler olduğu gibi görünür ve dilediğiniz zaman Ayarlar → Depolama altından Agendula'nın kendi deposuna kopyalanabilir.
+
+Neler yapar: uygulamadan yönettiğiniz listeler, bitiş ve başlangıç tarihleri, tüm gün süren görevler, alt görevler, öncelikler, ilerleme, tek tek düzenlenebilen tekrarlayan görevler, erteleme özellikli görev başına birden fazla hatırlatıcı, iCalendar içe ve dışa aktarma, ana ekran widget'ı, başlatıcı kısayolları ve bir Hızlı Ayarlar kutucuğu.
+
+Tasarım baştan sona gerçek Material 3 Expressive'dir: dinamik renkler, etkileyici hareketler ve şekiller.
+
+Gizlilik: telemetri yok, analiz yok, reklam yok. Agendula yalnızca eklediğiniz CalDAV hesaplarıyla eşitlemek için internete bağlanır. Hesap eklemezseniz, siz dışa aktarmadıkça görevleriniz cihazdan hiç çıkmaz.

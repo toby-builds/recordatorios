@@ -1,0 +1,5 @@
+### Novidades
+- Tradución ao español.
+
+### Cambios
+- Tradución ao galego case completa.

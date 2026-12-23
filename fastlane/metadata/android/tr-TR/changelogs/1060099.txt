@@ -1,0 +1,10 @@
+### Eklenenler
+- Tüm gün süren görevlerin her varsayılan hatırlatıcısının kendi saati var.
+- Geciken özeti: seçtiğiniz saatlerde tüm geciken görevler için tek bildirim.
+- Başlangıç tarihine göre filtreleme ve sıralama.
+- Her liste kendi sıralamasını artan veya azalan olarak saklar.
+- Özel liste renkleri.
+- Görevleri ve ayarları Agendula Offline'dan alma veya tersi.
+
+### Değişenler
+- Agendula artık GPL-3.0-or-later lisanslı.

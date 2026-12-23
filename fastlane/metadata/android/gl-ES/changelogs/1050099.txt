@@ -1,0 +1,13 @@
+### Novidades
+- Vistas: varias pantallas de inicio, dende a barra ou esvarando.
+- Editar deseño: mover, redimensionar, engadir e quitar bloques.
+- Fixar unha lista ou filtro como vista ou atallo.
+- Engadido rápido con @data e +lista.
+- Filtros con calquera/todos, grupos e modelos.
+- Pantalla de inicio, Máis tarde, modo compacto, menos animación.
+
+### Cambios
+- Todas mostra completadas; iconas simples.
+
+### Corrixido
+- As repetidas atrasadas xa non se duplican en Recordatorios de Apple.

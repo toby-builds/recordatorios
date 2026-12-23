@@ -1,0 +1,2 @@
+### Změněno
+- Tlačítko Hortula v nastavení nyní otevírá stránku o synchronizaci Agenduly.

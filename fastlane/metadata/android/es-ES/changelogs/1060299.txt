@@ -1,0 +1,2 @@
+### Cambios
+- El botón de Hortula en la configuración abre ahora una página sobre la sincronización de Agendula.

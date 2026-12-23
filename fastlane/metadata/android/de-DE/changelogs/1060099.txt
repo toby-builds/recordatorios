@@ -1,0 +1,10 @@
+### Neu
+- Jede Standarderinnerung für ganztägige Aufgaben hat ihre eigene Uhrzeit.
+- Überfällig-Übersicht: eine Benachrichtigung für alle überfälligen Aufgaben, zu Zeiten deiner Wahl.
+- Nach Startdatum filtern und sortieren.
+- Jede Liste merkt sich ihre Sortierung, auf- oder absteigend.
+- Eigene Listenfarben.
+- Aufgaben und Einstellungen von Agendula Offline übernehmen, oder umgekehrt.
+
+### Geändert
+- Agendula steht jetzt unter der GPL-3.0-or-later.

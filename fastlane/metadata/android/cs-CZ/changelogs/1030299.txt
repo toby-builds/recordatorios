@@ -1,0 +1,10 @@
+### Novinky
+- Zvolte, kolik z popisu připomínky ukazují: nic, náhled (výchozí) nebo celý popis.
+
+### Změny
+- Seznamy s vlastními výchozími připomínkami jsou označené v editoru i v nastavení.
+
+### Opravy
+- Se synchronizací CalDAV posunou i Připomínky od Apple odškrtnutý opakovaný úkol.
+- Odstranění posledního data úkolu odstraní i jeho připomínky.
+- Navigační lišta a klávesnice už nezakrývají obsah.

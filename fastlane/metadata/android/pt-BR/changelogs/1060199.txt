@@ -1,0 +1,5 @@
+### Alterado
+- Os ajustes agora ficam no menu ⋮ da tela inicial, o que deixa mais espaço para a busca.
+
+### Corrigido
+- Os blocos da tela inicial não cortam mais o texto na exibição compacta ou com fonte grande.

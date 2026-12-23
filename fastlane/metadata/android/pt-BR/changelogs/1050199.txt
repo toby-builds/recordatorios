@@ -1,0 +1,5 @@
+### Adicionado
+- Tradução para italiano.
+
+### Alterado
+- Traduções para espanhol e tcheco atualizadas.

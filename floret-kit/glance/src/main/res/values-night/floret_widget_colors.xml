@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fallbacks only: floret reads these roles from the system palette, on API 31+ (values-v31). -->
+<resources>
+    <color name="floret_widget_on_surface">#FFE4E1E6</color>
+    <color name="floret_widget_on_surface_variant">#FFC6C5D0</color>
+    <color name="floret_widget_primary">#FFBAC3FF</color>
+    <color name="floret_widget_on_primary">#FF08218A</color>
+    <color name="floret_widget_on_secondary_container">#FFDEE1F9</color>
+    <color name="floret_widget_surface_variant">#FF46464F</color>
+    <color name="floret_widget_widget_background">#FF2B2D3A</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dynamic roles Glance's own theme maps, for widget views drawn as plain RemoteViews. -->
+<resources>
+    <color name="floret_widget_on_surface">@android:color/system_neutral1_100</color>
+    <color name="floret_widget_on_surface_variant">@android:color/system_neutral2_200</color>
+    <color name="floret_widget_primary">@android:color/system_accent1_200</color>
+    <color name="floret_widget_on_primary">@android:color/system_accent1_800</color>
+    <color name="floret_widget_on_secondary_container">@android:color/system_accent2_100</color>
+    <color name="floret_widget_surface_variant">@android:color/system_neutral2_700</color>
+    <color name="floret_widget_widget_background">@android:color/system_accent2_800</color>
+</resources>

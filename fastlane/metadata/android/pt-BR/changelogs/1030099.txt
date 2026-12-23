@@ -1,0 +1,13 @@
+### Novidades
+- Servidores próprios com certificado autoassinado ou via http.
+- Dê nome às contas, puxe para sincronizar e recolha seções da lista.
+- Um tema preto puro para telas AMOLED.
+- O Agendula pode aparecer como "Tasks" no launcher.
+- Lembretes mostram a descrição da tarefa.
+
+### Alterações
+- Hoje também lista tarefas que começam hoje e mantém as concluídas hoje.
+
+### Correções
+- Concluir uma tarefa em qualquer lugar cancela o lembrete.
+- A tela de abertura segue o tema do app.

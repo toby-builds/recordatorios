@@ -1,0 +1,5 @@
+### Novedades
+- Traducción al italiano.
+
+### Cambios
+- Traducciones al español y al checo actualizadas.

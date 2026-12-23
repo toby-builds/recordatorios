@@ -1,0 +1,13 @@
+### Ajouté
+- Vues : plusieurs écrans d’accueil, via la barre ou en balayant.
+- Disposition : déplacer, redimensionner, ajouter, retirer des blocs.
+- Épingler une liste ou un filtre comme vue ou raccourci.
+- Ajout rapide avec @date et +liste.
+- Filtres tout/au moins un, groupes et modèles.
+- Écran de démarrage, Plus tard, mode compact, moins d’animations.
+
+### Modifié
+- Toutes affiche les terminées ; icônes simples.
+
+### Corrigé
+- Plus de doublons de répétitions en retard dans Rappels d’Apple.

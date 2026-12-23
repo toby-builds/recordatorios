@@ -1,0 +1,11 @@
+### Novidades
+- Tradución ao turco.
+- Engadir subtarefa desde o menú de pulsación longa dunha tarefa, tamén sen subtarefas.
+
+### Arranxos
+- «Lembrar de inmediato se xa pasou» avisa dunha tarefa nova que comeza agora.
+- As tarefas editadas no servidor xa non aparecen dúas veces.
+- Editar só a seguinte repetición dunha tarefa recorrente xa se ve en Nextcloud Tasks.
+
+### Cambios
+- Traducións ao francés e ao checo actualizadas.

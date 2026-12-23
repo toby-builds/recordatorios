@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English defaults for the sync module's notifications, in calendar wording. The
+  names are Agendula's, so its own strings and translations override these.
+-->
+<resources>
+    <string name="sync_notice_channel_name">Sync reports</string>
+    <string name="sync_notice_channel_desc">When a sync replaces one of your edits with the server’s copy, or stops trying to sync an event.</string>
+    <string name="sync_notice_body">%1$s</string>
+    <string name="sync_notice_line">%1$s · %2$s</string>
+    <string name="sync_notice_untitled">Untitled</string>
+    <string name="sync_sign_in_channel_name">Sign-in needed</string>
+    <string name="sync_sign_in_channel_desc">When an account stops syncing until you sign in again.</string>
+    <string name="sync_sign_in_title">Sign in to %1$s again</string>
+    <string name="sync_sign_in_body">The server stopped accepting the password, so this account has stopped syncing.</string>
+    <string name="sync_notification_channel">Syncing</string>
+    <string name="sync_notification_title">Syncing calendars</string>
+    <plurals name="sync_notice_discarded_title">
+        <item quantity="one">An edit was replaced by the server</item>
+        <item quantity="other">%1$d edits were replaced by the server</item>
+    </plurals>
+    <plurals name="sync_notice_quarantined_title">
+        <item quantity="one">An event has stopped syncing</item>
+        <item quantity="other">%1$d events have stopped syncing</item>
+    </plurals>
+    <plurals name="sync_notice_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+</resources>

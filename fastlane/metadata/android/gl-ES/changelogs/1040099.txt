@@ -1,0 +1,15 @@
+### Novidades
+- Agrupa e busca tarefas.
+- Copias de seguranza automáticas.
+- Repetir desde o completado.
+- Datas predeterminadas para novas tarefas.
+- Recordatorios persistentes, ou inmediatos se xa pasou.
+- Escolle ata onde mira "Próxima".
+
+### Cambios
+- Data e hora por separado; o inicio e o vencemento poden quedar sen hora.
+
+### Correccións
+- Recordatorios predeterminados tamén sen vencemento.
+- O teclado xa non deixa as listas a media altura.
+- As contas de all-inkl.com atopan a súa lista.

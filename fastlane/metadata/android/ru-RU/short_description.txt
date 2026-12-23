@@ -1,0 +1,1 @@
+Приложение задач в стиле Material 3 Expressive с синхронизацией CalDAV.

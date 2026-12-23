@@ -1,0 +1,2 @@
+### Changed
+- The Hortula button in Settings now opens a page about syncing Agendula.

@@ -1,0 +1,5 @@
+### Geändert
+- Die Einstellungen sind auf der Startseite jetzt im ⋮-Menü, so bleibt mehr Platz für die Suche.
+
+### Behoben
+- Kacheln auf der Startseite schneiden ihren Text in kompakter Darstellung oder bei großer Schrift nicht mehr ab.

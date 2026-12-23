@@ -1,0 +1,44 @@
+<resources>
+    <!--
+      Generic component strings. App-agnostic fallbacks; an app may override any
+      of these with its own (localized) value via resource merge.
+    -->
+    <string name="back">Back</string>
+
+    <!-- HandoverStep: taking settings over from the app's other edition. -->
+    <string name="onboarding_handover_title">Bring your settings along</string>
+    <string name="onboarding_handover_body">%1$s is installed on this phone. Take over its settings so you don\'t have to set everything up again.</string>
+    <string name="onboarding_handover_button">Bring settings over</string>
+    <string name="onboarding_handover_working">Bringing settings over…</string>
+    <string name="onboarding_handover_skip_button">Start fresh</string>
+    <string name="onboarding_handover_file_button">Choose a settings file</string>
+    <string name="onboarding_handover_refused">%1$s is signed with a different key, so it can\'t hand its settings over directly. Export a settings backup there, then choose that file here.</string>
+    <string name="onboarding_handover_unavailable">%1$s didn\'t hand its settings over. Export a settings backup there, then choose that file here.</string>
+    <string name="onboarding_handover_done_title">Settings brought over</string>
+    <string name="onboarding_handover_done_body">A few things couldn\'t come along. You can set them up again in Settings.</string>
+    <string name="onboarding_handover_continue_button">Continue</string>
+    <!-- Hortula: the hosted sync service for the family's apps. -->
+    <string name="hortula_row_title">Sync across your devices</string>
+    <string name="hortula_row_summary">Hortula, from the maker of %1$s</string>
+    <string name="hortula_name" translatable="false">Hortula</string>
+    <!-- Apps override this with what they hold, e.g. "Your tasks on all your devices". -->
+    <string name="hortula_hero_title">Your lists and calendars on all your devices</string>
+    <string name="hortula_hero_byline">Made by the developer of %1$s.</string>
+    <string name="hortula_point_setup_title">Set up in a minute</string>
+    <string name="hortula_point_setup_summary">Sign up and sign in right from %1$s.</string>
+    <string name="hortula_point_devices_title">On all your devices</string>
+    <string name="hortula_point_devices_summary">Changes reach every device within seconds.</string>
+    <string name="hortula_point_family_title">Share with your family</string>
+    <string name="hortula_point_family_summary">Lists and calendars you all keep up to date.</string>
+    <string name="hortula_point_private_title">Private, in the EU</string>
+    <string name="hortula_point_private_summary">No ads, no data sales, under the GDPR.</string>
+    <string name="hortula_point_leave_title">Yours to take</string>
+    <string name="hortula_point_leave_summary">Export everything, or leave any time.</string>
+    <string name="hortula_notice_title">None of these?</string>
+    <string name="hortula_notice_summary">Hortula is made for %1$s and set up in a minute. Coming soon.</string>
+    <string name="hortula_status_title">Not open yet</string>
+    <string name="hortula_status">Hortula will be a small paid subscription that also funds the development of %1$s. %1$s stays free and keeps working with any CalDAV server, or none.</string>
+    <string name="hortula_waitlist_button">Join the waitlist</string>
+    <string name="hortula_waitlist_hint">Opens hortula.eu. You\u2019ll get an email when Hortula opens.</string>
+    <string name="hortula_waitlist_url" translatable="false">https://hortula.eu/</string>
+</resources>

@@ -1,0 +1,11 @@
+Agendula es una app de tareas moderna y de código abierto para Android.
+
+Sincroniza tus tareas por CalDAV: añade una cuenta de Nextcloud, Radicale, Baïkal o cualquier otra cuenta CalDAV y elige qué listas de tareas quieres traer. O guárdalo todo en el teléfono: Agendula almacena las tareas por sí misma, sin cuenta y sin nada más que instalar.
+
+¿Ya usas OpenTasks o tasks.org? Haz que Agendula use esa app, para que las tareas sincronizadas por DAVx5 o similares aparezcan tal como están, y cópialas al almacenamiento propio de Agendula cuando quieras, en Ajustes → Almacenamiento.
+
+Lo que hace: listas que gestionas en la app, fechas de vencimiento y de inicio, tareas de día completo, subtareas, prioridades, progreso, tareas repetitivas que puedes editar una ocurrencia cada vez, varios recordatorios por tarea con posponer, importación y exportación iCalendar, un widget para la pantalla de inicio, accesos directos en el lanzador y un mosaico de Ajustes rápidos.
+
+El diseño es Material 3 Expressive de verdad en todo, con color dinámico y movimiento y formas expresivos.
+
+Privacidad: sin telemetría, sin analíticas, sin anuncios. Agendula solo se conecta para sincronizar con las cuentas CalDAV que añadas. Sin ninguna, tus tareas nunca salen del dispositivo, salvo que las exportes.

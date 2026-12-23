@@ -1,0 +1,10 @@
+### Novità
+- Ogni promemoria predefinito delle attività di un giorno intero ha il proprio orario.
+- Riepilogo scadute: una notifica per tutte le attività scadute, agli orari che scegli.
+- Filtra e ordina per data di inizio.
+- Ogni elenco mantiene il proprio ordinamento, crescente o decrescente.
+- Colori personalizzati per gli elenchi.
+- Riprendi attività e impostazioni da Agendula Offline, o viceversa.
+
+### Modifiche
+- Agendula è ora sotto licenza GPL-3.0-or-later.

@@ -1,0 +1,5 @@
+### Added
+- Spanish translation.
+
+### Changed
+- Galician translation nearly complete.

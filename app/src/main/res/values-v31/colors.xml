@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nearest to the dynamic scheme's background, tone 98 of the neutral variant. -->
+    <color name="window_background">@android:color/system_neutral2_10</color>
+</resources>

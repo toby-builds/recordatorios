@@ -1,0 +1,3 @@
+[submodule "floret-core"]
+	path = floret-core
+	url = https://codeberg.org/jlmakiola/floret-core.git

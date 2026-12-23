@@ -1,0 +1,11 @@
+### Added
+- Turkish translation.
+- Add subtask from a task's long-press menu, also for tasks without subtasks.
+
+### Fixed
+- "Remind me right away when past" rings for a new task starting now.
+- Tasks edited on the server no longer show up twice.
+- Editing only the next occurrence of a repeating task now shows in Nextcloud Tasks.
+
+### Changed
+- French and Czech translations updated.

@@ -1,0 +1,11 @@
+### Přidáno
+- Turecký překlad.
+- Přidání podúkolu z nabídky dlouhého stisknutí úkolu, i u úkolů bez podúkolů.
+
+### Opraveno
+- „Připomenout hned, pokud už uplynulo“ upozorní i na nový úkol začínající teď.
+- Úkoly upravené na serveru se už nezobrazují dvakrát.
+- Úprava jen příštího výskytu opakovaného úkolu se nyní zobrazí v Nextcloud Tasks.
+
+### Změněno
+- Aktualizovaný francouzský a český překlad.

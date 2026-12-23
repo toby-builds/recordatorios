@@ -1,0 +1,10 @@
+### Ajouté
+- Chaque rappel par défaut des tâches sur la journée a sa propre heure.
+- Résumé des retards : une notification pour toutes les tâches en retard, aux heures choisies.
+- Filtrer et trier par date de début.
+- Chaque liste garde son propre tri, croissant ou décroissant.
+- Couleurs de liste personnalisées.
+- Reprendre tâches et réglages d'Agendula Offline, ou l'inverse.
+
+### Modifié
+- Agendula est désormais sous licence GPL-3.0-or-later.

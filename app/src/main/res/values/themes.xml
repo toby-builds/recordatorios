@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The launch window and splash; Compose draws the rest. Its light or dark
+         follows the app's theme setting, handed to the system by SystemTheme. -->
+    <style name="Theme.Agendula" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+    </style>
+
+    <!-- Splash themes picked at runtime on API 33+, see SystemTheme. -->
+    <style name="Theme.Agendula.Fallback">
+        <item name="android:windowBackground">@color/window_background_fallback</item>
+    </style>
+
+    <style name="Theme.Agendula.Black">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

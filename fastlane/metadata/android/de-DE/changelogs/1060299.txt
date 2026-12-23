@@ -1,0 +1,2 @@
+### Geändert
+- Die Hortula-Schaltfläche in den Einstellungen öffnet jetzt eine Seite zur Synchronisierung von Agendula.

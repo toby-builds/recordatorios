@@ -1,0 +1,11 @@
+### Novità
+- Traduzione turca.
+- Aggiungi sottoattività dal menu a pressione prolungata di un'attività, anche senza sottoattività.
+
+### Correzioni
+- «Ricorda subito se già passato» avvisa per una nuova attività che inizia ora.
+- Le attività modificate sul server non appaiono più due volte.
+- Modificare solo la prossima ricorrenza di un'attività ripetuta ora si vede in Nextcloud Tasks.
+
+### Modifiche
+- Traduzioni francese e ceca aggiornate.

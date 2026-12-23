@@ -1,0 +1,6 @@
+### Změny
+- Odškrtnutí opakovaného úkolu jej posune na další termín a ponechá dokončenou kopii, takže jiné aplikace a webová rozhraní serverů jej vidí jako hotový.
+
+### Opravy
+- S tasks.org si opakované úkoly drží své pravidlo: úprava ho už neodstraní a odškrtnutí už neukončí celou sérii.
+- S tasks.org a OpenTasks editor ukazuje opakování a pořadí seznamů zůstává zachováno.

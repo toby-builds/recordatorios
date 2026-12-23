@@ -1,0 +1,10 @@
+### Novedades
+- Cada recordatorio predeterminado de las tareas de todo el día tiene su propia hora.
+- Resumen de vencidas: una notificación con todas las tareas vencidas, a las horas que elijas.
+- Filtrar y ordenar por fecha de inicio.
+- Cada lista guarda su propio orden, ascendente o descendente.
+- Colores de lista personalizados.
+- Traer tareas y ajustes de Agendula Offline, o al revés.
+
+### Cambios
+- Agendula ahora tiene licencia GPL-3.0-or-later.

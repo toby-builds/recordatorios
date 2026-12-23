@@ -1,0 +1,15 @@
+### Added
+- Group and search tasks.
+- Automatic backups.
+- Repeat from the completion date.
+- Default dates for new tasks.
+- Persistent reminders, or right away when already past.
+- Choose how far ahead Upcoming looks.
+
+### Changed
+- Pick date and time separately, each with its own "No time".
+
+### Fixed
+- Default reminders apply to tasks with only a start.
+- The keyboard no longer leaves lists half-height.
+- all-inkl.com accounts find their task list.

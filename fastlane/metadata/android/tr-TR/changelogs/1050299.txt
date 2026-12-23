@@ -1,0 +1,11 @@
+### Eklenenler
+- Türkçe çeviri.
+- Bir görevin uzun basma menüsünden alt görev ekleme, alt görevi olmayan görevler için de.
+
+### Düzeltmeler
+- "Geçmişse hemen hatırlat" artık şimdi başlayan yeni bir görev için de bildirim veriyor.
+- Sunucuda düzenlenen görevler artık iki kez görünmüyor.
+- Tekrarlayan bir görevin yalnızca sonraki tekrarını düzenlemek artık Nextcloud Tasks'ta görünüyor.
+
+### Değişenler
+- Fransızca ve Çekçe çeviriler güncellendi.

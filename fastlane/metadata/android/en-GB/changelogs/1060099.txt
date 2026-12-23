@@ -1,0 +1,10 @@
+### Added
+- Default reminders for all-day tasks each have their own time.
+- Overdue summary: one notification for all overdue tasks, at times you pick.
+- Filter and sort by start date.
+- Each list keeps its own sort, in either direction.
+- Custom list colours.
+- Take tasks and settings over from Agendula Offline, or the other way.
+
+### Changed
+- Agendula is now licensed under GPL-3.0-or-later.

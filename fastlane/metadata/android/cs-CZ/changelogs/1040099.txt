@@ -1,0 +1,15 @@
+### Novinky
+- Seskupení a hledání úkolů.
+- Automatické zálohy.
+- Opakování od data dokončení.
+- Výchozí data nových úkolů.
+- Trvalé připomínky, nebo hned, když čas uplynul.
+- Nastavitelný rozsah „Nadcházející“.
+
+### Změny
+- Datum a čas zvlášť; začátek i termín mohou být bez času.
+
+### Opravy
+- Výchozí připomínky platí i pro úkoly jen se začátkem.
+- Klávesnice už nenechává seznamy v poloviční výšce.
+- Účty all-inkl.com najdou svůj seznam.

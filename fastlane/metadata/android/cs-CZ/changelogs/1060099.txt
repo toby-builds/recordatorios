@@ -1,0 +1,10 @@
+### Přidáno
+- Každé výchozí připomenutí celodenních úkolů má vlastní čas.
+- Přehled po termínu: jedno oznámení pro všechny úkoly po termínu, v časech dle výběru.
+- Filtrování a řazení podle data zahájení.
+- Každý seznam si pamatuje vlastní řazení, vzestupné i sestupné.
+- Vlastní barvy seznamů.
+- Převzetí úkolů a nastavení z Agendula Offline, nebo naopak.
+
+### Změněno
+- Agendula je nyní pod licencí GPL-3.0-or-later.

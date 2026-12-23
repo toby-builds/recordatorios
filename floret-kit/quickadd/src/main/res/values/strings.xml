@@ -1,0 +1,21 @@
+<resources>
+    <!-- Quick-add: the words typed after @ for a due date, e.g. "Call mum @tomorrow".
+         Each is a comma-separated list of lowercase words without spaces; the English ones always work as well.
+         A word must not stand for two things, e.g. the same abbreviation for two weekdays.
+         An app may override any of these with its own translations via resource merge. -->
+    <string name="quick_add_keyword_today">today</string>
+    <string name="quick_add_keyword_tomorrow">tomorrow</string>
+    <!-- The first day of next week. -->
+    <string name="quick_add_keyword_next_week">nextweek</string>
+    <string name="quick_add_keyword_monday">monday,mon</string>
+    <string name="quick_add_keyword_tuesday">tuesday,tue</string>
+    <string name="quick_add_keyword_wednesday">wednesday,wed</string>
+    <string name="quick_add_keyword_thursday">thursday,thu</string>
+    <string name="quick_add_keyword_friday">friday,fri</string>
+    <string name="quick_add_keyword_saturday">saturday,sat</string>
+    <string name="quick_add_keyword_sunday">sunday,sun</string>
+    <!-- Units after a number, as in "@3d" (in 3 days), "@2w" (in 2 weeks), "@1m" (in a month). -->
+    <string name="quick_add_keyword_days">d</string>
+    <string name="quick_add_keyword_weeks">w</string>
+    <string name="quick_add_keyword_months">m</string>
+</resources>

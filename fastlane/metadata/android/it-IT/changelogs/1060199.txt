@@ -1,0 +1,5 @@
+### Modifiche
+- Le impostazioni sono ora nel menu ⋮ della schermata iniziale, così resta più spazio per la ricerca.
+
+### Correzioni
+- I riquadri della schermata iniziale non tagliano più il testo nella vista compatta o con caratteri grandi.

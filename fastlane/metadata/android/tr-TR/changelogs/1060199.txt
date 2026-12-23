@@ -1,0 +1,5 @@
+### Değişenler
+- Ayarlar artık ana ekrandaki ⋮ menüsünde, böylece aramaya daha çok yer kalıyor.
+
+### Düzeltilenler
+- Ana ekrandaki kutucuklar, sıkışık görünümde veya büyük yazı boyutunda metinlerini artık kesmiyor.

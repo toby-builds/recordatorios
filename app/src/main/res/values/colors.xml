@@ -1,0 +1,9 @@
+<resources>
+    <!-- Seed color: warm mauve. Material 3 derives Light & Dark schemes from this. -->
+    <!-- Adaptive icon background -->
+    <color name="ic_launcher_background">#FF7A5C6B</color>
+    <!-- The Compose fallback schemes' background, kept equal by WindowColorsTest. -->
+    <color name="window_background_fallback">#FFFEFBFC</color>
+    <!-- The launch window and splash: the dynamic background where there is one. -->
+    <color name="window_background">@color/window_background_fallback</color>
+</resources>

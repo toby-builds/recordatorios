@@ -1,0 +1,2 @@
+### Modifié
+- Le bouton Hortula dans les paramètres ouvre maintenant une page sur la synchronisation d'Agendula.

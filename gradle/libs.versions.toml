@@ -1,0 +1,192 @@
+[versions]
+agp = "9.4.1"
+kotlin = "2.4.21"
+ksp = "2.3.14"
+hilt = "2.60.1"
+coreKtx = "1.19.1"
+appcompat = "1.7.1"
+lifecycleRuntime = "2.11.0"
+activityCompose = "1.13.0"
+composeBom = "2026.05.01"
+# Material 3 Expressive APIs currently live only in the 1.5 alpha line.
+# Pin explicitly to override the BOM (which ships stable 1.4.0).
+# Re-evaluate when 1.5.0 stable lands.
+material3 = "1.5.0-alpha29"
+datastore = "1.2.1"
+# Glance: kept on the same version as Calendula's widgets.
+glance = "1.2.0"
+# Room — Agendula's own task store.
+room = "2.8.4"
+kotlinxSerialization = "1.8.1"
+# SAF directory writing for export/backup (DocumentFile).
+documentfile = "1.1.0"
+junit = "6.1.3"
+junitPlatform = "6.1.3"
+truth = "1.4.5"
+androidxJunit = "1.3.0"
+espressoCore = "3.7.0"
+kotlinxDatetime = "0.7.0"
+kotlinxCoroutines = "1.10.2"
+turbine = "1.2.0"
+# androidx.hilt — one version for the whole group. hilt-work and
+# hilt-navigation-compose splitting versions inside a group is the kind of thing
+# that resolves fine and then fails at runtime.
+androidxHilt = "1.4.0"
+# WorkManager: sync runs here, triggered *through* the sync-adapter framework.
+work = "2.11.2"
+navigationCompose = "2.9.0"
+lifecycleCompose = "2.11.0"
+androidxTestRules = "1.7.0"
+
+# --- CalDAV (floret-core :dav / :caldav) ------------------------------------
+# dav4jvm 2.2.1 is the last OkHttp release; 3.0.0 deleted the OkHttp package for
+# Ktor and 4.x additionally requires Java 21 bytecode, which we do not target.
+# See floret-core/dav/PROVENANCE.md. OkHttp 4.12.0 is what the vendored tree was written
+# against and what DAVx5 ships.
+okhttp = "4.12.0"
+# org.xmlpull.v1 ships in the Android framework, so xpp3 is compileOnly +
+# testImplementation and never reaches the APK.
+xpp3 = "1.1.6"
+
+# --- :caldav (our CalDAV protocol layer) -------------------------------------
+# Parses the raw SRV/TXT answers for RFC 6764 discovery; the lookup itself goes
+# through Android's DnsResolver, so it follows the network and Private DNS.
+# BSD-3 — it goes on the attribution screen with the rest.
+dnsjava = "3.7.1"
+# WebDAV-Push delivery. The connector only: DAVx5 also ships the embedded FCM
+# distributor, which pulls in Play Services and would get us flagged on F-Droid.
+unifiedpush = "3.3.5"
+# The vendored dav4jvm tests and :caldav's are JUnit 4, unlike the app's JUnit 5.
+junit4 = "4.13.2"
+
+# RFC 5545 recurrence expansion. The last of the dmfs dependencies: the vendored
+# `:provider` module that needed the rest was deleted,
+# and lib-recur stayed because our own store expands a series in process.
+# Pinned at 0.12.2 — 0.16.0 removed RecurrenceSet. rfc5545-datetime arrives with
+# it as part of its API surface, so it is not declared separately.
+dmfsLibRecur = "0.12.2"
+
+[libraries]
+# AndroidX core
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntime" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Compose BOM + libs
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+
+# Material 3 (Expressive lives in this artifact for 1.5+)
+androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+
+# Hilt
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+
+# Room — the own-store database
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# Glance — the home-screen task widget
+androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "glance" }
+androidx-glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "glance" }
+
+# DataStore
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# SAF — writing the export into a user-chosen folder
+androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
+
+# Unit tests
+junit-jupiter-api = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "junit" }
+junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junitPlatform" }
+truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
+
+# Android tests
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# Domain time
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+
+# Coroutines (transitively pulled by hilt-android, pinned explicit)
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+
+# Test - Flow assertions
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+
+# Hilt navigation-compose (hiltViewModel() moved out of it in 1.4.0, into
+# hilt-lifecycle-viewmodel-compose — which it still brings in transitively, but
+# we call that API directly, so it is declared here rather than inherited)
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidxHilt" }
+androidx-hilt-lifecycle-viewmodel-compose = { group = "androidx.hilt", name = "hilt-lifecycle-viewmodel-compose", version.ref = "androidxHilt" }
+androidx-hilt-work = { group = "androidx.hilt", name = "hilt-work", version.ref = "androidxHilt" }
+androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "androidxHilt" }
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+
+# Navigation-compose (the NavHost / back stack)
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# Lifecycle compose (for collectAsStateWithLifecycle)
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleCompose" }
+# ProcessLifecycleOwner — the WAL checkpoint hangs off ON_STOP.
+androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version.ref = "lifecycleRuntime" }
+
+# Android tests - GrantPermissionRule
+androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidxTestRules" }
+
+unifiedpush-connector = { group = "org.unifiedpush.android", name = "connector", version.ref = "unifiedpush" }
+
+# OkHttp, shared with floret-core's :dav
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "okhttp" }
+# Test-only: MockWebServer over TLS, so an HTTPS-only code path can be exercised.
+okhttp-tls = { group = "com.squareup.okhttp3", name = "okhttp-tls", version.ref = "okhttp" }
+xpp3 = { group = "org.ogce", name = "xpp3", version.ref = "xpp3" }
+
+# :caldav — RFC 6764 service discovery
+dnsjava = { group = "dnsjava", name = "dnsjava", version.ref = "dnsjava" }
+junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
+
+# Recurrence expansion for our own store
+dmfs-lib-recur = { group = "org.dmfs", name = "lib-recur", version.ref = "dmfsLibRecur" }
+
+# floret-kit — the shared house library, an included build (see settings.gradle.kts).
+# Deliberately version-less: the composite build substitutes these coordinates
+# with the submodule's own projects, so a version here would be fiction.
+floret-core-time = { group = "de.jeanlucmakiola.floret", name = "core-time" }
+floret-core-reminders = { group = "de.jeanlucmakiola.floret", name = "core-reminders" }
+floret-core-locale = { group = "de.jeanlucmakiola.floret", name = "core-locale" }
+floret-core-crash = { group = "de.jeanlucmakiola.floret", name = "core-crash" }
+floret-core-prefs = { group = "de.jeanlucmakiola.floret", name = "core-prefs" }
+floret-identity = { group = "de.jeanlucmakiola.floret", name = "identity" }
+floret-components = { group = "de.jeanlucmakiola.floret", name = "components" }
+floret-glance = { group = "de.jeanlucmakiola.floret", name = "glance" }
+floret-quickadd = { group = "de.jeanlucmakiola.floret", name = "quickadd" }
+floret-core-android = { group = "de.jeanlucmakiola.floret", name = "core-android" }
+floret-no-network = { group = "de.jeanlucmakiola.floret", name = "no-network" }
+floret-accounts = { group = "de.jeanlucmakiola.floret", name = "accounts" }
+floret-sync = { group = "de.jeanlucmakiola.floret", name = "sync" }
+# floret-core, nested in floret-kit and included by it.
+floret-core-caldav = { group = "de.jeanlucmakiola.floret.core", name = "caldav" }
+floret-core-ical = { group = "de.jeanlucmakiola.floret.core", name = "ical" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

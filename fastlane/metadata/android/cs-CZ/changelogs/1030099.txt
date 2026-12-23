@@ -1,0 +1,13 @@
+### Nové
+- Vlastní servery s certifikátem podepsaným sebou samým nebo přes http.
+- Pojmenování účtů, synchronizace tažením, sbalitelné sekce seznamu.
+- Čistě černý motiv pro displeje AMOLED.
+- Agendula se může v launcheru jmenovat „Tasks“.
+- Připomínky zobrazují popis úkolu.
+
+### Změny
+- Dnes ukazuje i úkoly začínající dnes a ponechá dnes dokončené.
+
+### Opravy
+- Dokončení úkolu kdekoli zruší jeho připomínku.
+- Úvodní obrazovka sleduje motiv aplikace.

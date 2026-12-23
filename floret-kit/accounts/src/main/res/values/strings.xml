@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English defaults for the accounts module. An app overrides any of these by
+  defining the same name in its own resources (Agendula keeps its task-list
+  wording and translations that way). %1$s in the strings that name the app is
+  the appName the screens are given.
+-->
+<resources>
+    <string name="accounts_add">Add an account</string>
+    <string name="accounts_back">Back</string>
+    <string name="accounts_connection">Connection</string>
+    <string name="accounts_connection_cleartext">Unencrypted (http)</string>
+    <string name="accounts_empty_body">Add a CalDAV account and %1$s keeps your calendars in step with it \u2014 Nextcloud, Radicale, Baïkal and anything else that speaks the protocol.</string>
+    <string name="accounts_empty_title">No accounts yet</string>
+    <string name="accounts_failed_certificate">Sync failed \u2014 the server\u2019s certificate isn\u2019t trusted</string>
+    <string name="accounts_failed_misconfigured">Sync failed \u2014 the account is incomplete; remove it and add it again</string>
+    <string name="accounts_failed_server">Sync failed \u2014 the server reported an error</string>
+    <string name="accounts_failed_server_code">Sync failed \u2014 the server reported an error (%1$d)</string>
+    <string name="accounts_failed_sign_in">Sync failed \u2014 the server didn\u2019t accept the password</string>
+    <string name="accounts_failed_unreachable">Sync failed \u2014 couldn\u2019t reach the server</string>
+    <string name="accounts_generic_provider">CalDAV account</string>
+    <string name="accounts_last_sync">Last sync</string>
+    <string name="accounts_lists">Calendars</string>
+    <string name="accounts_lists_drop_body">The calendars you unticked stop syncing with this device. Nothing is deleted from the server.</string>
+    <string name="accounts_lists_drop_keep">Stop syncing, keep a copy</string>
+    <string name="accounts_lists_drop_keep_body">They stay on this device, no longer synced.</string>
+    <string name="accounts_lists_drop_title">Stop syncing calendars</string>
+    <string name="accounts_lists_drop_wipe">Stop syncing and delete them</string>
+    <string name="accounts_lists_drop_wipe_body">Also deletes those calendars and everything in them from this device.</string>
+    <string name="accounts_lists_loading">Reading calendars from the server\u2026</string>
+    <string name="accounts_lists_summary">Choose which calendars sync</string>
+    <string name="accounts_name">Name</string>
+    <string name="accounts_name_hint">How this account is shown in %2$s. Leave it empty to use \u201c%1$s\u201d.</string>
+    <string name="accounts_needs_sign_in">Sign in again to keep syncing</string>
+    <string name="accounts_never_synced">Never synced</string>
+    <string name="accounts_notice_untitled">Untitled</string>
+    <plurals name="accounts_notices">
+        <item quantity="one">1 sync report to read</item>
+        <item quantity="other">%1$d sync reports to read</item>
+    </plurals>
+    <string name="accounts_push">Push</string>
+    <string name="accounts_push_account_on">Changes arrive instantly</string>
+    <plurals name="accounts_push_account_partial">
+        <item quantity="one">Instant for %1$d of %2$d calendar</item>
+        <item quantity="other">Instant for %1$d of %2$d calendars</item>
+    </plurals>
+    <string name="accounts_push_account_unsupported">This server doesn’t offer push</string>
+    <string name="accounts_push_choose">Choose which app delivers push</string>
+    <string name="accounts_push_hint">With a UnifiedPush app such as ntfy installed, changes made on other devices arrive within seconds rather than at the next sync. Your server has to offer WebDAV-Push — on Nextcloud, that is the WebDAV Push app.</string>
+    <string name="accounts_push_no_distributor">Install a UnifiedPush app to get changes instantly</string>
+    <string name="accounts_push_none_installed">No UnifiedPush app is installed. Install one — ntfy, NextPush or Sunup, for example — and it appears here.</string>
+    <string name="accounts_push_off">Off</string>
+    <plurals name="accounts_push_partial">
+        <item quantity="one">Instant for %1$d of %2$d calendar, via %3$s</item>
+        <item quantity="other">Instant for %1$d of %2$d calendars, via %3$s</item>
+    </plurals>
+    <string name="accounts_push_pending">Setting up push with your server\u2026</string>
+    <string name="accounts_push_unsupported">Your server doesn’t offer push yet</string>
+    <string name="accounts_push_via">Changes arrive instantly, via %1$s</string>
+    <string name="accounts_remove">Remove account</string>
+    <string name="accounts_remove_body">%1$s stops syncing with this device. Nothing is deleted from the server.</string>
+    <string name="accounts_remove_keep">Remove, keep a copy</string>
+    <string name="accounts_remove_keep_body">Its calendars stay on this device, no longer synced.</string>
+    <string name="accounts_remove_wipe">Remove and delete its data</string>
+    <string name="accounts_remove_wipe_body">Also deletes this account\u2019s calendars and everything in them from this device.</string>
+    <string name="accounts_removing">Removing\u2026</string>
+    <string name="accounts_save">Save</string>
+    <string name="accounts_sign_in_again">Sign in again</string>
+    <string name="accounts_summary">%1$s \u00b7 %2$s</string>
+    <plurals name="accounts_sync_every_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %d hours</item>
+    </plurals>
+    <plurals name="accounts_sync_every_minutes">
+        <item quantity="one">Every %d minute</item>
+        <item quantity="other">Every %d minutes</item>
+    </plurals>
+    <string name="accounts_sync_failed">Last sync didn\u2019t finish</string>
+    <string name="accounts_sync_interval">Sync automatically</string>
+    <string name="accounts_sync_interval_hint">How often every account syncs in the background. Android may stretch the interval to save battery.</string>
+    <string name="accounts_sync_interval_manual">Only when you sync</string>
+    <string name="accounts_sync_now">Sync now</string>
+    <string name="accounts_title">Accounts</string>
+    <string name="accounts_trusted_certificate">Trusted certificate</string>
+    <string name="add_account_browser_body">Approve %1$s in the browser, then come back here. Your password is never sent to this app \u2014 the server issues a separate app password you can revoke at any time.</string>
+    <string name="add_account_browser_confirm_body">The sign-in page is on your server, not in %1$s \u2014 so it is worth a look before you type your account password there.</string>
+    <string name="add_account_browser_confirm_title">Check this before you sign in</string>
+    <string name="add_account_browser_error_expired">The approval window closed before the server answered.</string>
+    <string name="add_account_browser_error_failed">The server didn\u2019t finish signing you in. Try again in a moment.</string>
+    <string name="add_account_browser_error_maintenance">The server is in maintenance mode. Try again once it is back.</string>
+    <string name="add_account_browser_error_rate_limited">The server is turning away repeated attempts. Wait a few minutes and try again.</string>
+    <string name="add_account_browser_error_unavailable">This device has no browser that can open the sign-in page. Use a password instead.</string>
+    <string name="add_account_browser_failed_title">Sign-in didn\u2019t finish</string>
+    <string name="add_account_browser_host_mismatch">The server sent us to %1$s, but you typed %2$s. That usually means its overwrite.cli.url setting is wrong.</string>
+    <string name="add_account_browser_insecure">That sign-in page is unencrypted (http). Anything you type there, including your account password, travels in the clear.</string>
+    <string name="add_account_browser_open">Open the sign-in page</string>
+    <string name="add_account_browser_retry">Try again</string>
+    <string name="add_account_browser_title">Waiting for your browser</string>
+    <string name="add_account_browser_use_password">Use a password instead</string>
+    <string name="add_account_certificate_body">This server\u2019s certificate isn\u2019t signed by an authority your phone trusts. If you run this server yourself, compare the fingerprint below with your server\u2019s certificate before trusting it.</string>
+    <string name="add_account_certificate_decline">Don\u2019t trust it</string>
+    <string name="add_account_certificate_expires">Valid until</string>
+    <string name="add_account_certificate_fingerprint">SHA-256 fingerprint</string>
+    <string name="add_account_certificate_issuer">Issued by</string>
+    <string name="add_account_certificate_subject">Issued to</string>
+    <string name="add_account_certificate_title">Trust this certificate?</string>
+    <string name="add_account_certificate_trust">Trust this certificate</string>
+    <string name="add_account_change_address">Change the address</string>
+    <string name="add_account_cleartext_body">This address uses http, not https. Your password and your data would travel unencrypted, and anyone on the network between this phone and the server could read them.</string>
+    <string name="add_account_cleartext_connect">Connect anyway</string>
+    <string name="add_account_cleartext_note">That can be fine for a server you only reach over a VPN or your home network. Anywhere else, set up https on the server instead.</string>
+    <string name="add_account_cleartext_title">Connect without encryption?</string>
+    <string name="add_account_continue">Continue</string>
+    <string name="add_account_credentials_body">Use an app password if your provider offers one \u2014 it can be revoked without changing your account password.</string>
+    <string name="add_account_credentials_title">Sign in</string>
+    <string name="add_account_email_body">The email address you use with this service. %1$s finds the server itself.</string>
+    <string name="add_account_email_label">Email address</string>
+    <string name="add_account_email_title">What\u2019s your address there?</string>
+    <string name="add_account_error_already_exists">That account is already set up.</string>
+    <string name="add_account_error_credentials_rejected">That username or password was not accepted.</string>
+    <string name="add_account_error_cross_domain">This server keeps some calendars on %1$s, which %2$s can\u2019t sign in to yet.</string>
+    <string name="add_account_error_google_unsupported">Google doesn\u2019t let %1$s sign in over CalDAV, so it can\u2019t sync with Google.</string>
+    <string name="add_account_error_insecure">That address is unencrypted. Your password is only sent over https.</string>
+    <string name="add_account_error_keystore">This device wouldn\u2019t store the password.</string>
+    <string name="add_account_error_no_calendar">That server doesn\u2019t offer calendars. Check the address with your provider.</string>
+    <string name="add_account_error_no_calendars">Signed in, but this account has no calendars.</string>
+    <string name="add_account_error_no_usable_lists">Signed in, but this account has no calendars %1$s can use.</string>
+    <string name="add_account_error_not_an_address">That doesn\u2019t look like a web address. Try something like cloud.example.com.</string>
+    <string name="add_account_error_not_dav">That address answered, but it isn\u2019t a CalDAV server. If you pasted the website, try the server address your provider gives for calendars.</string>
+    <string name="add_account_error_not_saved">The account couldn\u2019t be saved.</string>
+    <string name="add_account_error_server">The server ran into a problem. Try again in a moment.</string>
+    <string name="add_account_error_tls">Couldn\u2019t set up a secure connection to that server.</string>
+    <string name="add_account_error_unavailable">Accounts can\u2019t be added right now.</string>
+    <string name="add_account_error_unreachable">Couldn\u2019t reach that server. Check the address and your connection.</string>
+    <string name="add_account_lists_body">Pick the calendars to keep in sync. You can change this later.</string>
+    <string name="add_account_lists_read_only">Read-only</string>
+    <string name="add_account_lists_shared">Shared with you</string>
+    <string name="add_account_lists_title">Which calendars should sync?</string>
+    <string name="add_account_no_lists_selected">Pick at least one calendar</string>
+    <string name="add_account_origin_mismatch">The server reported its address as %1$s, which this device cannot reach, so %2$s was used instead. Its overwrite.cli.url or trusted_proxies setting is probably wrong.</string>
+    <string name="add_account_password_hint">Use an app password if your server offers one — it can be revoked without changing your account password.</string>
+    <string name="add_account_password_label">Password</string>
+    <string name="add_account_provider_body">Pick the service your calendars live on. %1$s syncs with anything that speaks CalDAV.</string>
+    <string name="add_account_provider_other">Other CalDAV server</string>
+    <string name="add_account_provider_other_header">Any CalDAV server</string>
+    <string name="add_account_provider_other_summary">Baïkal, DAViCal, SOGo, Radicale, or one you run yourself</string>
+    <string name="add_account_provider_self_hosted">You run the server</string>
+    <string name="add_account_provider_title">Where is your data?</string>
+    <string name="add_account_provider_unsupported">Doesn\u2019t allow sign-in over CalDAV</string>
+    <string name="add_account_quirk_google">Google doesn\u2019t allow sign-in over CalDAV.</string>
+    <string name="add_account_quirk_hint_fastmail">Fastmail needs an app password, not your account password \u2014 and CalDAV is not on the Basic plan.</string>
+    <string name="add_account_quirk_hint_icloud">iCloud needs an app-specific password, which you create at appleid.apple.com with two-factor on.</string>
+    <string name="add_account_save">Add account</string>
+    <string name="add_account_server_body">Enter the address of your CalDAV server. An email address works too, if the server publishes itself under its domain.</string>
+    <string name="add_account_server_fallback_body">%1$s couldn\u2019t find the server from your email address. Enter the CalDAV server address your provider gives for calendars instead.</string>
+    <string name="add_account_server_hint">https://cloud.example.com</string>
+    <string name="add_account_server_label">Server address</string>
+    <string name="add_account_server_title">Where is your data?</string>
+    <string name="add_account_setup_body">You\u2019ll do this in your browser, then come back here to finish.</string>
+    <string name="add_account_setup_fastmail_footnote">CalDAV isn\u2019t included in Fastmail\u2019s Basic plan.</string>
+    <string-array name="add_account_setup_fastmail_steps">
+        <item>Sign in at fastmail.com.</item>
+        <item>Open Settings, then Privacy &amp; Security, then Integrations.</item>
+        <item>Under App Passwords, create one and give it CalDAV access.</item>
+        <item>Come back here and use that password with your Fastmail address.</item>
+    </string-array>
+    <string name="add_account_setup_fastmail_title">Fastmail needs an app password</string>
+    <string name="add_account_setup_icloud_footnote">You can revoke it there at any time without changing your Apple ID password.</string>
+    <string-array name="add_account_setup_icloud_steps">
+        <item>Sign in at appleid.apple.com.</item>
+        <item>Turn on two-factor authentication if it isn\u2019t already \u2014 Apple only offers app passwords with it on.</item>
+        <item>Under Sign-In and Security, open App-Specific Passwords and create one.</item>
+        <item>Come back here and use that password with your iCloud address.</item>
+    </string-array>
+    <string name="add_account_setup_icloud_title">iCloud needs an app-specific password</string>
+    <string name="add_account_sign_in">Sign in</string>
+    <string name="add_account_start_over">Start over</string>
+    <string name="add_account_step_of">Step %1$d of %2$d</string>
+    <string name="add_account_summary_body">%1$s will keep these calendars in sync from now on. You can change what syncs in Settings.</string>
+    <string name="add_account_summary_done">Done</string>
+    <plurals name="add_account_summary_lists">
+        <item quantity="one">Syncing %1$d calendar</item>
+        <item quantity="other">Syncing %1$d calendars</item>
+    </plurals>
+    <string name="add_account_summary_title">You\u2019re set up</string>
+    <string name="add_account_username_label">User name</string>
+    <string name="add_account_working_discovering">Looking for a CalDAV server</string>
+    <string name="add_account_working_reading_lists">Reading your calendars</string>
+    <string name="add_account_working_saving">Adding the account</string>
+    <string name="add_account_working_signing_in">Signing in</string>
+    <string name="onboarding_sync_body">%1$s talks CalDAV \u2014 Nextcloud, Radicale, Posteo, Fastmail and anything else that speaks it.</string>
+    <string name="onboarding_sync_connect">Connect an account</string>
+    <string name="onboarding_sync_copy_body">Your data lives on the server too, so a lost device is not lost work.</string>
+    <string name="onboarding_sync_copy_title">A copy that survives the phone</string>
+    <string name="onboarding_sync_devices_body">Change something here and it changes everywhere.</string>
+    <string name="onboarding_sync_devices_title">Every device at once</string>
+    <string name="onboarding_sync_skip">Not now</string>
+    <string name="onboarding_sync_title">Sync with your own server?</string>
+    <string name="onboarding_sync_yours_body">Self-hosted or a provider you already pay \u2014 %1$s only stores the password.</string>
+    <string name="onboarding_sync_yours_title">Yours to choose</string>
+    <string name="sync_notice_cause_delete_lost">You deleted it here, but the server changed it afterwards</string>
+    <string name="sync_notice_cause_deleted_on_server">Deleted on the server while you were editing it</string>
+    <string name="sync_notice_cause_quarantined">Stopped syncing \u2014 the server keeps refusing this one</string>
+    <string name="sync_notice_cause_server_newer">Replaced by the server\u2019s newer copy</string>
+    <string name="sync_notice_retry">Retry</string>
+    <string name="sync_notices_dismiss">Got it</string>
+    <string name="sync_notices_title">What the last sync changed</string>
+</resources>

@@ -1,0 +1,15 @@
+### Nouveautés
+- Regroupez et cherchez les tâches.
+- Sauvegardes automatiques.
+- Répétition depuis l’achèvement.
+- Dates par défaut des nouvelles tâches.
+- Rappels persistants, ou immédiats si passés.
+- Portée de « À venir » réglable.
+
+### Modifications
+- Date et heure séparées ; début et échéance peuvent rester sans heure.
+
+### Corrections
+- Rappels par défaut aussi pour les tâches sans échéance.
+- Le clavier ne coupe plus les listes en deux.
+- Les comptes all-inkl.com trouvent leur liste.

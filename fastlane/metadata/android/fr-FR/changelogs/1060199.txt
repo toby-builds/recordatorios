@@ -1,0 +1,5 @@
+### Modifié
+- Les paramètres se trouvent maintenant dans le menu ⋮ de l'accueil, ce qui laisse plus de place à la recherche.
+
+### Corrigé
+- Les tuiles de l'accueil ne coupent plus leur texte en affichage compact ou avec une grande police.

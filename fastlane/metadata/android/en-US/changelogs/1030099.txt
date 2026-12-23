@@ -1,0 +1,13 @@
+### Added
+- Self-hosted servers with a self-signed certificate or plain http.
+- Name your accounts, pull to sync and collapse list sections.
+- A pure black theme for AMOLED screens.
+- Agendula can show up as "Tasks" in your launcher.
+- Reminders show the task's description.
+
+### Changed
+- Today also lists tasks starting today and keeps today's completions.
+
+### Fixed
+- Completing a task anywhere cancels its reminder.
+- The splash screen follows the app theme.

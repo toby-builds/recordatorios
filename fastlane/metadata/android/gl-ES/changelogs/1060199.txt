@@ -1,0 +1,5 @@
+### Cambios
+- A configuración está agora no menú ⋮ do inicio, o que deixa máis espazo para a busca.
+
+### Correccións
+- As teselas do inicio xa non cortan o texto na vista compacta nin cun tamaño de letra grande.

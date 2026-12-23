@@ -1,0 +1,2 @@
+### Değişenler
+- Ayarlardaki Hortula düğmesi artık Agendula'yı eşitlemeyle ilgili bir sayfa açıyor.

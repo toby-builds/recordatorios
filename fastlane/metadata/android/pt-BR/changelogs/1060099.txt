@@ -1,0 +1,10 @@
+### Adicionado
+- Cada lembrete padrão de tarefas de dia inteiro tem seu próprio horário.
+- Resumo de atrasadas: uma notificação para todas as tarefas com prazo expirado, nos horários que você escolher.
+- Filtrar e ordenar por data de início.
+- Cada lista guarda sua própria ordenação, crescente ou decrescente.
+- Cores de lista personalizadas.
+- Trazer tarefas e configurações do Agendula Offline, ou o contrário.
+
+### Alterado
+- O Agendula agora usa a licença GPL-3.0-or-later.

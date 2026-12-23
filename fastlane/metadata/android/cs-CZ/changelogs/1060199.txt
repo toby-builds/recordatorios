@@ -1,0 +1,5 @@
+### Změněno
+- Nastavení je nyní na domovské obrazovce v nabídce ⋮, takže na hledání zbývá více místa.
+
+### Opraveno
+- Dlaždice na domovské obrazovce už neořezávají text v kompaktním zobrazení ani při velkém písmu.

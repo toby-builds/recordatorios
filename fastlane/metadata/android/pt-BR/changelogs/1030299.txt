@@ -1,0 +1,10 @@
+### Novidades
+- Escolha quanto da descrição os lembretes mostram: nada, uma prévia (padrão) ou tudo.
+
+### Alterações
+- Listas com lembretes padrão próprios aparecem marcadas no editor e nas configurações.
+
+### Correções
+- Com a sincronização CalDAV, o Lembretes da Apple também avança uma tarefa recorrente concluída.
+- Remover a última data de uma tarefa remove seus lembretes.
+- A barra de navegação e o teclado não cobrem mais o conteúdo.

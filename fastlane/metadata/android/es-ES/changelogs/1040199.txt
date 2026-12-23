@@ -1,0 +1,5 @@
+### Novedades
+- Traducción al español.
+
+### Cambios
+- Traducción al gallego casi completa.

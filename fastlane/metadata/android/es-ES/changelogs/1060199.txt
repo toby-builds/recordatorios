@@ -1,0 +1,5 @@
+### Cambios
+- La configuración está ahora en el menú ⋮ de la pantalla de inicio, lo que deja más espacio para la búsqueda.
+
+### Correcciones
+- Los mosaicos de la pantalla de inicio ya no cortan el texto en la vista compacta ni con un tamaño de letra grande.

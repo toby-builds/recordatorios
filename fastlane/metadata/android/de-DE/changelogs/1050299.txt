@@ -1,0 +1,11 @@
+### Neu
+- Türkische Übersetzung.
+- Unteraufgabe hinzufügen über das Long-Press-Menü einer Aufgabe, auch für Aufgaben ohne Unteraufgaben.
+
+### Behoben
+- „Sofort erinnern, wenn vergangen“ meldet sich bei einer neuen Aufgabe, die jetzt beginnt.
+- Auf dem Server bearbeitete Aufgaben erscheinen nicht mehr doppelt.
+- Wird nur das nächste Vorkommen einer wiederkehrenden Aufgabe bearbeitet, zeigt Nextcloud Tasks das jetzt an.
+
+### Geändert
+- Französische und tschechische Übersetzung aktualisiert.
