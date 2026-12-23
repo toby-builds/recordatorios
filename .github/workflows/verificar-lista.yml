@@ -51,10 +51,17 @@ jobs:
             set -x
             adb install -r apk/*.apk
             adb shell pm list packages | grep -i recordatorios || true
+            adb shell cmd locale set-app-locales com.toby.recordatorios --locales es-ES || true
+            adb shell cmd uimode night no || true
             adb shell am start -W -n com.toby.recordatorios/de.jeanlucmakiola.agendula.MainActivity || true
             sleep 20
             adb exec-out screencap -p > lista-1.png || true
-            sleep 20
+            # La misma pantalla en oscuro: el usuario puede tener el tema oscuro.
+            adb shell cmd uimode night yes || true
+            adb shell am force-stop com.toby.recordatorios || true
+            sleep 3
+            adb shell am start -W -n com.toby.recordatorios/de.jeanlucmakiola.agendula.MainActivity || true
+            sleep 15
             adb exec-out screencap -p > lista-2.png || true
             adb logcat -d | grep -iE "RecordatoriosSync|AvisosFcm|recordatorios" | tail -120 || true
             adb shell dumpsys package com.toby.recordatorios | grep -i versionName || true

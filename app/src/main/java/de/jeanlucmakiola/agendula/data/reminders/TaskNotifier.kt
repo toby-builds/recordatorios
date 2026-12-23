@@ -89,21 +89,24 @@ class TaskNotifier @Inject constructor(
         alert: Boolean = true,
         postedAt: Long? = null,
         restoring: PersistentRecord? = null,
-    ) {
-        postLock.withLock {
+    ): Boolean {
+        return postLock.withLock {
             val settings = settingsPrefs.settings.first()
             val persistent = settings.persistentRemindersFor(task.listId)
             if (restoring != null && !persistent) {
                 forget(restoring.taskId, restoring.store, restoring.occurrence)
-                return
+                return@withLock false
             }
-            if (!canPost()) return
+            // Sin permiso o con las notificaciones apagadas no se publica nada: se dice
+            // que no, para que quien llama no lo marque como disparado y lo reintente.
+            if (!canPost()) return@withLock false
             // A restore yields to a reminder already up and to a Done or Snooze that dropped the record meanwhile.
             if (restoring != null) {
-                if (postedReminders(restoring.store).any { it.taskId == task.taskId }) return
-                records.find(restoring.store, restoring.taskId, restoring.occurrence) ?: return
+                if (postedReminders(restoring.store).any { it.taskId == task.taskId }) return@withLock false
+                records.find(restoring.store, restoring.taskId, restoring.occurrence) ?: return@withLock false
             }
             post(task, settings, alert, postedAt, persistent)
+            true
         }
     }
 

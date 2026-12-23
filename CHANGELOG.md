@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 `app/build.gradle.kts` is the source of truth for a release (see
 `docs/RELEASING.md`), and the `vX.Y.Z` tag is minted by the pipeline.
 
+## [1.6.16] - 2026-12-22
+
+### Fixed
+- Un aviso que no se pudo publicar (notificaciones apagadas, permiso denegado) ya no
+  se marca como disparado: antes se daba por sonado y se perdia para siempre en
+  silencio. Ahora queda sin marcar y la pasada siguiente lo reintenta.
+
 ## [1.6.15] - 2026-12-22
 
 ### Fixed

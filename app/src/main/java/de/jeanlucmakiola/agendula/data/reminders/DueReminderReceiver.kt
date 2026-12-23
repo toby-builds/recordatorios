@@ -63,7 +63,10 @@ class DueReminderReceiver : BroadcastReceiver() {
                 // trabajo de fondo lo publica sobre la misma notificacion.
                 val listo = withTimeoutOrNull(ReminderScheduler.DUE_GATE_WAIT_MS) { startupGate.awaitReady() } != null
                 if (listo) {
-                    runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }
+                    val completo = runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }.getOrDefault(false)
+                    if (completo && triggerAt >= 0L) {
+                        runCatching { scheduler.markFired(ScheduledReminder(taskId, triggerAt, occurrence)) }
+                    }
                 } else {
                     runCatching { DueReminderWorker.enqueue(context, taskId, occurrence) }
                 }
@@ -169,7 +172,7 @@ internal suspend fun TaskNotifier.postIfOpen(
         if (task.taskId != taskId) forget(task.taskId, occurrence = occurrenceStart)
         return false
     }
-    postDue(task, alert, postedAt, restoring)
+    val publicado = postDue(task, alert, postedAt, restoring)
     // An edited occurrence is a row of its own, posted and remembered under its own id.
     if (task.taskId != taskId) forget(taskId, occurrence = occurrenceStart)
     val now = runCatching { dataSource.occurrence(taskId, occurrenceStart) }.getOrElse { return true }
@@ -177,7 +180,10 @@ internal suspend fun TaskNotifier.postIfOpen(
         now?.isClosed == true -> cancel(task.taskId)
         now == null -> if (missingMeansGone()) cancel(task.taskId) else dismiss(task.taskId)
     }
-    return true
+    // Lo que importa al receptor: si de verdad se publico. Con las notificaciones
+    // apagadas postDue no publica, y antes se daba por publicado igual: el aviso se
+    // marcaba disparado y se perdia para siempre.
+    return publicado
 }
 
 /** Whether the task now falls due later than when [record]'s reminder went off, and not yet. */
