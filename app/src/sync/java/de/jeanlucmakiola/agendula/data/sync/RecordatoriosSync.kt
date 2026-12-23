@@ -8,7 +8,9 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import de.jeanlucmakiola.agendula.BuildConfig
+import de.jeanlucmakiola.agendula.data.reminders.ReminderScheduler
 import de.jeanlucmakiola.agendula.data.reminders.ScheduledReminderStore
+import de.jeanlucmakiola.agendula.data.sync.push.ReminderSyncWorker
 import de.jeanlucmakiola.agendula.domain.TaskStatus
 import de.jeanlucmakiola.agendula.data.sync.push.AvisosFcm
 import de.jeanlucmakiola.agendula.data.tasks.room.TaskEntity
@@ -54,6 +56,7 @@ class RecordatoriosSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val database: TasksDatabase,
     private val armados: ScheduledReminderStore,
+    private val scheduler: ReminderScheduler,
 ) {
 
     private data class Rev(val rev: Int, val title: String, val due: Long, val rule: String)
@@ -242,6 +245,7 @@ class RecordatoriosSync @Inject constructor(
             push()
             cursor?.let { reportar(JSONObject().put("origen", "a mano").put("cursor", it)) }
         }
+        armar()
     }
 
     /**
@@ -260,6 +264,7 @@ class RecordatoriosSync @Inject constructor(
             push()
             cursor?.let { reportar(JSONObject().put("origen", "pasada").put("cursor", it)) }
         }
+        armar()
     }
 
     /**
@@ -291,6 +296,17 @@ class RecordatoriosSync @Inject constructor(
      * Exacta cuando el telefono lo permite (que es lo que despierta en reposo),
      * y si no, la version que el sistema deja. Se rearma sola en cada disparo.
      */
+    /**
+     * Arma las alarmas al terminar una pasada. La pasada solo escribe filas; armar
+     * es este paso, y antes se dejaba al observador del almacen, que hace su pasada
+     * un segundo despues: si el telefono cierra la app antes, el recordatorio queda
+     * escrito y sin alarma, que es lo que le paso a la oracion de las 21:30.
+     */
+    private suspend fun armar() {
+        val armado = runCatching { scheduler.syncOrDefer() }.getOrDefault(false)
+        if (!armado) runCatching { ReminderSyncWorker.enqueue(context) }
+    }
+
     fun armBackgroundAlarm() {
         val alarmas = context.getSystemService(AlarmManager::class.java) ?: return
         val disparo = System.currentTimeMillis() + ALARM_MINUTES * 60_000L

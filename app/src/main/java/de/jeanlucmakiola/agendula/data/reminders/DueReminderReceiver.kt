@@ -43,25 +43,29 @@ class DueReminderReceiver : BroadcastReceiver() {
             try {
                 val triggerAt = intent.getLongExtra(EXTRA_TRIGGER_AT, -1L)
                 val occurrence = intent.getLongExtra(EXTRA_OCCURRENCE, ScheduledReminder.NO_OCCURRENCE)
-                val settings = settingsPrefs.settings.first()
-                if (!settings.remindersEnabled) return@launch
-                // Antes de la compuerta el almacen es una suposicion; pasado este
-                // tiempo, el aviso se publica igual con lo que trae la propia alarma.
-                val listo = withTimeoutOrNull(ReminderScheduler.DUE_GATE_WAIT_MS) { startupGate.awaitReady() } != null
-                var publicado = false
-                if (listo) {
-                    publicado = runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }.getOrDefault(false)
-                } else {
-                    publicado = runCatching { notifier.postBare(taskId, intent.getStringExtra(EXTRA_TITLE), triggerAt) }
+                val titulo = intent.getStringExtra(EXTRA_TITLE)
+                // PRIMERO el aviso, con lo que ya trae la propia alarma. Un proceso
+                // recien nacido no tiene el almacen listo y el broadcast solo dura
+                // unos diez segundos: esperar aqui a la compuerta antes de publicar
+                // hacia que el aviso se perdiera entero con la app cerrada.
+                val apagados = withTimeoutOrNull(AJUSTES_WAIT_MS) { settingsPrefs.settings.first() }
+                    ?.remindersEnabled == false
+                if (!apagados) {
+                    val publicado = runCatching { notifier.postBare(taskId, titulo, triggerAt) }
                         .getOrDefault(false)
-                    // El trabajo de fondo sigue, por si el minimo no basto: publica el completo.
-                    runCatching { DueReminderWorker.enqueue(context, taskId, occurrence) }
+                    // Solo se marca como disparado si de verdad se publico: marcarlo
+                    // antes dejaba el aviso perdido para siempre.
+                    if (publicado && triggerAt >= 0L) {
+                        runCatching { scheduler.markFired(ScheduledReminder(taskId, triggerAt, occurrence)) }
+                    }
                 }
-                // Solo se marca como disparado si de verdad se publico. Marcarlo antes
-                // dejaba el aviso perdido para siempre si el camino fallaba: el
-                // planificador lo daba por sonado y no lo volvia a armar.
-                if (publicado && triggerAt >= 0L) {
-                    runCatching { scheduler.markFired(ScheduledReminder(taskId, triggerAt, occurrence)) }
+                // Despues, el completo. En el acto si la compuerta ya abrio; si no, el
+                // trabajo de fondo lo publica sobre la misma notificacion.
+                val listo = withTimeoutOrNull(ReminderScheduler.DUE_GATE_WAIT_MS) { startupGate.awaitReady() } != null
+                if (listo) {
+                    runCatching { notifier.postIfOpen(dataSource, taskId, occurrence) }
+                } else {
+                    runCatching { DueReminderWorker.enqueue(context, taskId, occurrence) }
                 }
             } finally {
                 pending.finish()
@@ -74,6 +78,9 @@ class DueReminderReceiver : BroadcastReceiver() {
         private const val EXTRA_TRIGGER_AT = "de.jeanlucmakiola.agendula.extra.TRIGGER_AT"
         private const val EXTRA_OCCURRENCE = "de.jeanlucmakiola.agendula.extra.OCCURRENCE_START"
         private const val EXTRA_TITLE = "de.jeanlucmakiola.agendula.extra.TITLE"
+
+        /** Lo que se espera por los ajustes antes de publicar igual: poco, el broadcast dura diez segundos. */
+        private const val AJUSTES_WAIT_MS = 2_000L
 
         /**
          * The trigger rides in the intent *data*, not just an extra: PendingIntent

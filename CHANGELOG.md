@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 `app/build.gradle.kts` is the source of truth for a release (see
 `docs/RELEASING.md`), and the `vX.Y.Z` tag is minted by the pipeline.
 
+## [1.6.15] - 2026-12-22
+
+### Fixed
+- El aviso se publica en el primer instante con lo que trae la propia alarma, sin
+  esperar a la compuerta de arranque: con la app cerrada, el proceso recien nacido
+  gastaba los diez segundos del broadcast esperando el almacen y el aviso no salia.
+  El completo se publica despues, sobre la misma notificacion.
+- La pasada de sincronizacion arma las alarmas al terminar, en vez de dejarlo al
+  observador del almacen, que se quedaba sin proceso.
+
 ## [1.6.14] - 2026-12-22
 
 ### Fixed
